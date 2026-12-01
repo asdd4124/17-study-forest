@@ -1,0 +1,67 @@
+import bcrypt from "bcrypt";
+import NotFoundError from "../exceptions/NotFoundError.js";
+import UnauthorizedError from "../exceptions/UnauthorizedError.js";
+import * as studyRepository from "../repositories/studyRepository.js";
+
+// 스터디 비즈니스 로직 (페이지 계산, 비밀번호 해시·확인, 없는 스터디 확인)
+
+// 스터디가 없을 때 응답 메시지 (상세·수정·삭제·습관·이모지·집중 공통)
+export const STUDY_NOT_FOUND_MESSAGE = "스터디를 찾을 수 없습니다.";
+const WRONG_PASSWORD_MESSAGE = "비밀번호가 일치하지 않습니다.";
+const SALT_ROUNDS = 10;
+
+export async function getStudyList({ page, pageSize, orderBy, keyword }) {
+  // 목록과 전체 개수를 동시에 조회
+  const [list, totalCount] = await Promise.all([
+    studyRepository.findList({
+      keyword,
+      orderBy,
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+    }),
+    studyRepository.count(keyword),
+  ]);
+  return { list, totalCount };
+}
+
+export async function getStudy(id) {
+  const study = await studyRepository.findById(id);
+  if (!study) {
+    throw new NotFoundError(STUDY_NOT_FOUND_MESSAGE);
+  }
+  return study;
+}
+
+// 스터디가 있는지만 확인 (습관·이모지·집중 API에서 사용)
+export async function checkStudyExists(id) {
+  await getStudy(id);
+}
+
+// 비밀번호 확인 (없는 스터디 404, 틀리면 401)
+export async function verifyPassword(id, password) {
+  const study = await studyRepository.findPasswordById(id);
+  if (!study) {
+    throw new NotFoundError(STUDY_NOT_FOUND_MESSAGE);
+  }
+  const isMatch = await bcrypt.compare(password, study.password);
+  if (!isMatch) {
+    throw new UnauthorizedError(WRONG_PASSWORD_MESSAGE);
+  }
+}
+
+export async function createStudy({ password, ...data }) {
+  const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+  return studyRepository.create({ ...data, password: hashedPassword });
+}
+
+// 수정 : 비밀번호 확인 후 보낸 필드만 (비밀번호 자체는 변경하지 않음)
+export async function updateStudy(id, { password, ...data }) {
+  await verifyPassword(id, password);
+  return studyRepository.update(id, data);
+}
+
+// 삭제 : 비밀번호 확인 후 삭제 (습관·기록·이모지·집중 기록은 DB가 함께 삭제 : ON DELETE CASCADE)
+export async function deleteStudy(id, password) {
+  await verifyPassword(id, password);
+  await studyRepository.remove(id);
+}

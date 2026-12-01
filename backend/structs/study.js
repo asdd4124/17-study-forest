@@ -1,0 +1,49 @@
+import {
+  assign,
+  defaulted,
+  enums,
+  nonempty,
+  object,
+  omit,
+  partial,
+  size,
+  string,
+  trimmed,
+  type,
+} from "superstruct";
+import { IntegerString, MAX_INTEGER } from "./common.js";
+
+// 스터디 요청 값 검사 (길이는 DDL, 프론트 유효성 검사와 같은 기준)
+
+// 배경 키 (프론트 constants/backgrounds.js와 같은 목록)
+export const BACKGROUNDS = ["green", "cream", "mist", "ink", "leaf", "dawn", "grid", "night"];
+
+// 목록 정렬 (최근순, 오래된순, 많은 포인트순, 적은 포인트순)
+export const STUDY_ORDER_BY = ["recent", "oldest", "pointsDesc", "pointsAsc"];
+
+const MAX_PAGE_SIZE = 30; // 한 번에 너무 많이 조회하지 않도록 제한
+
+// 목록 쿼리 (?page=1&pageSize=6&orderBy=recent&keyword=검색어)
+// - type : 정해진 키 외의 쿼리가 와도 400으로 막지 않음
+export const StudyListQuery = type({
+  page: defaulted(size(IntegerString, 1, MAX_INTEGER), 1),
+  pageSize: defaulted(size(IntegerString, 1, MAX_PAGE_SIZE), 6),
+  orderBy: defaulted(enums(STUDY_ORDER_BY), "recent"),
+  keyword: defaulted(trimmed(string()), ""),
+});
+
+// 스터디 생성 (앞뒤 공백은 지우고 검사 → 공백만 있는 값은 400)
+// - 비밀번호는 공백도 그대로 (사용자가 입력한 그대로 해시)
+export const CreateStudy = object({
+  nickname: size(trimmed(string()), 1, 10),
+  name: size(trimmed(string()), 1, 30),
+  intro: size(trimmed(string()), 1, 200),
+  background: enums(BACKGROUNDS),
+  password: size(string(), 4, 30),
+});
+
+// 스터디 수정 (비밀번호 확인 + 보낸 필드만 같은 규칙으로)
+export const PatchStudy = assign(
+  object({ password: nonempty(string()) }),
+  partial(omit(CreateStudy, ["password"])),
+);

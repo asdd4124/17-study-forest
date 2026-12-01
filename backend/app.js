@@ -4,6 +4,7 @@ import cors from "cors";
 import morgan from "morgan";
 import NotFoundError from "./exceptions/NotFoundError.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import studyRouter from "./routes/studyRouter.js";
 
 // 꼭 필요한 환경 변수가 없으면 서버를 켜지 않음 (설정을 빠뜨린 채 실행·배포되는 것을 막기 위해)
 const REQUIRED_ENV = ["CORS_ORIGIN", "DATABASE_URL"];
@@ -28,6 +29,9 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("공부의 숲 API 서버");
 });
+
+// 스터디 API (/studies) : 스터디, 습관 목록, 기록표, 이모지, 집중 시작
+app.use("/studies", studyRouter);
 
 // 없는 주소 → 404
 app.use((req, res) => {
