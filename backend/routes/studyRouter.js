@@ -1,4 +1,5 @@
 import express from "express";
+import * as habitController from "../controllers/habitController.js";
 import * as studyController from "../controllers/studyController.js";
 
 const studyRouter = express.Router();
@@ -16,5 +17,12 @@ studyRouter
   .delete(studyController.deleteStudy); // 5. 스터디 삭제
 
 studyRouter.post("/:studyId/verify", studyController.verifyPassword); // 6. 비밀번호 확인
+
+// 스터디의 습관 (/studies/{studyId}/habits, /studies/{studyId}/habit-records)
+studyRouter
+  .route("/:studyId/habits")
+  .get(habitController.getTodayHabits) // 오늘의 습관 조회
+  .put(habitController.saveHabits); // 습관 목록 저장
+studyRouter.get("/:studyId/habit-records", habitController.getHabitRecords); // 주간 기록표
 
 export default studyRouter;
