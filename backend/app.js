@@ -4,6 +4,7 @@ import cors from "cors";
 import morgan from "morgan";
 import NotFoundError from "./exceptions/NotFoundError.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import focusRouter from "./routes/focusRouter.js";
 import habitRouter from "./routes/habitRouter.js";
 import studyRouter from "./routes/studyRouter.js";
 
@@ -36,6 +37,9 @@ app.use("/studies", studyRouter);
 
 // 습관 체크 API (/habits)
 app.use("/habits", habitRouter);
+
+// 집중 완료 API (/focus-sessions)
+app.use("/focus-sessions", focusRouter);
 
 // 없는 주소 → 404
 app.use((req, res) => {

@@ -1,5 +1,6 @@
 import express from "express";
 import * as emojiController from "../controllers/emojiController.js";
+import * as focusController from "../controllers/focusController.js";
 import * as habitController from "../controllers/habitController.js";
 import * as studyController from "../controllers/studyController.js";
 
@@ -28,5 +29,8 @@ studyRouter.get("/:studyId/habit-records", habitController.getHabitRecords); // 
 
 // 스터디의 응원 이모지 (/studies/{studyId}/emojis)
 studyRouter.post("/:studyId/emojis", emojiController.addEmoji); // 이모지 추가
+
+// 스터디의 집중 시작 (/studies/{studyId}/focus-sessions)
+studyRouter.post("/:studyId/focus-sessions", focusController.startFocus); // 집중 시작
 
 export default studyRouter;
