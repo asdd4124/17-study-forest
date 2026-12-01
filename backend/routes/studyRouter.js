@@ -1,4 +1,5 @@
 import express from "express";
+import * as emojiController from "../controllers/emojiController.js";
 import * as habitController from "../controllers/habitController.js";
 import * as studyController from "../controllers/studyController.js";
 
@@ -24,5 +25,8 @@ studyRouter
   .get(habitController.getTodayHabits) // 오늘의 습관 조회
   .put(habitController.saveHabits); // 습관 목록 저장
 studyRouter.get("/:studyId/habit-records", habitController.getHabitRecords); // 주간 기록표
+
+// 스터디의 응원 이모지 (/studies/{studyId}/emojis)
+studyRouter.post("/:studyId/emojis", emojiController.addEmoji); // 이모지 추가
 
 export default studyRouter;
