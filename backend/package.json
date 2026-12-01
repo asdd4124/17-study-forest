@@ -12,7 +12,8 @@
     "generate": "prisma generate",
     "build": "npm install && npm run generate",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "demo:race": "node scripts/raceDemo.js"
   },
   "engines": {
     "node": ">=22.18"
