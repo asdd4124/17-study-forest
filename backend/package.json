@@ -1,0 +1,40 @@
+{
+  "name": "study-forest-be",
+  "version": "1.0.0",
+  "description": "공부의 숲 백엔드 API (Express + PostgreSQL + Prisma)",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "db:init": "node scripts/runSql.js sql/01_study_forest_ddl.sql sql/02_study_forest_dml.sql",
+    "db:pull": "prisma db pull",
+    "generate": "prisma generate",
+    "build": "npm install && npm run generate",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "morgan": "^1.12.1",
+    "pg": "^8.23.1",
+    "superstruct": "^2.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "prisma": "7.10.1"
+  }
+}

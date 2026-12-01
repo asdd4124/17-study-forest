@@ -1,0 +1,93 @@
+// npm run db:pull로 생성 후 보정한 스키마 (테이블은 sql/01 DDL이 기준, migrate 사용 X)
+// - 모델명 : PascalCase + @@map("테이블명"), 필드명 : camelCase + @map("컬럼명")
+// - 관계 필드명(study, habits, checks...)은 pull 결과에서 직접 변경
+// - updatedAt : @updatedAt으로 수정할 때마다 자동 입력
+// - CHECK 제약조건(points >= 0 등)은 DDL에만 있음 (Prisma 스키마로는 표현 불가)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Study {
+  id         Int      @id @default(autoincrement())
+  nickname   String   @db.VarChar(10)
+  name       String   @db.VarChar(30)
+  intro      String   @db.VarChar(200)
+  background String   @db.VarChar(20)
+  password   String   @db.VarChar(100)
+  points     Int      @default(0)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  habits        Habit[]
+  emojis        StudyEmoji[]
+  focusSessions FocusSession[]
+
+  @@index([createdAt, id])
+  @@index([points, id])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([nickname(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([intro(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@map("studies")
+}
+
+model Habit {
+  id        Int       @id @default(autoincrement())
+  studyId   Int       @map("study_id")
+  name      String    @db.VarChar(30)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  study  Study        @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  checks HabitCheck[]
+
+  @@index([studyId])
+  @@map("habits")
+}
+
+model HabitCheck {
+  id        Int      @id @default(autoincrement())
+  habitId   Int      @map("habit_id")
+  checkDate DateTime @map("check_date") @db.Date
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, checkDate])
+  @@map("habit_checks")
+}
+
+model StudyEmoji {
+  id        Int      @id @default(autoincrement())
+  studyId   Int      @map("study_id")
+  emoji     String   @db.VarChar(20)
+  count     Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  study Study @relation(fields: [studyId], references: [id], onDelete: Cascade)
+
+  @@unique([studyId, emoji])
+  @@map("study_emojis")
+}
+
+model FocusSession {
+  id            Int       @id @default(autoincrement())
+  studyId       Int       @map("study_id")
+  targetMinutes Int       @map("target_minutes")
+  points        Int       @default(0)
+  startedAt     DateTime  @default(now()) @map("started_at") @db.Timestamptz(3)
+  endedAt       DateTime? @map("ended_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  study Study @relation(fields: [studyId], references: [id], onDelete: Cascade)
+
+  @@index([studyId])
+  @@map("focus_sessions")
+}
