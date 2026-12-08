@@ -14,8 +14,11 @@ const PRISMA_NOT_FOUND_CODES = ["P2025", "P2003"];
 // 에러 종류 → 상태 코드 + JSON 응답 (인자 4개여야 에러 처리용으로 인식)
 function errorHandler(error, req, res, next) {
   // 400: 형식 검사 실패
+  // - 12/9 : 검사 도구의 영어 원문("At path: targetMinutes -- Expected an integer ...")이 화면 알림에 그대로 보였음
+  //   → 화면에는 한국어 공통 문구, 원문은 서버 로그로
   if (error instanceof StructError) {
-    return res.status(400).json({ message: error.message });
+    console.warn(`[400] ${req.method} ${req.originalUrl} : ${error.message}`);
+    return res.status(400).json({ message: "입력한 값을 다시 확인해 주세요." });
   }
   if (
     error instanceof Prisma.PrismaClientKnownRequestError &&
