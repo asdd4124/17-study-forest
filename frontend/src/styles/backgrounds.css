@@ -1,5 +1,6 @@
 /* 스터디 배경 (API background 값 → 색 · 사진)
-   - --nickname-color : 배경 위 닉네임 글자색 (StudyTitle) */
+   - --nickname-color : 배경 위 닉네임 글자색 (StudyTitle)
+   - 사진 4개는 <img>로 그림 (constants/backgrounds.js의 image) → 여기서는 불러오기 전 밑색만 */
 .background-green {
   --nickname-color: var(--green-text);
   background: var(--green-bg);
@@ -16,15 +17,9 @@
   --nickname-color: var(--pink-text);
   background: var(--pink-bg);
 }
-.background-desk {
-  background: center / cover var(--photo-desk);
-}
-.background-laptop {
-  background: center / cover var(--photo-laptop);
-}
-.background-tile {
-  background: center / cover var(--photo-tile);
-}
+.background-desk,
+.background-laptop,
+.background-tile,
 .background-plant {
-  background: center / cover var(--photo-plant);
+  background: var(--photo-placeholder);
 }

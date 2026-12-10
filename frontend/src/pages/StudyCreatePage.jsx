@@ -23,7 +23,7 @@ function StudyCreatePage() {
   };
 
   return (
-    <main className="page">
+    <main className="page page-form">
       <StudyForm
         title="스터디 만들기"
         submitLabel="만들기"

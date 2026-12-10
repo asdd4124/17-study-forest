@@ -1,21 +1,32 @@
 import { useState } from "react";
 import { PASSWORD_MIN_LENGTH } from "../constants/study";
 
-// 빈 칸 에러 문구 (피그마 문구)
-const REQUIRED_MESSAGE = "*필수 입력사항입니다.";
+// 빈 칸 에러 문구 (Figma 「*스터디 이름을 입력해주세요」와 같은 꼴로 칸마다)
+const REQUIRED_MESSAGES = {
+  nickname: "*닉네임을 입력해주세요",
+  name: "*스터디 이름을 입력해주세요",
+  intro: "*소개 멘트를 작성해주세요",
+  password: "*비밀번호를 입력해주세요",
+  passwordConfirm: "*비밀번호를 다시 한 번 입력해주세요",
+};
+
+// 닉네임 · 이름 · 소개 : 공백만 입력해도 빈 칸
+function getRequiredError(values, name) {
+  return values[name].trim() ? "" : REQUIRED_MESSAGES[name];
+}
 
 // 비밀번호: 빈 값 · 최소 길이 (조건이 2개라 함수로 분리)
 function getPasswordError(password) {
-  if (!password) return REQUIRED_MESSAGE;
+  if (!password) return REQUIRED_MESSAGES.password;
   if (password.length < PASSWORD_MIN_LENGTH)
-    return `*비밀번호는 ${PASSWORD_MIN_LENGTH}자 이상 입력해 주세요.`;
+    return `*비밀번호는 ${PASSWORD_MIN_LENGTH}자 이상 입력해주세요`;
   return "";
 }
 
-// 비밀번호 확인: 빈 값 · 비밀번호와 다름
+// 비밀번호 확인: 빈 값 · 비밀번호와 다름 (Figma 「*비밀번호가 일치하지 않습니다」)
 function getPasswordConfirmError({ password, passwordConfirm }) {
-  if (!passwordConfirm) return REQUIRED_MESSAGE;
-  if (passwordConfirm !== password) return "*비밀번호가 일치하지 않습니다.";
+  if (!passwordConfirm) return REQUIRED_MESSAGES.passwordConfirm;
+  if (passwordConfirm !== password) return "*비밀번호가 일치하지 않습니다";
   return "";
 }
 
@@ -23,9 +34,9 @@ function getPasswordConfirmError({ password, passwordConfirm }) {
 // - hasPassword : 비밀번호 칸이 있는 폼인지 (만들기 O · 수정 X)
 function getErrors(values, hasPassword) {
   const errors = {
-    nickname: values.nickname.trim() ? "" : REQUIRED_MESSAGE,
-    name: values.name.trim() ? "" : REQUIRED_MESSAGE,
-    intro: values.intro.trim() ? "" : REQUIRED_MESSAGE,
+    nickname: getRequiredError(values, "nickname"),
+    name: getRequiredError(values, "name"),
+    intro: getRequiredError(values, "intro"),
   };
   if (!hasPassword) return errors;
 

@@ -1,22 +1,37 @@
+/* 만들기 · 수정 폼 (안쪽 24 24 40)
+   - 제목 → 24 → 칸마다 24 → 마지막 칸 → 40 → 버튼 */
 .study-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-width: 43rem;
-  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) var(--space-40);
 }
 .study-form-title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-24);
+  font: var(--text-xb-24);
+  color: var(--black);
+}
+.study-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
 }
 .study-form-error {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  font: var(--text-medium-14);
   color: var(--error);
 }
 .study-form-submit {
   width: 100%;
-  min-height: 3.5rem;
-  margin-top: 1rem;
-  font-size: var(--fs-lg);
+  margin-top: var(--space-40);
+}
+
+/* 모바일 : 안쪽 16 16 20, 제목 → 16, 마지막 칸 → 30 → 버튼 */
+@media (max-width: 743px) {
+  .study-form {
+    padding: var(--space-16) var(--space-16) var(--space-20);
+  }
+  .study-form-title {
+    margin-bottom: var(--space-16);
+    font: var(--text-xb-16);
+  }
+  .study-form-submit {
+    margin-top: var(--space-30);
+  }
 }
