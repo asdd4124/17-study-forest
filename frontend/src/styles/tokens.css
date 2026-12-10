@@ -143,25 +143,6 @@
   --section-width-form: 43.5rem; /* 696px · 만들기 · 수정 섹션 */
   --section-padding: var(--space-40); /* 흰 섹션 안쪽 여백 */
   --section-gap: var(--space-40); /* 섹션 사이 */
-
-  /* 옛 이름 : 페이지마다 위 Figma 토큰으로 옮기는 동안만 남겨 둠 (모두 옮기면 지움) */
-  --fs-timer: 9.375rem;
-  --fs-timer-tablet: 7.5rem;
-  --fs-timer-mobile: 5rem;
-  --fs-title: 2rem;
-  --fs-xl: 1.5rem;
-  --fs-lg: 1.25rem;
-  --fs-md: 1.125rem;
-  --fs-base: 1rem;
-  --fs-sm: 0.875rem;
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-semibold: 600;
-  --fw-bold: 700;
-  --fw-extrabold: 800;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --shadow-toast: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
 }
 
 /* 태블릿 : 섹션 폭은 화면에 맞게 (양옆 24px) */
