@@ -7,7 +7,7 @@ import "./EmojiSection.css";
 // 이모지 선택 창은 크기가 커서 "추가"를 처음 누를 때 불러오기
 const EmojiPicker = lazy(() => import("emoji-picker-react"));
 
-// 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+N.." 버튼으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
+// 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+ N.." 칩으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
 // - emojis : 많이 받은 순으로 정렬된 전체 이모지 [{ emoji, count }]
 // - onAdd : 고른 이모지 보내기
 function EmojiSection({ emojis, onAdd }) {
@@ -39,7 +39,7 @@ function EmojiSection({ emojis, onAdd }) {
       {topEmojis.length > 0 && <EmojiCounts emojis={topEmojis} />}
 
       {restEmojis.length > 0 && (
-        <div className="emoji-section-popover-wrap" ref={moreRef}>
+        <div ref={moreRef}>
           <button
             type="button"
             className="emoji-section-more"
@@ -47,14 +47,15 @@ function EmojiSection({ emojis, onAdd }) {
             onClick={toggleMore}
             aria-expanded={isMoreOpen}
           >
-            <span aria-hidden="true">+{restEmojis.length}..</span>
+            <img src="/images/icons/ic_plus_16_white.svg" alt="" width="16" height="16" />
+            <span aria-hidden="true">{restEmojis.length}..</span>
             <span className="visually-hidden">응원 이모지 {restEmojis.length}개 더 보기</span>
           </button>
           {isMoreOpen && <EmojiCounts emojis={restEmojis} className="emoji-section-popover" />}
         </div>
       )}
 
-      <div className="emoji-section-popover-wrap" ref={pickerRef}>
+      <div className="emoji-section-add-wrap" ref={pickerRef}>
         <button
           type="button"
           className="emoji-section-add"
@@ -62,13 +63,18 @@ function EmojiSection({ emojis, onAdd }) {
           onClick={togglePicker}
           aria-expanded={isPickerOpen}
         >
-          <img src="/images/icons/ic-smile.svg" alt="" width="18" height="18" />
+          <img src="/images/icons/ic_smile.svg" alt="" width="18" height="18" />
           추가
         </button>
         {isPickerOpen && (
           <div className="emoji-section-picker">
             <Suspense fallback={<p className="status-text">불러오는 중...</p>}>
-              <EmojiPicker onEmojiClick={handleEmojiClick} width="100%" autoFocusSearch />
+              <EmojiPicker
+                onEmojiClick={handleEmojiClick}
+                width="100%"
+                height="100%"
+                autoFocusSearch
+              />
             </Suspense>
           </div>
         )}

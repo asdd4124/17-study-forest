@@ -1,11 +1,18 @@
+/* 스터디 정보 한 칸 : 회색 제목 → 8 → 내용 (소개 · 현재까지 획득한 포인트) */
 .study-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--space-8);
 }
 .study-info-label {
-  font-size: var(--fs-md);
-  font-weight: var(--fw-regular);
+  font: var(--text-regular-18);
   color: var(--gray);
+}
+
+/* 모바일 : 제목 16 */
+@media (max-width: 743px) {
+  .study-info-label {
+    font: var(--text-regular-16);
+  }
 }

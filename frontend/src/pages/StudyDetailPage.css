@@ -1,34 +1,74 @@
+/* 스터디 상세 (흰 섹션 1200 · 안쪽 40)
+   - 이모지 · 링크 줄 → 24 → 제목 줄 → 16 → 소개 → 24 → 포인트 → 40 → 습관 기록표 */
 .study-detail {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
 }
-/* 응원 이모지 · 오른쪽 버튼들 (좁은 화면에서는 다음 줄로) */
 .study-detail-top {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
 }
-/* 공유하기 | 수정하기 | 스터디 삭제하기 (사이에 세로줄) */
+/* 공유하기 | 수정하기 | 스터디 삭제하기 (사이 16 · 앞 두 개와 첫 세로줄은 초록) */
 .study-detail-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-left: auto;
+  gap: var(--space-16);
+  font: var(--text-medium-16);
+  color: var(--gray);
 }
-.study-detail-actions .button + .button {
-  padding-left: 1rem;
-  border-left: 1px solid var(--gray-line);
-  border-radius: 0;
-}
-.study-detail-actions .study-detail-share {
+.study-detail-actions .study-detail-link,
+.study-detail-divider {
   color: var(--green-text);
 }
+.study-detail-divider-gray {
+  color: var(--gray);
+}
+.study-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin: var(--space-16) 0 var(--space-40);
+}
 .study-detail-intro {
-  font-size: var(--fs-md);
-  line-height: 1.6;
+  font: var(--text-medium-18-26);
+  color: var(--black);
   white-space: pre-line;
-  word-break: break-all;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 태블릿 : 포인트 → 24 → 습관 기록표 */
+@media (max-width: 1199px) {
+  .study-detail-info {
+    margin-bottom: var(--space-24);
+  }
+}
+
+/* 모바일 : 링크 줄(오른쪽 · 글자 12, 사이 8)이 먼저 → 16 → 이모지 줄 · 버튼은 [오늘의 집중][오늘의 습관] 순서 */
+@media (max-width: 743px) {
+  .study-detail-top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .study-detail-actions {
+    align-self: flex-end;
+    align-items: flex-start;
+    gap: var(--space-8);
+    min-height: 1.0625rem; /* Figma 모바일 링크 줄 높이 17 */
+    margin-top: var(--space-6);
+  }
+  .study-detail-actions .button,
+  .study-detail-divider {
+    font: var(--text-medium-12);
+  }
+  .study-detail .study-header-actions {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .study-detail-intro {
+    font: var(--text-medium-14-26);
+  }
 }
