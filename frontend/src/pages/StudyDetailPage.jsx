@@ -38,6 +38,16 @@ function StudyDetailPage() {
     saveRecentStudy(study.id);
   }, [study.id]);
 
+  // 공유하기 → 스터디 주소 복사
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast("success", "스터디 링크를 복사했어요.");
+    } catch {
+      showToast("error", "링크를 복사하지 못했어요.");
+    }
+  };
+
   // 응원 이모지 보내기 → 받은 누적 개수로 목록 갱신
   const handleAddEmoji = async (emoji) => {
     try {
@@ -85,6 +95,9 @@ function StudyDetailPage() {
         <div className="study-detail-top">
           <EmojiSection emojis={study.emojis} onAdd={handleAddEmoji} />
           <div className="study-detail-actions">
+            <Button variant="text" className="study-detail-share" onClick={handleShare}>
+              공유하기
+            </Button>
             <Button to={`/studies/${study.id}/edit`} variant="text">
               수정하기
             </Button>
