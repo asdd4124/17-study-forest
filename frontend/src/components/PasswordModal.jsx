@@ -17,7 +17,7 @@ function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
   const { toast, showToast } = useToast();
   const inputRef = useRef(null);
 
-  // 모달이 열리면 비밀번호 칸으로 포커스 (dialog는 첫 버튼인 "나가기"에 포커스를 주므로)
+  // 모달이 열리면 비밀번호 칸으로 포커스
   useEffect(() => {
     inputRef.current.focus();
   }, []);
@@ -50,23 +50,20 @@ function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
 
   return (
     <Modal labelId="password-modal-title" onClose={onClose} className="password-modal">
+      {/* "나가기"는 PC · 태블릿에서 제목 오른쪽, 모바일에서 맨 아래 (순서는 확인 버튼 다음) */}
       <form className="password-modal-form" onSubmit={handleSubmit} noValidate>
-        <div className="password-modal-header">
-          <StudyTitle
-            study={study}
-            as="h2"
-            className="password-modal-title"
-            id="password-modal-title"
-          />
-          <button type="button" className="password-modal-close" onClick={onClose}>
-            나가기
-          </button>
-        </div>
+        <StudyTitle
+          study={study}
+          as="h2"
+          className="password-modal-title"
+          id="password-modal-title"
+        />
         <p className="password-modal-desc">권한이 필요해요!</p>
 
         <PasswordInput
           ref={inputRef}
           id="password-modal-input"
+          className="password-modal-input"
           label="비밀번호"
           value={password}
           onChange={handleChange}
@@ -76,6 +73,9 @@ function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
 
         <Button type="submit" className="password-modal-submit" disabled={isSubmitting}>
           {submitLabel}
+        </Button>
+        <Button variant="text" className="password-modal-close" onClick={onClose}>
+          나가기
         </Button>
       </form>
 

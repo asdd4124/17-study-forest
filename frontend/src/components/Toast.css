@@ -5,7 +5,7 @@
   left: 50%;
   z-index: 100;
   width: max-content;
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - var(--space-16));
   padding: var(--space-14) var(--space-18);
   border-radius: var(--radius-toast);
   font: var(--text-medium-16);
