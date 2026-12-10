@@ -46,7 +46,7 @@ erDiagram
   study_emojis {
     int id PK
     int study_id FK, UK "UNIQUE (study_id, emoji)"
-    varchar emoji UK "16개 중 하나"
+    varchar emoji UK "이모지 1개"
     int count "CHECK >= 0"
     timestamptz created_at
     timestamptz updated_at
@@ -107,7 +107,7 @@ erDiagram
 | --- | --- | --- | --- |
 | id | INTEGER | PK, IDENTITY | |
 | study_id | INTEGER | NOT NULL, FK → studies (CASCADE) | 응원받은 스터디 |
-| emoji | VARCHAR(20) | NOT NULL, UNIQUE (study_id, emoji) | 이모지 (정해진 16개 중 하나, 목록은 [API 명세](./03_API명세.md#12-응원-이모지-추가)) |
+| emoji | VARCHAR(20) | NOT NULL, UNIQUE (study_id, emoji) | 이모지 1개 (검사 규칙은 [API 명세](./03_API명세.md#12-응원-이모지-추가)) |
 | count | INTEGER | NOT NULL, DEFAULT 0, CHECK ≥ 0 | 누른 횟수 |
 | created_at | TIMESTAMPTZ(3) | NOT NULL, DEFAULT now() | 처음 누른 시각 |
 | updated_at | TIMESTAMPTZ(3) | NOT NULL, DEFAULT now() | 마지막으로 누른 시각 |
@@ -169,7 +169,7 @@ erDiagram
 | studies | 48 | 최근 48일에 걸쳐 하나씩 만든 것처럼 `created_at`을 나눔, 배경 8종 6개씩, 비밀번호 모두 `study1234` (예시 데이터용) |
 | habits | 216 | 스터디마다 3~6개 |
 | habit_checks | 약 2,600 | 최근 4주 (오늘 포함 28일), 습관을 만든 날 이후만, 약 60% 체크 (실행한 날에 따라 개수가 조금 다름) |
-| study_emojis | 120 | 스터디마다 0~5종류 (16개 목록 안에서) |
+| study_emojis | 120 | 스터디마다 0~5종류 |
 | focus_sessions | 135 | 완료한 집중 기록 (스터디를 만든 뒤의 날짜만), 합계가 `studies.points` |
 
 - 더보기(6개씩) 8페이지, 포인트 정렬, 이름 검색을 모두 확인할 수 있는 양입니다.
