@@ -18,20 +18,28 @@ import { removeRecentStudy, saveRecentStudy } from "../utils/recentStudies";
 import { removeVerifiedStudy } from "../utils/studyAccess";
 import "./StudyDetailPage.css";
 
-// 비밀번호를 확인한 뒤 들어가는 페이지 (주소 · 버튼 글자 · 비밀번호 모달 버튼 글자)
+// 비밀번호를 확인한 뒤 들어가는 페이지 버튼 (주소 · 버튼 글자)
 const ENTER_PAGES = [
-  { path: "habits", label: "오늘의 습관", submitLabel: "오늘의 습관으로 가기" },
-  { path: "focus", label: "오늘의 집중", submitLabel: "오늘의 집중으로 가기" },
+  { path: "habits", label: "오늘의 습관" },
+  { path: "focus", label: "오늘의 집중" },
 ];
+
+// 비밀번호 모달 종류별 확인 버튼 글자 (Figma에는 "수정하러 가기"만 있어 나머지도 같은 꼴로)
+// - habits · focus · edit 은 확인 뒤 이동할 주소와 같은 이름
+const PASSWORD_SUBMIT_LABELS = {
+  habits: "오늘의 습관으로 가기",
+  focus: "오늘의 집중으로 가기",
+  edit: "수정하러 가기",
+  delete: "스터디 삭제하기",
+};
 
 // 스터디 상세 페이지 (/studies/:studyId)
 function StudyDetailPage() {
-  const { study, setStudy } = useOutletContext();
+  const { study, setStudy, setEditAccess } = useOutletContext();
   const navigate = useNavigate();
   const { isVerified, verify } = useStudyAccess(study.id);
   const { toast, showToast } = useToast();
-  const [enterPage, setEnterPage] = useState(null); // 비밀번호 모달을 연 페이지 버튼
-  const [isDeleting, setIsDeleting] = useState(false); // 삭제 비밀번호 모달 열림
+  const [passwordAction, setPasswordAction] = useState(null); // 열린 비밀번호 모달 (habits · focus · edit · delete)
 
   // 최근 조회한 스터디 저장 (localStorage)
   useEffect(() => {
@@ -58,35 +66,40 @@ function StudyDetailPage() {
     }
   };
 
-  // 이 탭에서 이미 비밀번호를 확인했으면 바로 이동, 아니면 비밀번호 모달
-  const handleEnterClick = (page) => {
-    if (isVerified) navigate(`/studies/${study.id}/${page.path}`);
-    else setEnterPage(page);
+  // 오늘의 습관 · 오늘의 집중 : 이 탭에서 이미 비밀번호를 확인했으면 바로 이동, 아니면 비밀번호 모달
+  const handleEnterClick = (path) => {
+    if (isVerified) navigate(`/studies/${study.id}/${path}`);
+    else setPasswordAction(path);
   };
 
-  const handleEnterSubmit = async (password) => {
+  // 수정 · 삭제 : 요청에 비밀번호가 필요해서 항상 비밀번호 모달
+  const handleEditClick = () => {
+    setPasswordAction("edit");
+  };
+
+  const handleDeleteClick = () => {
+    setPasswordAction("delete");
+  };
+
+  const handlePasswordClose = () => {
+    setPasswordAction(null);
+  };
+
+  // 비밀번호가 맞으면 (틀리면 모달이 경고 토스트)
+  // - 삭제 : 최근 조회 · 비밀번호 확인 목록에서도 빼고 스터디 목록으로 (뒤로 가기로 돌아오지 않도록 replace)
+  // - 수정 : 수정 요청에 쓸 비밀번호를 공통 틀에 맡기고 수정 페이지로 · 습관 · 집중 : 그 페이지로
+  const handlePasswordSubmit = async (password) => {
+    if (passwordAction === "delete") {
+      await deleteStudy(study.id, password);
+      removeRecentStudy(study.id);
+      removeVerifiedStudy(study.id);
+      navigate("/", { replace: true });
+      return;
+    }
+
     await verify(password);
-    navigate(`/studies/${study.id}/${enterPage.path}`);
-  };
-
-  const handleEnterClose = () => {
-    setEnterPage(null);
-  };
-
-  const handleDeleteOpen = () => {
-    setIsDeleting(true);
-  };
-
-  const handleDeleteClose = () => {
-    setIsDeleting(false);
-  };
-
-  // 삭제 → 최근 조회 · 비밀번호 확인 목록에서도 빼고 스터디 목록으로 (뒤로 가기로 돌아오지 않도록 replace)
-  const handleDeleteSubmit = async (password) => {
-    await deleteStudy(study.id, password);
-    removeRecentStudy(study.id);
-    removeVerifiedStudy(study.id);
-    navigate("/", { replace: true });
+    if (passwordAction === "edit") setEditAccess({ studyId: study.id, password });
+    navigate(`/studies/${study.id}/${passwordAction}`);
   };
 
   return (
@@ -101,13 +114,13 @@ function StudyDetailPage() {
             <span className="study-detail-divider" aria-hidden="true">
               |
             </span>
-            <Button to={`/studies/${study.id}/edit`} variant="text" className="study-detail-link">
+            <Button variant="text" className="study-detail-link" onClick={handleEditClick}>
               수정하기
             </Button>
             <span className="study-detail-divider study-detail-divider-gray" aria-hidden="true">
               |
             </span>
-            <Button variant="text" onClick={handleDeleteOpen}>
+            <Button variant="text" onClick={handleDeleteClick}>
               스터디 삭제하기
             </Button>
           </div>
@@ -119,7 +132,7 @@ function StudyDetailPage() {
               key={page.path}
               variant="outline"
               hasArrow
-              onClick={() => handleEnterClick(page)}
+              onClick={() => handleEnterClick(page.path)}
             >
               {page.label}
             </Button>
@@ -138,20 +151,12 @@ function StudyDetailPage() {
         <HabitRecordTable studyId={study.id} />
       </article>
 
-      {enterPage && (
+      {passwordAction && (
         <PasswordModal
           study={study}
-          submitLabel={enterPage.submitLabel}
-          onSubmit={handleEnterSubmit}
-          onClose={handleEnterClose}
-        />
-      )}
-      {isDeleting && (
-        <PasswordModal
-          study={study}
-          submitLabel="스터디 삭제하기"
-          onSubmit={handleDeleteSubmit}
-          onClose={handleDeleteClose}
+          submitLabel={PASSWORD_SUBMIT_LABELS[passwordAction]}
+          onSubmit={handlePasswordSubmit}
+          onClose={handlePasswordClose}
         />
       )}
       {toast && <Toast key={toast.id} type={toast.type} message={toast.message} />}
