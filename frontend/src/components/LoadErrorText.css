@@ -1,0 +1,9 @@
+/* "다시 불러오기" : 안내 문구와 같은 크기 · 초록 글자 (나가기와 같은 색), 마우스를 올리면 밑줄
+   - 안내 상자가 클릭을 통과시킬 때(목록 가운데 안내 : 위 검색 · 정렬을 가리지 않게)도 버튼은 누를 수 있게 */
+.load-error-retry {
+  margin-left: var(--space-8);
+  font: inherit;
+  color: var(--green-text);
+  vertical-align: baseline;
+  pointer-events: auto;
+}

@@ -1,12 +1,14 @@
 import useRecentStudies from "../hooks/useRecentStudies";
+import LoadErrorText from "./LoadErrorText";
+import LoadingText from "./LoadingText";
 import StudyCard from "./StudyCard";
 import "./RecentStudies.css";
 
 // 최근 조회한 스터디 (목록 페이지 상단, localStorage)
 function RecentStudies() {
-  const { studies, isLoading } = useRecentStudies();
+  const { studies, isLoading, error, reload } = useRecentStudies();
 
-  const isEmpty = !isLoading && studies.length === 0;
+  const isEmpty = !isLoading && !error && studies.length === 0;
 
   return (
     <section className="panel recent-studies" aria-labelledby="recent-studies-title">
@@ -24,6 +26,16 @@ function RecentStudies() {
         </ul>
       )}
 
+      {isLoading && (
+        <p className="status-text recent-studies-empty">
+          <LoadingText />
+        </p>
+      )}
+      {error && (
+        <p className="status-text recent-studies-empty">
+          <LoadErrorText message="최근 조회한 스터디를 불러오지 못했어요." onRetry={reload} />
+        </p>
+      )}
       {isEmpty && <p className="status-text recent-studies-empty">아직 조회한 스터디가 없어요</p>}
     </section>
   );

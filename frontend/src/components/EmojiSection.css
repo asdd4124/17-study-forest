@@ -75,6 +75,17 @@
   box-shadow: var(--shadow-popover);
   overflow: hidden;
 }
+/* 선택 창 파일을 받지 못했을 때 안내 (선택 창 가운데) */
+.emoji-section-picker-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  font: var(--text-medium-16);
+  color: var(--gray);
+}
+
 /* 선택 창 라이브러리 (emoji-picker-react)
    - Figma 예시 그림은 라이브러리 기본 모양(350 × 450)을 0.82배로 줄인 것 → 크기 변수도 0.82배
    - 테두리는 바깥 상자가 그리므로 지우기 */

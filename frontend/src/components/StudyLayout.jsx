@@ -1,17 +1,25 @@
 import { useState } from "react";
 import { Outlet, useParams } from "react-router";
 import useFetch from "../hooks/useFetch";
+import LoadErrorText from "./LoadErrorText";
+import LoadingText from "./LoadingText";
 import NotFoundPage from "../pages/NotFoundPage";
 import { getStudy } from "../api/studies";
 import { isNotFoundError } from "../utils/error";
 
 // 스터디를 불러오는 중 · 불러오지 못했을 때 화면 (없는 스터디는 404 페이지)
-function StudyStatus({ error }) {
+function StudyStatus({ error, onRetry }) {
   return isNotFoundError(error) ? (
     <NotFoundPage />
   ) : (
     <main className="page">
-      <p className="status-text">{error ? "스터디를 불러오지 못했어요." : "불러오는 중..."}</p>
+      <p className="status-text">
+        {error ? (
+          <LoadErrorText message="스터디를 불러오지 못했어요." onRetry={onRetry} />
+        ) : (
+          <LoadingText />
+        )}
+      </p>
     </main>
   );
 }
@@ -22,13 +30,13 @@ function StudyStatus({ error }) {
 //   (저장소에 남기지 않고 메모리에만 · 수정 페이지를 떠나면 지움)
 function StudyLayout() {
   const { studyId } = useParams();
-  const { data: study, setData: setStudy, error } = useFetch(getStudy, studyId);
+  const { data: study, setData: setStudy, error, reload } = useFetch(getStudy, studyId);
   const [editAccess, setEditAccess] = useState(null);
 
   return study ? (
     <Outlet context={{ study, setStudy, editAccess, setEditAccess }} />
   ) : (
-    <StudyStatus error={error} />
+    <StudyStatus error={error} onRetry={reload} />
   );
 }
 
