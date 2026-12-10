@@ -1,0 +1,12 @@
+/* 5초가 넘었을 때 아래 한 줄 (안내 문구보다 조금 작게) */
+.loading-text-hint {
+  display: block;
+  margin-top: var(--space-8);
+  font: var(--text-medium-16);
+}
+
+@media (max-width: 743px) {
+  .loading-text-hint {
+    font: var(--text-medium-14);
+  }
+}

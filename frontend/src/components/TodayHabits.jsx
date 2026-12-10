@@ -3,6 +3,8 @@ import useFetch from "../hooks/useFetch";
 import useToast from "../hooks/useToast";
 import Button from "./Button";
 import HabitEditModal from "./HabitEditModal";
+import LoadErrorText from "./LoadErrorText";
+import LoadingText from "./LoadingText";
 import Toast from "./Toast";
 import { checkHabit, getTodayHabits, saveHabits, uncheckHabit } from "../api/habits";
 import { joinClassNames } from "../utils/className";
@@ -11,7 +13,7 @@ import "./TodayHabits.css";
 
 // 오늘의 습관 목록 (누르면 체크 · 다시 누르면 해제, 체크 여부는 날짜별로 저장)
 function TodayHabits({ studyId }) {
-  const { data, setData, isLoading, error } = useFetch(getTodayHabits, studyId);
+  const { data, setData, isLoading, error, reload } = useFetch(getTodayHabits, studyId);
   const { toast, showToast } = useToast();
   const [isEditing, setIsEditing] = useState(false); // 목록 수정 모달 열림
 
@@ -69,8 +71,16 @@ function TodayHabits({ studyId }) {
         </Button>
       </div>
 
-      {isLoading && <p className="status-text">불러오는 중...</p>}
-      {error && <p className="status-text">오늘의 습관을 불러오지 못했어요.</p>}
+      {isLoading && (
+        <p className="status-text">
+          <LoadingText />
+        </p>
+      )}
+      {error && (
+        <p className="status-text">
+          <LoadErrorText message="오늘의 습관을 불러오지 못했어요." onRetry={reload} />
+        </p>
+      )}
       {isEmpty && (
         <p className="today-habits-empty">
           아직 습관이 없어요

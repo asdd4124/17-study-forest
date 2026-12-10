@@ -1,4 +1,6 @@
 import useFetch from "../hooks/useFetch";
+import LoadErrorText from "./LoadErrorText";
+import LoadingText from "./LoadingText";
 import { getHabitRecords } from "../api/habits";
 import { EMPTY_STICKER, HABIT_STICKERS, WEEK_DAYS } from "../constants/habit";
 import { joinClassNames } from "../utils/className";
@@ -7,7 +9,7 @@ import "./HabitRecordTable.css";
 // 습관 기록표 (이번 주 월~일, 습관마다 한 날은 색 스티커 · 안 한 날은 빈 스티커)
 // - 표가 없을 때(불러오는 중 · 에러 · 습관 없음)는 안내 문구를 상자 가운데에
 function HabitRecordTable({ studyId }) {
-  const { data: records, isLoading, error } = useFetch(getHabitRecords, studyId);
+  const { data: records, isLoading, error, reload } = useFetch(getHabitRecords, studyId);
 
   const hasHabits = records?.habits.length > 0;
   const isEmpty = records?.habits.length === 0;
@@ -21,8 +23,16 @@ function HabitRecordTable({ studyId }) {
         습관 기록표
       </h2>
 
-      {isLoading && <p className="habit-record-notice">불러오는 중...</p>}
-      {error && <p className="habit-record-notice">습관 기록표를 불러오지 못했어요.</p>}
+      {isLoading && (
+        <p className="habit-record-notice">
+          <LoadingText />
+        </p>
+      )}
+      {error && (
+        <p className="habit-record-notice">
+          <LoadErrorText message="습관 기록표를 불러오지 못했어요." onRetry={reload} />
+        </p>
+      )}
       {isEmpty && (
         <p className="habit-record-notice">
           아직 습관이 없어요

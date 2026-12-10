@@ -1,6 +1,8 @@
 import { useState } from "react";
 import useStudyList from "../hooks/useStudyList";
 import Button from "./Button";
+import LoadErrorText from "./LoadErrorText";
+import LoadingText from "./LoadingText";
 import SearchForm from "./SearchForm";
 import SortDropdown from "./SortDropdown";
 import StudyCard from "./StudyCard";
@@ -14,7 +16,7 @@ function StudyBrowse() {
   const [orderBy, setOrderBy] = useState(ORDER_BY.RECENT);
   const [page, setPage] = useState(1);
 
-  const { studies, isLoading, error, hasMore } = useStudyList({ page, orderBy, keyword });
+  const { studies, isLoading, error, hasMore, reload } = useStudyList({ page, orderBy, keyword });
 
   const isEmpty = !isLoading && !error && studies.length === 0;
   // 카드가 하나도 없을 때 안내 문구는 섹션 가운데 (불러오는 중은 도구 아래)
@@ -66,8 +68,8 @@ function StudyBrowse() {
 
       {(isLoading || error || isEmpty) && (
         <p className={joinClassNames("status-text", isNoticeCentered && "study-browse-empty")}>
-          {isLoading && "불러오는 중..."}
-          {error && "스터디 목록을 불러오지 못했어요."}
+          {isLoading && <LoadingText />}
+          {error && <LoadErrorText message="스터디 목록을 불러오지 못했어요." onRetry={reload} />}
           {isEmpty &&
             (keyword ? `"${keyword}"에 대한 검색 결과가 없어요` : "아직 둘러 볼 스터디가 없어요")}
         </p>
