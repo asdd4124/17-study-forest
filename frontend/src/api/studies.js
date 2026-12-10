@@ -20,3 +20,10 @@ export async function getStudy(studyId) {
   const response = await instance.get(`/studies/${studyId}`);
   return response.data; // { id, nickname, name, intro, background, points, emojis, ... }
 }
+
+// 3. 스터디 생성 (POST /studies)
+// - study : { nickname, name, intro, background, password }
+export async function createStudy(study) {
+  const response = await instance.post("/studies", study);
+  return response.data; // 만든 스터디 { id, nickname, name, ... }
+}
