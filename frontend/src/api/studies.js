@@ -1,0 +1,16 @@
+import instance from "./instance";
+import { ORDER_BY, STUDY_PAGE_SIZE } from "../constants/study";
+
+// 1. 스터디 목록 조회 (GET /studies)
+// - orderBy : ORDER_BY.RECENT(최근 순) · ORDER_BY.OLDEST(오래된 순)
+export async function getStudies({
+  page = 1,
+  pageSize = STUDY_PAGE_SIZE,
+  orderBy = ORDER_BY.RECENT,
+  keyword = "",
+} = {}) {
+  const response = await instance.get("/studies", {
+    params: { page, pageSize, orderBy, keyword },
+  });
+  return response.data; // { list, totalCount }
+}

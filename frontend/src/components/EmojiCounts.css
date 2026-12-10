@@ -1,0 +1,15 @@
+.emoji-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.emoji-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.4);
+  font-size: var(--fs-sm);
+  color: var(--white);
+}

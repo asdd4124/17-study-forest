@@ -1,0 +1,8 @@
+.study-title {
+  font-weight: var(--fw-bold);
+  color: var(--black);
+  word-break: break-all;
+}
+.study-title-nickname {
+  color: var(--nickname-color, var(--green-text));
+}

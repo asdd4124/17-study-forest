@@ -1,0 +1,30 @@
+/* 스터디 배경 (API background 값 → 색 · 사진)
+   - --nickname-color : 배경 위 닉네임 글자색 (StudyTitle) */
+.background-green {
+  --nickname-color: var(--green-text);
+  background: var(--green-bg);
+}
+.background-cream {
+  --nickname-color: var(--yellow-text);
+  background: var(--yellow-bg);
+}
+.background-mist {
+  --nickname-color: var(--blue-text);
+  background: var(--blue-bg);
+}
+.background-ink {
+  --nickname-color: var(--pink-text);
+  background: var(--pink-bg);
+}
+.background-leaf {
+  background: center / cover var(--photo-leaf);
+}
+.background-dawn {
+  background: center / cover var(--photo-dawn);
+}
+.background-grid {
+  background: center / cover var(--photo-grid);
+}
+.background-night {
+  background: center / cover var(--photo-night);
+}
