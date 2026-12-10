@@ -1,11 +1,13 @@
 import { Route, Routes } from "react-router";
 import Layout from "./components/Layout";
+import StudyAccessGate from "./components/StudyAccessGate";
 import StudyLayout from "./components/StudyLayout";
 import HabitsPage from "./pages/HabitsPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import StudyCreatePage from "./pages/StudyCreatePage";
 import StudyDetailPage from "./pages/StudyDetailPage";
+import StudyEditPage from "./pages/StudyEditPage";
 
 // 주소별 페이지 연결
 function App() {
@@ -16,7 +18,15 @@ function App() {
         <Route path="/studies/new" element={<StudyCreatePage />} />
         <Route path="/studies/:studyId" element={<StudyLayout />}>
           <Route index element={<StudyDetailPage />} />
-          <Route path="habits" element={<HabitsPage />} />
+          <Route path="edit" element={<StudyEditPage />} />
+          <Route
+            path="habits"
+            element={
+              <StudyAccessGate submitLabel="오늘의 습관으로 가기">
+                <HabitsPage />
+              </StudyAccessGate>
+            }
+          />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
