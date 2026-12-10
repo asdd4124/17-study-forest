@@ -38,7 +38,7 @@ WITH
     ] AS list
   ),
   backgrounds AS (
-    SELECT ARRAY['green', 'cream', 'mist', 'ink', 'leaf', 'dawn', 'grid', 'night'] AS list
+    SELECT ARRAY['green', 'yellow', 'blue', 'pink', 'desk', 'laptop', 'tile', 'plant'] AS list
   )
 INSERT INTO studies (nickname, name, intro, background, password, created_at, updated_at)
 SELECT

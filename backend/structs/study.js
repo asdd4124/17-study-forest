@@ -16,7 +16,7 @@ import { IntegerString, MAX_INTEGER } from "./common.js";
 // 스터디 요청 값 검사 (길이는 DDL, 프론트 유효성 검사와 같은 기준)
 
 // 배경 키 (프론트 constants/backgrounds.js와 같은 목록)
-export const BACKGROUNDS = ["green", "cream", "mist", "ink", "leaf", "dawn", "grid", "night"];
+export const BACKGROUNDS = ["green", "yellow", "blue", "pink", "desk", "laptop", "tile", "plant"];
 
 // 목록 정렬 (최근순, 오래된순, 많은 포인트순, 적은 포인트순)
 export const STUDY_ORDER_BY = ["recent", "oldest", "pointsDesc", "pointsAsc"];

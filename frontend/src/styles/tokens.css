@@ -28,10 +28,10 @@
   --pink-text: #bc3c6a; /* pink/pink_text_BC3C6A */
 
   /* 스터디 배경 사진 (사진 파일을 받기 전까지 그라데이션) */
-  --photo-leaf: linear-gradient(135deg, #4d6b45, #9cbf8a);
-  --photo-dawn: linear-gradient(135deg, #6b5a7a, #e7b49b);
-  --photo-grid: linear-gradient(135deg, #5f6b73, #b9c3c8);
-  --photo-night: linear-gradient(135deg, #1f2a44, #56607e);
+  --photo-desk: linear-gradient(135deg, #4d6b45, #9cbf8a); /* 사진 1 · 책상 위 태블릿 */
+  --photo-laptop: linear-gradient(135deg, #6b5a7a, #e7b49b); /* 사진 2 · 노트북 + 화분 */
+  --photo-tile: linear-gradient(135deg, #5f6b73, #b9c3c8); /* 사진 3 · 타일 무늬 */
+  --photo-plant: linear-gradient(135deg, #1f2a44, #56607e); /* 사진 4 · 몬스테라 잎 */
   --photo-dim: rgba(0, 0, 0, 0.4); /* 사진 위 글자가 잘 보이도록 어둡게 */
 
   /* 글자: 글꼴 1ea · 크기 · 굵기 */
