@@ -40,10 +40,13 @@
   overflow-wrap: anywhere;
 }
 
-/* 태블릿 : 포인트 → 24 → 습관 기록표 */
+/* 태블릿 : 포인트 → 24 → 습관 기록표 · 제목 줄 버튼 사이 8 (Figma 상세 태블릿) */
 @media (max-width: 1199px) {
   .study-detail-info {
     margin-bottom: var(--space-24);
+  }
+  .study-detail .study-header-actions {
+    gap: var(--space-8);
   }
 }
 

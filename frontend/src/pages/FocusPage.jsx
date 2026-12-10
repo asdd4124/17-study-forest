@@ -16,7 +16,7 @@ function FocusPage() {
   };
 
   return (
-    <main className="page page-wide">
+    <main className="page page-wide page-study">
       <article className="panel panel-tool focus-page">
         <div className="panel-tool-top">
           <StudyHeader study={study}>

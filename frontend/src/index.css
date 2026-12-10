@@ -47,6 +47,10 @@ main {
 .page-form {
   max-width: calc(var(--section-width-form) + var(--page-gutter) * 2);
 }
+/* 스터디 상세 · 오늘의 습관 · 오늘의 집중 : 태블릿에서 헤더 아래 16 (Figma 태블릿 116 · 목록 · 만들기는 120) */
+.page-study {
+  padding-top: var(--page-top-study);
+}
 
 /* 흰 섹션 (목록 섹션 · 상세 · 오늘의 습관 · 오늘의 집중 · 만들기 공통) */
 .panel {
