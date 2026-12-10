@@ -3,8 +3,13 @@ import { Prisma } from "../generated/prisma/client.ts";
 import HttpError from "../exceptions/HttpError.js";
 
 // Prisma 에러 중 400으로 응답할 코드 (검사를 통과했지만 DB가 받지 못하는 값)
-// - P2000 : 칸 길이 초과, P2020 : 숫자 범위 초과, P2039 : 글자에 NUL(\0) 문자 포함
-const PRISMA_BAD_REQUEST_CODES = ["P2000", "P2020", "P2039"];
+// - P2000 : 칸 길이 초과, P2020 : 숫자 범위 초과
+const PRISMA_BAD_REQUEST_CODES = ["P2000", "P2020"];
+
+// P2039(Prisma가 따로 분류하지 않은 DB 에러) 중 400으로 응답할 PostgreSQL 에러 코드
+// - 22021 : 글자에 NUL(\0) 문자 포함, 23514 : CHECK 제약조건 위반
+// - P2039에는 권한·시간 초과 같은 서버 문제도 섞여 있으므로 나머지는 500
+const POSTGRES_BAD_REQUEST_CODES = ["22021", "23514"];
 
 // Prisma 에러 중 404로 응답할 코드
 // - P2025 : 수정·삭제할 대상이 없음 (확인 직후 다른 요청이 먼저 삭제한 경우)
@@ -18,6 +23,18 @@ const REQUEST_ERROR_MESSAGES = {
   415: "지원하지 않는 요청 형식입니다.",
 };
 
+// 요청 값 때문에 DB가 받지 못한 에러인지 (Prisma 에러 코드 + PostgreSQL 에러 코드로 판단)
+function isPrismaBadRequest(error) {
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError)) {
+    return false;
+  }
+  const postgresCode = error.meta?.driverAdapterError?.cause?.originalCode;
+  return (
+    PRISMA_BAD_REQUEST_CODES.includes(error.code) ||
+    (error.code === "P2039" && POSTGRES_BAD_REQUEST_CODES.includes(postgresCode))
+  );
+}
+
 // 에러 종류 → 상태 코드 + JSON 응답 (인자 4개여야 에러 처리용으로 인식)
 function errorHandler(error, req, res, next) {
   // 400: 형식 검사 실패
@@ -27,10 +44,8 @@ function errorHandler(error, req, res, next) {
     console.warn(`[400] ${req.method} ${req.originalUrl} : ${error.message}`);
     return res.status(400).json({ message: "입력한 값을 다시 확인해 주세요." });
   }
-  if (
-    error instanceof Prisma.PrismaClientKnownRequestError &&
-    PRISMA_BAD_REQUEST_CODES.includes(error.code)
-  ) {
+  if (isPrismaBadRequest(error)) {
+    console.warn(`[400] ${req.method} ${req.originalUrl} : ${error.message}`);
     return res.status(400).json({ message: "처리할 수 없는 값이 있습니다." });
   }
 
