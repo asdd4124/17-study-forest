@@ -1,12 +1,19 @@
+import { useEffect } from "react";
 import { useOutletContext } from "react-router";
 import HabitRecordTable from "../components/HabitRecordTable";
 import PointBadge from "../components/PointBadge";
 import StudyTitle from "../components/StudyTitle";
+import { saveRecentStudy } from "../utils/recentStudies";
 import "./StudyDetailPage.css";
 
 // 스터디 상세 페이지 (/studies/:studyId)
 function StudyDetailPage() {
   const { study } = useOutletContext();
+
+  // 최근 조회한 스터디 저장 (localStorage)
+  useEffect(() => {
+    saveRecentStudy(study.id);
+  }, [study.id]);
 
   return (
     <main className="page">

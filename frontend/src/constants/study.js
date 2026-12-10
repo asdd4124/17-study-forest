@@ -13,6 +13,9 @@ export const SORT_OPTIONS = [
 // 스터디 목록 한 번에 불러오는 개수 ("더보기"를 누를 때마다 6개씩)
 export const STUDY_PAGE_SIZE = 6;
 
+// 최근 조회한 스터디 최대 개수 (목록 페이지 상단)
+export const RECENT_STUDY_MAX = 3;
+
 // 스터디 입력값 길이 (백엔드 CreateStudy 규칙과 같게)
 export const NICKNAME_MAX_LENGTH = 10;
 export const NAME_MAX_LENGTH = 30;
