@@ -11,7 +11,7 @@ import {
   trimmed,
   type,
 } from "superstruct";
-import { IntegerString, MAX_INTEGER } from "./common.js";
+import { IntegerString } from "./common.js";
 
 // 스터디 요청 값 검사 (길이는 DDL, 프론트 유효성 검사와 같은 기준)
 
@@ -22,11 +22,14 @@ export const BACKGROUNDS = ["green", "yellow", "blue", "pink", "desk", "laptop",
 export const STUDY_ORDER_BY = ["recent", "oldest", "pointsDesc", "pointsAsc"];
 
 const MAX_PAGE_SIZE = 30; // 한 번에 너무 많이 조회하지 않도록 제한
+// page 상한 : 너무 큰 값은 DB에서 OFFSET((page - 1) × pageSize)이 32비트로 감겨 1페이지가 다시 나옴 (12/11 리뷰)
+// → 30 × 10000 = 30만 건까지면 충분하고 감기지 않음
+const MAX_PAGE = 10000;
 
 // 목록 쿼리 (?page=1&pageSize=6&orderBy=recent&keyword=검색어)
 // - type : 정해진 키 외의 쿼리가 와도 400으로 막지 않음
 export const StudyListQuery = type({
-  page: defaulted(size(IntegerString, 1, MAX_INTEGER), 1),
+  page: defaulted(size(IntegerString, 1, MAX_PAGE), 1),
   pageSize: defaulted(size(IntegerString, 1, MAX_PAGE_SIZE), 6),
   orderBy: defaulted(enums(STUDY_ORDER_BY), "recent"),
   keyword: defaulted(trimmed(string()), ""),
