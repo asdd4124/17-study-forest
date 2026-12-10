@@ -3,8 +3,10 @@
   flex-direction: column;
   gap: 1.5rem;
 }
+/* 응원 이모지 · 오른쪽 버튼들 (좁은 화면에서는 다음 줄로) */
 .study-detail-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
@@ -19,6 +21,7 @@
 .study-detail-actions .button + .button {
   padding-left: 1rem;
   border-left: 1px solid var(--gray-line);
+  border-radius: 0;
 }
 .study-detail-actions .study-detail-share {
   color: var(--green-text);
