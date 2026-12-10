@@ -18,19 +18,21 @@ export function findActiveWithChecks(studyId, checkDate) {
 
 // 주간 기록표 : 그 주에 존재했던 습관 + 그 주의 체크 기록 (날짜순)
 // - 주가 끝난 뒤에 만든 습관, 주가 시작되기 전에 삭제한 습관은 제외
+// - 그 주에 삭제한 습관은 그 주에 체크한 날이 있을 때만 (기록은 남기고, 체크 없이 지운 습관은 빈 줄로 남지 않게)
 // - 체크 날짜는 orderBy가 없으면 DB에 저장된 순서대로 와서 습관마다 순서가 달라짐 → 날짜순 고정
 export function findForWeek(studyId, { weekStartAt, weekEndAt, firstDate, lastDate }) {
+  const weekChecks = { checkDate: { gte: firstDate, lte: lastDate } };
   return prisma.habit.findMany({
     where: {
       studyId,
       createdAt: { lt: weekEndAt },
-      OR: [{ deletedAt: null }, { deletedAt: { gte: weekStartAt } }],
+      OR: [{ deletedAt: null }, { deletedAt: { gte: weekStartAt }, checks: { some: weekChecks } }],
     },
     orderBy: { id: "asc" },
     select: {
       ...HABIT_SELECT,
       checks: {
-        where: { checkDate: { gte: firstDate, lte: lastDate } },
+        where: weekChecks,
         orderBy: { checkDate: "asc" },
         select: { checkDate: true },
       },
