@@ -1,80 +1,142 @@
+/* 습관 목록 모달 (Figma PC · 태블릿 648 × 861 : 1px 회색 테두리 포함 안쪽 40 24 / 모바일 344 : 테두리 없이 안쪽 16 16 24)
+   - 제목 → 24 → 습관 칸 (54, 사이 20 · 모바일 8) → 20 (모바일 24) → + 버튼 → 24 → [취소] [수정 완료]
+   - 습관이 많아 화면을 넘치면 목록만 안쪽 스크롤 */
 .habit-edit {
-  max-width: 40.5rem;
-  padding: 1.5rem 1rem;
+  padding: calc(var(--space-40) - 1px) calc(var(--space-24) - 1px);
+  border: 1px solid var(--gray-line);
+}
+.habit-edit[open] {
+  display: flex;
+  flex-direction: column;
 }
 .habit-edit-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  min-height: 0;
 }
 .habit-edit-title {
-  text-align: center;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 1.8125rem;
+  font: var(--text-xb-24);
+  color: var(--black);
 }
+
+/* 목록 : 포커스 테두리가 스크롤 영역에 잘리지 않게 안쪽 4 (바깥은 -4로 자리 맞춤) */
 .habit-edit-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-height: 50vh;
-  padding: 0.25rem 0.5rem;
+  gap: var(--space-20);
+  min-height: 0;
+  margin: calc(var(--space-24) - var(--space-4)) calc(var(--space-4) * -1) 0;
+  padding: var(--space-4);
   overflow-y: auto;
 }
+
+/* 한 줄 : 이름 칸 400 가운데 + 오른쪽 8에 삭제 버튼
+   - position: relative → 화면에 숨긴 라벨(absolute)도 스크롤 목록 안에 머물게 (모달 전체가 스크롤되지 않게) */
 .habit-edit-item {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 25rem 1fr;
   align-items: center;
-  gap: 1rem;
 }
 .habit-edit-input {
-  flex: 1;
-  min-width: 0;
+  grid-column: 2;
+  width: 100%;
   height: 3.375rem;
-  padding: 0 1.5rem;
+  padding: 0 var(--space-24);
   border: none;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-section);
   background: var(--gray-bg);
   text-align: center;
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-bold);
+  text-decoration-line: underline;
+  font: var(--text-bold-16);
   color: var(--gray);
 }
-.habit-edit-input:focus {
-  outline: 2px solid var(--brand);
+/* 이름이 빈 칸 : 가운데 밑줄만 (Figma 127.5 × 1.8, 위에서 36) */
+.habit-edit-input-empty {
+  background: linear-gradient(var(--gray), var(--gray)) center 2.25rem / 7.96875rem 0.1125rem
+    no-repeat var(--gray-bg);
 }
 .habit-edit-input[aria-invalid="true"] {
-  outline: 2px solid var(--error);
+  outline: var(--focus-ring);
+  outline-color: var(--error);
 }
+
+/* 삭제 : 분홍 원 48 + 빨간 휴지통 24 */
 .habit-edit-delete {
-  flex-shrink: 0;
+  justify-self: start;
   display: flex;
+  margin-left: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--pink-bg);
+  transition: filter 0.15s;
 }
+.habit-edit-delete:hover {
+  filter: brightness(0.95);
+}
+
+/* + : 투명 · 2px 진한 테두리 (400 × 54) */
 .habit-edit-add {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  max-width: 25rem;
   height: 3.375rem;
-  margin: 0 4rem 0 0.5rem;
-  border: 2px dashed var(--gray-line);
-  border-radius: var(--radius-lg);
+  margin: calc(var(--space-20) - var(--space-4)) auto 0;
+  border: 2px solid var(--black);
+  border-radius: var(--radius-section);
+  transition: background-color 0.15s;
 }
+.habit-edit-add:hover {
+  background: var(--bg);
+}
+
 .habit-edit-error {
+  margin-top: var(--space-16);
   text-align: center;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  font: var(--text-medium-14);
   color: var(--error);
 }
+
+/* [취소 288] 24 [수정 완료 288] */
 .habit-edit-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: var(--space-24);
+  margin-top: var(--space-24);
 }
 
-/* 모바일: 버튼 사이 간격 줄이기 */
+/* 모바일 : 이름 칸 256 + 8 + 삭제 48, 버튼 [140] 16 [140] 가운데 */
 @media (max-width: 743px) {
-  .habit-edit-actions {
-    gap: 0.75rem;
+  .habit-edit {
+    padding: var(--space-16) var(--space-16) var(--space-24);
+    border: none;
+  }
+  .habit-edit-title {
+    font: var(--text-xb-20);
+  }
+  .habit-edit-list {
+    gap: var(--space-8);
+  }
+  .habit-edit-item {
+    grid-template-columns: 1fr auto;
   }
   .habit-edit-input {
-    font-size: var(--fs-base);
+    grid-column: 1;
+    font: var(--text-bold-14);
+  }
+  .habit-edit-add {
+    max-width: none;
+    margin-top: calc(var(--space-24) - var(--space-4));
+  }
+  .habit-edit-actions {
+    grid-template-columns: repeat(2, 8.75rem);
+    justify-content: center;
+    gap: var(--space-16);
   }
 }

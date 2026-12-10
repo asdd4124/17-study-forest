@@ -1,6 +1,7 @@
 import { useState } from "react";
 import useFetch from "../hooks/useFetch";
 import useToast from "../hooks/useToast";
+import Button from "./Button";
 import HabitEditModal from "./HabitEditModal";
 import Toast from "./Toast";
 import { checkHabit, getTodayHabits, saveHabits, uncheckHabit } from "../api/habits";
@@ -55,17 +56,17 @@ function TodayHabits({ studyId }) {
   return (
     <section className="today-habits" aria-labelledby="today-habits-title">
       <div className="today-habits-header">
-        <h2 className="section-title" id="today-habits-title">
+        <h2 className="today-habits-title" id="today-habits-title">
           오늘의 습관
         </h2>
-        <button
-          type="button"
+        <Button
+          variant="text"
           className="today-habits-edit"
           onClick={handleEditOpen}
           disabled={!data}
         >
           목록 수정
-        </button>
+        </Button>
       </div>
 
       {isLoading && <p className="status-text">불러오는 중...</p>}
