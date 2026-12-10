@@ -77,12 +77,13 @@
   gap: var(--space-24);
 }
 
-/* Start! · Stop! (Figma : 아이콘 44 + 16 + 글자 묶음이 가운데보다 13.5 왼쪽) */
+/* Start! · Stop! 333 × 60 : 아이콘 44 + 16 + 글자 칸 90 묶음을 버튼 가운데에
+   (Figma는 묶음이 13.5 · 모바일 4 왼쪽으로 치우침 → spec 6-19 권장대로 가운데) */
 .focus-timer-main {
   gap: var(--space-16);
   width: 20.8125rem;
   min-height: 3.75rem;
-  padding: 0 1.6875rem 0 0;
+  padding: 0;
   border-radius: var(--radius-pill);
   font: var(--text-xb-28);
   text-shadow: none;
@@ -155,7 +156,6 @@
     gap: var(--space-8);
     width: 8.75rem;
     min-height: 2.8125rem;
-    padding-right: var(--space-8);
     font: var(--text-xb-18);
   }
   .focus-timer-main img {
