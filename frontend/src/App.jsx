@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router";
 import Layout from "./components/Layout";
 import StudyLayout from "./components/StudyLayout";
+import HabitsPage from "./pages/HabitsPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import StudyCreatePage from "./pages/StudyCreatePage";
@@ -15,6 +16,7 @@ function App() {
         <Route path="/studies/new" element={<StudyCreatePage />} />
         <Route path="/studies/:studyId" element={<StudyLayout />}>
           <Route index element={<StudyDetailPage />} />
+          <Route path="habits" element={<HabitsPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

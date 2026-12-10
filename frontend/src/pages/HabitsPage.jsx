@@ -1,0 +1,33 @@
+import { useOutletContext } from "react-router";
+import useNow from "../hooks/useNow";
+import Button from "../components/Button";
+import CurrentTime from "../components/CurrentTime";
+import StudyHeader from "../components/StudyHeader";
+import TodayHabits from "../components/TodayHabits";
+import { formatDate } from "../utils/date";
+import "./HabitsPage.css";
+
+// 오늘의 습관 페이지 (/studies/:studyId/habits)
+function HabitsPage() {
+  const { study } = useOutletContext();
+  const now = useNow();
+
+  return (
+    <main className="page">
+      <article className="panel habits-page">
+        <StudyHeader study={study}>
+          <Button to={`/studies/${study.id}`} variant="outline">
+            홈
+          </Button>
+        </StudyHeader>
+
+        <CurrentTime now={now} />
+
+        {/* 날짜가 바뀌면 새로 불러오기 (다음 날은 체크하지 않은 상태로 시작) */}
+        <TodayHabits key={formatDate(now)} studyId={study.id} />
+      </article>
+    </main>
+  );
+}
+
+export default HabitsPage;

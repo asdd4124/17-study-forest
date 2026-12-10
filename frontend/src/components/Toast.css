@@ -1,0 +1,41 @@
+.toast {
+  position: fixed;
+  bottom: 5rem;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-toast);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  transform: translateX(-50%);
+  animation: toast-in 0.2s ease-out;
+}
+.toast-error {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.toast-success {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+  }
+}
+
+/* 모바일: 아래 여백 줄이기 */
+@media (max-width: 743px) {
+  .toast {
+    bottom: 2rem;
+    font-size: var(--fs-sm);
+  }
+}
