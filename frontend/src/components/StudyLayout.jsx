@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Outlet, useParams } from "react-router";
 import useFetch from "../hooks/useFetch";
 import NotFoundPage from "../pages/NotFoundPage";
@@ -17,11 +18,18 @@ function StudyStatus({ error }) {
 
 // 스터디 주소(/studies/:studyId/...) 공통 틀
 // - 스터디를 한 번만 불러와서 아래 페이지들이 같이 사용 (useOutletContext)
+// - editAccess : 상세 페이지 비밀번호 모달에서 확인한 수정용 비밀번호 { studyId, password }
+//   (저장소에 남기지 않고 메모리에만 · 수정 페이지를 떠나면 지움)
 function StudyLayout() {
   const { studyId } = useParams();
   const { data: study, setData: setStudy, error } = useFetch(getStudy, studyId);
+  const [editAccess, setEditAccess] = useState(null);
 
-  return study ? <Outlet context={{ study, setStudy }} /> : <StudyStatus error={error} />;
+  return study ? (
+    <Outlet context={{ study, setStudy, editAccess, setEditAccess }} />
+  ) : (
+    <StudyStatus error={error} />
+  );
 }
 
 export default StudyLayout;
