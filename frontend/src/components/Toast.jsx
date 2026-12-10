@@ -9,7 +9,7 @@ const TOAST_ICONS = {
 function Toast({ type, message }) {
   return (
     <p className={`toast toast-${type}`} role={type === "error" ? "alert" : "status"}>
-      <span aria-hidden="true">{TOAST_ICONS[type]}</span>
+      <span aria-hidden="true">{TOAST_ICONS[type]} </span>
       {message}
     </p>
   );

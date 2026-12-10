@@ -2,33 +2,75 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
+  gap: var(--space-4);
   white-space: nowrap;
+  transition:
+    filter 0.15s,
+    background-color 0.15s;
 }
+/* 초록 큰 버튼 (높이 58 · EF_제주돌담 · 흰 글자 + 초록 그림자) */
 .button-primary {
+  min-height: 3.625rem;
+  padding: 0 var(--space-24);
+  border-radius: var(--radius-button);
   background: var(--brand);
+  font: var(--text-display-18);
   color: var(--white);
+  text-shadow: var(--button-text-shadow);
 }
+/* 회색 큰 버튼 (취소 : 회색 그림자) */
 .button-secondary {
-  background: var(--gray-bg);
-  color: var(--gray);
+  min-height: 3.625rem;
+  padding: 0 var(--space-24);
+  border-radius: var(--radius-button);
+  background: var(--gray-line);
+  font: var(--text-display-18);
+  color: var(--white);
+  text-shadow: var(--button-cancel-text-shadow);
 }
+/* 흰 테두리 버튼 ("오늘의 습관 >" 높이 48 · 꺾쇠 안 여백만큼 오른쪽 여백이 좁음) */
 .button-outline {
+  min-height: 3rem;
+  padding: 0 var(--space-16) 0 var(--space-24);
   border: 1px solid var(--gray-line);
+  border-radius: var(--radius-field);
   background: var(--white);
+  font: var(--text-medium-16);
   color: var(--gray);
 }
+/* 글자만 (공유하기 · 나가기 · 목록 수정 등) */
 .button-text {
-  min-height: auto;
   padding: 0;
-  font-weight: var(--fw-medium);
+  font: var(--text-medium-16);
   color: var(--gray);
 }
-.button:disabled {
-  opacity: 0.5;
+.button-arrow {
+  flex-shrink: 0;
+}
+
+/* 마우스를 올리면 살짝 어둡게 · 글자 버튼은 밑줄 */
+.button:not(.button-text, :disabled, [aria-disabled="true"]):hover {
+  filter: brightness(0.95);
+}
+.button-text:not(:disabled, [aria-disabled="true"]):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* 누를 수 없을 때 : 회색 (Figma 비활성 Start!와 같은 색) */
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: default;
+}
+.button-primary:disabled,
+.button-primary[aria-disabled="true"] {
+  background: var(--gray);
+  text-shadow: none;
+}
+
+/* 모바일: 흰 테두리 버튼 높이 40 */
+@media (max-width: 743px) {
+  .button-outline {
+    min-height: 2.5rem;
+    padding: 0 var(--space-6) 0 var(--space-10);
+  }
 }
