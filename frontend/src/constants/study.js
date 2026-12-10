@@ -12,3 +12,10 @@ export const SORT_OPTIONS = [
 
 // 스터디 목록 한 번에 불러오는 개수 ("더보기"를 누를 때마다 6개씩)
 export const STUDY_PAGE_SIZE = 6;
+
+// 스터디 입력값 길이 (백엔드 CreateStudy 규칙과 같게)
+export const NICKNAME_MAX_LENGTH = 10;
+export const NAME_MAX_LENGTH = 30;
+export const INTRO_MAX_LENGTH = 200;
+export const PASSWORD_MIN_LENGTH = 4;
+export const PASSWORD_MAX_LENGTH = 30;

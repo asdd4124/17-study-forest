@@ -1,0 +1,54 @@
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.input-label {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--black);
+}
+.input-box {
+  position: relative;
+}
+.input-field {
+  width: 100%;
+  height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--gray-line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  font-size: var(--fs-base);
+}
+.input-field::placeholder {
+  color: var(--gray);
+}
+.input-field:focus {
+  border-color: var(--brand);
+  outline: none;
+}
+textarea.input-field {
+  height: 7.5rem;
+  padding: 0.75rem 1.25rem;
+  line-height: 1.5;
+  resize: none;
+}
+/* 오른쪽 버튼이 있으면 글자가 버튼 밑으로 들어가지 않게 */
+.input-box:has(.input-action) .input-field {
+  padding-right: 3.5rem;
+}
+.input-action {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  display: flex;
+  transform: translateY(-50%);
+}
+.input-invalid .input-field {
+  border-color: var(--red);
+}
+.input-error {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--red);
+}

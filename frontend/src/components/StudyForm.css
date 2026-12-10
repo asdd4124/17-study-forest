@@ -1,0 +1,22 @@
+.study-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 43rem;
+  margin: 0 auto;
+}
+.study-form-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+}
+.study-form-error {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--red);
+}
+.study-form-submit {
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 1rem;
+  font-size: var(--fs-lg);
+}

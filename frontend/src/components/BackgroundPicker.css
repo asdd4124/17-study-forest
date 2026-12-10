@@ -1,0 +1,35 @@
+.background-picker-legend {
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--black);
+}
+.background-picker-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.background-picker-option {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+/* 라디오 버튼은 숨겼으므로 키보드 포커스는 칸 테두리로 */
+.background-picker-option:has(input:focus-visible) {
+  outline: 2px solid var(--green-text);
+  outline-offset: 2px;
+}
+
+/* 모바일: 칸 사이 간격 줄이기 */
+@media (max-width: 743px) {
+  .background-picker-options {
+    gap: 0.5rem;
+  }
+  .background-picker-check {
+    width: 2rem;
+    height: 2rem;
+  }
+}
