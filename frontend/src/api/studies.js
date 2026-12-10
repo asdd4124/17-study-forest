@@ -28,6 +28,18 @@ export async function createStudy(study) {
   return response.data; // 만든 스터디 { id, nickname, name, ... }
 }
 
+// 4. 스터디 수정 (PATCH /studies/{studyId}, 비밀번호가 맞을 때만)
+// - study : { password, nickname, name, intro, background } (비밀번호는 확인용, 바뀌지 않음)
+export async function updateStudy(studyId, study) {
+  const response = await instance.patch(`/studies/${studyId}`, study);
+  return response.data; // 수정한 스터디 { id, nickname, name, ... }
+}
+
+// 5. 스터디 삭제 (DELETE /studies/{studyId}, 비밀번호가 맞을 때만)
+export async function deleteStudy(studyId, password) {
+  await instance.delete(`/studies/${studyId}`, { data: { password } });
+}
+
 // 6. 비밀번호 확인 (POST /studies/{studyId}/verify, 맞으면 204 · 틀리면 401)
 export async function verifyPassword(studyId, password) {
   await instance.post(`/studies/${studyId}/verify`, { password });

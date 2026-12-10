@@ -3,6 +3,17 @@
   flex-direction: column;
   gap: 1.5rem;
 }
+.study-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.study-detail-actions {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+}
 .study-detail-info {
   display: flex;
   flex-direction: column;

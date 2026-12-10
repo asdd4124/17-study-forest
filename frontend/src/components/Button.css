@@ -23,6 +23,12 @@
   background: var(--white);
   color: var(--gray);
 }
+.button-text {
+  min-height: auto;
+  padding: 0;
+  font-weight: var(--fw-medium);
+  color: var(--gray);
+}
 .button:disabled {
   opacity: 0.5;
 }

@@ -14,3 +14,9 @@ export function saveVerifiedStudy(studyId) {
   writeIds(sessionStorage, VERIFIED_STUDIES_KEY, ids);
   return ids;
 }
+
+// 삭제한 스터디는 목록에서 빼기
+export function removeVerifiedStudy(studyId) {
+  const ids = getVerifiedStudyIds().filter((id) => id !== studyId);
+  writeIds(sessionStorage, VERIFIED_STUDIES_KEY, ids);
+}
