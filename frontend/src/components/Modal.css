@@ -1,0 +1,19 @@
+.modal {
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--black);
+}
+.modal::backdrop {
+  background: var(--overlay);
+}
+
+/* 모달이 열려 있으면 뒤 화면 스크롤 막기 */
+body:has(.modal[open]) {
+  overflow: hidden;
+}

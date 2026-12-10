@@ -1,7 +1,9 @@
+import { useState } from "react";
 import useFetch from "../hooks/useFetch";
 import useToast from "../hooks/useToast";
+import HabitEditModal from "./HabitEditModal";
 import Toast from "./Toast";
-import { checkHabit, getTodayHabits, uncheckHabit } from "../api/habits";
+import { checkHabit, getTodayHabits, saveHabits, uncheckHabit } from "../api/habits";
 import { joinClassNames } from "../utils/className";
 import { getErrorMessage } from "../utils/error";
 import "./TodayHabits.css";
@@ -10,6 +12,7 @@ import "./TodayHabits.css";
 function TodayHabits({ studyId }) {
   const { data, setData, isLoading, error } = useFetch(getTodayHabits, studyId);
   const { toast, showToast } = useToast();
+  const [isEditing, setIsEditing] = useState(false); // 목록 수정 모달 열림
 
   const habits = data?.habits ?? [];
   const isEmpty = data?.habits.length === 0;
@@ -34,12 +37,35 @@ function TodayHabits({ studyId }) {
     }
   };
 
+  const handleEditOpen = () => {
+    setIsEditing(true);
+  };
+
+  const handleEditClose = () => {
+    setIsEditing(false);
+  };
+
+  // 수정 완료 → 저장 후 받은 오늘의 습관으로 바꾸고 모달 닫기
+  const handleSave = async (nextHabits) => {
+    const result = await saveHabits(studyId, nextHabits);
+    setData(result);
+    setIsEditing(false);
+  };
+
   return (
     <section className="today-habits" aria-labelledby="today-habits-title">
       <div className="today-habits-header">
         <h2 className="section-title" id="today-habits-title">
           오늘의 습관
         </h2>
+        <button
+          type="button"
+          className="today-habits-edit"
+          onClick={handleEditOpen}
+          disabled={!data}
+        >
+          목록 수정
+        </button>
       </div>
 
       {isLoading && <p className="status-text">불러오는 중...</p>}
@@ -67,6 +93,10 @@ function TodayHabits({ studyId }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {isEditing && (
+        <HabitEditModal habits={habits} onSave={handleSave} onClose={handleEditClose} />
       )}
 
       {toast && <Toast key={toast.id} type={toast.type} message={toast.message} />}

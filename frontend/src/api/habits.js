@@ -6,6 +6,13 @@ export async function getTodayHabits(studyId) {
   return response.data; // { today, habits: [{ id, name, isChecked }] }
 }
 
+// 2. 습관 목록 저장 (PUT /studies/{studyId}/habits, 추가 · 이름 수정 · 삭제를 한 번에)
+// - habits : [{ id, name }] (id가 없으면 새 습관, 목록에서 빠진 습관은 삭제)
+export async function saveHabits(studyId, habits) {
+  const response = await instance.put(`/studies/${studyId}/habits`, { habits });
+  return response.data; // 저장 후 오늘의 습관 { today, habits }
+}
+
 // 3. 주간 습관 기록표 조회 (GET /studies/{studyId}/habit-records, 이번 주 월~일)
 export async function getHabitRecords(studyId) {
   const response = await instance.get(`/studies/${studyId}/habit-records`);
