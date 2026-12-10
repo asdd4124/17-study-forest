@@ -1,4 +1,5 @@
-/* 검색 335 × 42 (돋보기 18 + 사이 10) */
+/* 검색 335 × 42 (돋보기 18 + 사이 10)
+   - 포커스 테두리는 다른 입력칸과 같게 (index.css :focus-visible) */
 .search-form {
   position: relative;
   width: 20.9375rem;
@@ -23,10 +24,6 @@
 }
 .search-form-input::placeholder {
   color: var(--gray);
-}
-.search-form-input:focus {
-  border-color: var(--brand);
-  outline: none;
 }
 /* 검색창 오른쪽 기본 지우기(x) 버튼 숨기기 (Figma에 없음) */
 .search-form-input::-webkit-search-cancel-button {
