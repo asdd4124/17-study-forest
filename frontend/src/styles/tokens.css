@@ -1,0 +1,65 @@
+/* =========================================================
+   tokens.css · 공부의 숲 디자인 시스템 (디자인 토큰)
+   - Figma 값에 이름을 붙인 '사전'이에요. 값은 Figma 그대로.
+   - 다른 CSS는 숫자 대신 var(--이름)으로 이 값을 가져다 써요.
+   - 크기는 rem (px ÷ 16). 브라우저 기본 글꼴 크기를 바꾸면 함께 커지고 작아져요.
+   ========================================================= */
+:root {
+  /* 색: 기본 (Figma 색상 리소스) */
+  --black: #414141; /* black/black_414141 · 기본 글자 */
+  --gray: #818181; /* gray/gray_818181 · 보조 글자 */
+  --gray-line: #dddddd; /* gray/gray_DDDDDD · 테두리 */
+  --gray-bg: #eeeeee; /* gray/gray_EEEEEE · 비활성 배경 */
+  --bg: #f6f4ef; /* bg/bg_F6F4EF · 페이지 배경 */
+  --brand: #99c08e; /* brand/brand_99C08E · 기본 버튼 */
+  --white: #ffffff; /* 카드·입력창 배경 */
+  --red: #c41013; /* red · 에러 글자 */
+  --red-bg: #fde0e0; /* red_bg · 경고 토스트 배경 */
+  --overlay: rgba(0, 0, 0, 0.5); /* 모달 뒤 화면 */
+
+  /* 색: 스터디 카드 배경 · 닉네임 글자 (green · yellow · blue · pink) */
+  --green-bg: #e1edde; /* green/green_E1EDDE */
+  --green-text: #578246; /* green/green_text_578246 · 포인트 · 체크 */
+  --yellow-bg: #fff1cc; /* yellow/yellow_FFF1CC */
+  --yellow-text: #c18e1b; /* yellow/yellow_text_C18E1B */
+  --blue-bg: #e0f1f5; /* blue/blue_E0F1F5 */
+  --blue-text: #418099; /* blue/blue_text_418099 */
+  --pink-bg: #fde0e9; /* pink/pink_FDE0E9 */
+  --pink-text: #bc3c6a; /* pink/pink_text_BC3C6A */
+
+  /* 스터디 배경 사진 (사진 파일을 받기 전까지 그라데이션) */
+  --photo-leaf: linear-gradient(135deg, #4d6b45, #9cbf8a);
+  --photo-dawn: linear-gradient(135deg, #6b5a7a, #e7b49b);
+  --photo-grid: linear-gradient(135deg, #5f6b73, #b9c3c8);
+  --photo-night: linear-gradient(135deg, #1f2a44, #56607e);
+  --photo-dim: rgba(0, 0, 0, 0.4); /* 사진 위 글자가 잘 보이도록 어둡게 */
+
+  /* 글자: 글꼴 1ea · 크기 · 굵기 */
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --fs-timer: 9.375rem; /* 150px · 집중 타이머 (PC) */
+  --fs-title: 2rem; /* 32px · 페이지 제목 */
+  --fs-xl: 1.5rem; /* 24px · 섹션 제목 */
+  --fs-lg: 1.25rem; /* 20px · 버튼 · 습관 */
+  --fs-md: 1.125rem; /* 18px · 입력창 · 본문 */
+  --fs-base: 1rem; /* 16px · 기본 */
+  --fs-sm: 0.875rem; /* 14px · 보조 문구 · 에러 */
+  --fs-xs: 0.75rem; /* 12px · 배지 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* 모서리 */
+  --radius-sm: 0.5rem; /* 8px */
+  --radius-md: 0.75rem; /* 12px · 입력창 · 카드 */
+  --radius-lg: 1.25rem; /* 20px · 큰 카드 · 모달 */
+  --radius-pill: 6.25rem; /* 100px · 버튼 · 배지 */
+
+  /* 그림자 */
+  --shadow-toast: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
+
+  /* 레이아웃 */
+  --container: 75rem; /* 1200px · 페이지 안쪽 최대 폭 */
+  --gutter: 1.5rem; /* 24px · 좌우 여백 (모바일 16px) */
+  --header-height: 5.5rem; /* 88px · 헤더 높이 */
+}
