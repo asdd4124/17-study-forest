@@ -1,0 +1,16 @@
+# Netlify 배포 설정 (프론트엔드 · main 브랜치)
+# - frontend 폴더에서 빌드 → dist 폴더를 배포
+# - 백엔드 주소는 Netlify 환경 변수 VITE_API_URL (빌드할 때 들어감)
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# 새로고침 · 주소 직접 입력에도 React Router가 화면을 그리도록 (SPA)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
