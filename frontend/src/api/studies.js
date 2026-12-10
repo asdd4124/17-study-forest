@@ -14,3 +14,9 @@ export async function getStudies({
   });
   return response.data; // { list, totalCount }
 }
+
+// 2. 스터디 상세 조회 (GET /studies/{studyId})
+export async function getStudy(studyId) {
+  const response = await instance.get(`/studies/${studyId}`);
+  return response.data; // { id, nickname, name, intro, background, points, emojis, ... }
+}

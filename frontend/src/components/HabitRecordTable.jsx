@@ -1,0 +1,77 @@
+import useFetch from "../hooks/useFetch";
+import { getHabitRecords } from "../api/habits";
+import { WEEK_DAYS } from "../constants/habit";
+import { joinClassNames } from "../utils/className";
+import "./HabitRecordTable.css";
+
+// 습관 기록표 (이번 주 월~일, 습관마다 체크한 날 표시)
+function HabitRecordTable({ studyId }) {
+  const { data: records, isLoading, error } = useFetch(getHabitRecords, studyId);
+
+  const hasHabits = records?.habits.length > 0;
+  const isEmpty = records?.habits.length === 0;
+
+  return (
+    <section className="habit-record" aria-labelledby="habit-record-title">
+      <h2 className="section-title" id="habit-record-title">
+        습관 기록표
+      </h2>
+
+      {isLoading && <p className="status-text">불러오는 중...</p>}
+      {error && <p className="status-text">습관 기록표를 불러오지 못했어요.</p>}
+      {isEmpty && (
+        <p className="habit-record-empty">
+          아직 습관이 없어요
+          <br />
+          오늘의 습관에서 습관을 생성해보세요
+        </p>
+      )}
+
+      {hasHabits && (
+        <div className="habit-record-scroll">
+          <table className="habit-record-table">
+            <caption className="visually-hidden">이번 주 습관 기록표 (월요일 ~ 일요일)</caption>
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span className="visually-hidden">습관</span>
+                </th>
+                {WEEK_DAYS.map((day) => (
+                  <th scope="col" key={day}>
+                    {day}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {records.habits.map((habit) => (
+                <tr key={habit.id}>
+                  <th scope="row" className="habit-record-name">
+                    {habit.name}
+                  </th>
+                  {records.dates.map((date) => {
+                    const isChecked = habit.checkedDates.includes(date);
+                    return (
+                      <td key={date}>
+                        <span
+                          className={joinClassNames(
+                            "habit-record-sticker",
+                            isChecked && "habit-record-sticker-checked",
+                          )}
+                          aria-hidden="true"
+                        />
+                        <span className="visually-hidden">{isChecked ? "완료" : "미완료"}</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default HabitRecordTable;

@@ -1,0 +1,62 @@
+.habit-record {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--gray-line);
+  border-radius: var(--radius-lg);
+}
+.habit-record-empty {
+  padding: 3rem 0;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--gray);
+}
+/* 좁은 화면 : 표만 가로로 스크롤 */
+.habit-record-scroll {
+  overflow-x: auto;
+}
+.habit-record-table {
+  width: 100%;
+  min-width: 36rem;
+  table-layout: fixed;
+}
+.habit-record-table th,
+.habit-record-table td {
+  height: 3.5rem;
+  text-align: center;
+  font-weight: var(--fw-medium);
+  color: var(--gray);
+}
+.habit-record-table thead th:first-child {
+  width: 40%;
+}
+.habit-record-table .habit-record-name {
+  padding-right: 1rem;
+  text-align: right;
+  font-size: var(--fs-md);
+  color: var(--black);
+  word-break: break-all;
+}
+.habit-record-sticker {
+  display: inline-block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--gray-bg);
+  vertical-align: middle;
+}
+.habit-record-sticker-checked {
+  background: var(--brand);
+}
+
+/* 모바일: 안쪽 여백 줄이기 */
+@media (max-width: 743px) {
+  .habit-record {
+    padding: 1rem;
+  }
+  .habit-record-sticker {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
