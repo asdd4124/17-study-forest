@@ -1,0 +1,52 @@
+.emoji-section {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+/* "+N.." 버튼 (응원 이모지 칩과 같은 모양) */
+.emoji-section-more {
+  display: inline-flex;
+  align-items: center;
+  height: 1.9375rem;
+  padding: 0 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.4);
+  font-size: var(--fs-base);
+  color: var(--white);
+}
+/* 추가 버튼 */
+.emoji-section-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  height: 1.9375rem;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.3);
+  font-size: var(--fs-base);
+  color: var(--black);
+}
+/* 나머지 이모지 펼쳐 보기 · 이모지 선택 창 (이모지 줄 아래, 왼쪽 맞춤) */
+.emoji-section-popover,
+.emoji-section-picker {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 20;
+}
+.emoji-section-picker {
+  width: min(21.875rem, calc(100vw - 4rem)); /* 350px, 좁은 화면에서는 화면 안쪽까지 */
+}
+.emoji-section-popover {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--gray-line);
+  border-radius: 0.9375rem;
+  background: var(--white);
+  box-shadow: var(--shadow-toast);
+}
