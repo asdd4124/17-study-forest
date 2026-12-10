@@ -1,7 +1,9 @@
 import { Route, Routes } from "react-router";
 import Layout from "./components/Layout";
+import StudyLayout from "./components/StudyLayout";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import StudyDetailPage from "./pages/StudyDetailPage";
 
 // 주소별 페이지 연결
 function App() {
@@ -9,6 +11,9 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/studies/:studyId" element={<StudyLayout />}>
+          <Route index element={<StudyDetailPage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
