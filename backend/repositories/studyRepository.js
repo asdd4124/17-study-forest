@@ -26,8 +26,8 @@ const STUDY_SELECT = {
   updatedAt: true,
 };
 
-// 이름, 닉네임, 소개에 검색어 포함
-const searchWhere = (keyword) => containsKeyword(["name", "nickname", "intro"], keyword);
+// 스터디 이름에 검색어 포함 (가이드 : 스터디 이름으로 검색)
+const searchWhere = (keyword) => containsKeyword(["name"], keyword);
 
 // 목록 : 카드에 보여줄 상위 이모지 3개를 함께 조회
 // - 스터디마다 이모지를 따로 조회하면 N+1 문제 → include로 한 번에 (Prisma가 IN 쿼리 1번으로 처리)

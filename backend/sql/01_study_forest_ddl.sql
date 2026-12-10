@@ -39,10 +39,8 @@ CREATE TABLE studies (
 CREATE INDEX studies_created_at_id_idx ON studies (created_at, id);
 CREATE INDEX studies_points_id_idx ON studies (points, id);
 
--- 스터디 이름·닉네임·소개 검색 (앞에 %가 붙는 ILIKE는 B-tree 인덱스를 못 탐 → GIN)
+-- 스터디 이름 검색 (앞에 %가 붙는 ILIKE는 B-tree 인덱스를 못 탐 → GIN)
 CREATE INDEX studies_name_idx ON studies USING GIN (name gin_trgm_ops);
-CREATE INDEX studies_nickname_idx ON studies USING GIN (nickname gin_trgm_ops);
-CREATE INDEX studies_intro_idx ON studies USING GIN (intro gin_trgm_ops);
 
 -- 습관 (studies 1:N)
 -- - deleted_at : 삭제한 습관도 지난 주 기록표에는 남기기 위한 소프트 삭제

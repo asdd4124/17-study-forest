@@ -31,8 +31,6 @@ model Study {
   @@index([createdAt, id])
   @@index([points, id])
   @@index([name(ops: raw("gin_trgm_ops"))], type: Gin)
-  @@index([nickname(ops: raw("gin_trgm_ops"))], type: Gin)
-  @@index([intro(ops: raw("gin_trgm_ops"))], type: Gin)
   @@map("studies")
 }
 

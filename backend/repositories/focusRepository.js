@@ -11,7 +11,7 @@ const FOCUS_SELECT = {
   endedAt: true,
 };
 
-// 집중 시작 (시작 시각은 DB 기본값 now() → 서버 시간)
+// 집중 시작 (시작 시각은 Prisma @default(now())가 API 서버 시간으로 입력 → 완료 확인과 같은 시계)
 export function create(studyId, targetMinutes) {
   return prisma.focusSession.create({ data: { studyId, targetMinutes }, select: FOCUS_SELECT });
 }
