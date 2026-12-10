@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useFetch from "../hooks/useFetch";
 import useToast from "../hooks/useToast";
 import Button from "./Button";
@@ -16,6 +16,7 @@ function TodayHabits({ studyId }) {
   const { data, setData, isLoading, error, reload } = useFetch(getTodayHabits, studyId);
   const { toast, showToast } = useToast();
   const [isEditing, setIsEditing] = useState(false); // 목록 수정 모달 열림
+  const pendingIdsRef = useRef(new Set()); // 체크 · 해제를 저장하는 중인 습관 id
 
   const habits = data?.habits ?? [];
   const isEmpty = data?.habits.length === 0;
@@ -29,7 +30,11 @@ function TodayHabits({ studyId }) {
   };
 
   // 화면에 먼저 반영하고 저장 (실패하면 되돌리고 알림)
+  // - 그 습관의 저장이 끝나기 전에 다시 누르면 무시 (빠른 두 번 클릭에 같은 요청이 두 번 가지 않게)
   const handleToggle = async (habit) => {
+    if (pendingIdsRef.current.has(habit.id)) return;
+    pendingIdsRef.current.add(habit.id);
+
     const nextChecked = !habit.isChecked;
     setHabitChecked(habit.id, nextChecked);
     try {
@@ -37,6 +42,8 @@ function TodayHabits({ studyId }) {
     } catch (err) {
       setHabitChecked(habit.id, !nextChecked);
       showToast("error", getErrorMessage(err, "습관을 체크하지 못했어요."));
+    } finally {
+      pendingIdsRef.current.delete(habit.id);
     }
   };
 
