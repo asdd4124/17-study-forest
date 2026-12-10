@@ -1,29 +1,34 @@
 .sort-dropdown {
   position: relative;
+  width: 11.25rem;
 }
+/* 정렬 180 × 42 (글자 ↔ 삼각형 양 끝) */
 .sort-dropdown-button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 9rem;
-  height: 3rem;
-  padding: 0 1rem 0 1.25rem;
+  width: 100%;
+  height: 2.625rem;
+  padding: 0 var(--space-20);
   border: 1px solid var(--gray-line);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-field);
   background: var(--white);
-  font-size: var(--fs-base);
+  font: var(--text-regular-16);
   color: var(--gray);
 }
+.sort-dropdown-arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+/* 메뉴 : 정렬 바로 아래 8px, 180 × 168 (4줄, 줄 사이 1px 선) */
 .sort-dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  top: calc(100% + var(--space-8));
   right: 0;
   z-index: 10;
   width: 100%;
-  min-width: 9rem;
   border: 1px solid var(--gray-line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-field);
   background: var(--white);
   overflow: hidden;
 }
@@ -32,12 +37,10 @@
 }
 .sort-dropdown-item {
   width: 100%;
-  height: 3rem;
-  font-size: var(--fs-base);
-  color: var(--gray);
-}
-.sort-dropdown-item:hover,
-.sort-dropdown-item[aria-current="true"] {
+  height: calc((10.5rem - 5px) / 4);
+  font: var(--text-regular-16);
   color: var(--black);
+}
+.sort-dropdown-item:hover {
   background: var(--bg);
 }

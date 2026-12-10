@@ -1,8 +1,10 @@
 .study-title {
-  font-weight: var(--fw-bold);
   color: var(--black);
-  word-break: break-all;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
+/* 닉네임과 "의" 사이 2px (Figma) · 색은 카드 배경에 맞게 (상세 페이지 등은 제목과 같은 색) */
 .study-title-nickname {
-  color: var(--nickname-color, var(--green-text));
+  margin-right: var(--space-2);
+  color: var(--nickname-color, inherit);
 }

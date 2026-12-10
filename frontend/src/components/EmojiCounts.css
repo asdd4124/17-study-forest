@@ -1,15 +1,29 @@
 .emoji-counts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
 }
+/* 어두운 반투명 칩 (이모지 + 숫자 사이 5px) */
 .emoji-count {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.625rem;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-8);
   border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.4);
-  font-size: var(--fs-sm);
+  background: var(--chip-dark);
   color: var(--white);
+  white-space: nowrap;
+}
+/* 상세 : 높이 31 · 글자 16 */
+.emoji-counts-md {
+  gap: var(--space-4);
+}
+.emoji-counts-md .emoji-count {
+  font: var(--text-regular-16);
+}
+/* 카드 : 높이 26 · 글자 12 */
+.emoji-counts-sm {
+  gap: var(--space-5);
+}
+.emoji-counts-sm .emoji-count {
+  font: var(--text-regular-12);
 }
