@@ -27,7 +27,7 @@ function SortDropdown({ value, onChange }) {
         {selectedOption.label}
         <img
           className="sort-dropdown-arrow"
-          src="/images/icons/ic-arrow-down.svg"
+          src="/images/icons/ic_toggle.svg"
           alt=""
           width="24"
           height="24"

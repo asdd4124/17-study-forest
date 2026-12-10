@@ -24,7 +24,7 @@ function RecentStudies() {
         </ul>
       )}
 
-      {isEmpty && <p className="status-text">아직 조회한 스터디가 없어요</p>}
+      {isEmpty && <p className="status-text recent-studies-empty">아직 조회한 스터디가 없어요</p>}
     </section>
   );
 }

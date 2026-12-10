@@ -5,6 +5,7 @@ import SearchForm from "./SearchForm";
 import SortDropdown from "./SortDropdown";
 import StudyCard from "./StudyCard";
 import { ORDER_BY } from "../constants/study";
+import { joinClassNames } from "../utils/className";
 import "./StudyBrowse.css";
 
 // 스터디 둘러보기 (검색 · 정렬 · 더보기)
@@ -16,6 +17,8 @@ function StudyBrowse() {
   const { studies, isLoading, error, hasMore } = useStudyList({ page, orderBy, keyword });
 
   const isEmpty = !isLoading && !error && studies.length === 0;
+  // 카드가 하나도 없을 때 안내 문구는 섹션 가운데 (불러오는 중은 도구 아래)
+  const isNoticeCentered = !isLoading && studies.length === 0;
 
   // 검색어 · 정렬이 바뀌면 첫 페이지부터 다시
   const handleSearch = (nextKeyword) => {
@@ -33,7 +36,14 @@ function StudyBrowse() {
   };
 
   return (
-    <section className="panel study-browse" aria-labelledby="study-browse-title">
+    <section
+      className={joinClassNames(
+        "panel",
+        "study-browse",
+        studies.length === 0 && "study-browse-no-list",
+      )}
+      aria-labelledby="study-browse-title"
+    >
       <div className="study-browse-header">
         <h2 className="section-title" id="study-browse-title">
           스터디 둘러보기
@@ -54,11 +64,12 @@ function StudyBrowse() {
         </ul>
       )}
 
-      {isLoading && <p className="status-text">불러오는 중...</p>}
-      {error && <p className="status-text">스터디 목록을 불러오지 못했어요.</p>}
-      {isEmpty && (
-        <p className="status-text">
-          {keyword ? `"${keyword}"에 대한 검색 결과가 없어요` : "아직 둘러 볼 스터디가 없어요"}
+      {(isLoading || error || isEmpty) && (
+        <p className={joinClassNames("status-text", isNoticeCentered && "study-browse-empty")}>
+          {isLoading && "불러오는 중..."}
+          {error && "스터디 목록을 불러오지 못했어요."}
+          {isEmpty &&
+            (keyword ? `"${keyword}"에 대한 검색 결과가 없어요` : "아직 둘러 볼 스터디가 없어요")}
         </p>
       )}
 

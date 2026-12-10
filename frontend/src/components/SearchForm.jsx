@@ -21,10 +21,10 @@ function SearchForm({ onSearch }) {
       </label>
       <img
         className="search-form-icon"
-        src="/images/icons/ic-search.svg"
+        src="/images/icons/ic_search.svg"
         alt=""
-        width="24"
-        height="24"
+        width="18"
+        height="18"
       />
       <input
         className="search-form-input"

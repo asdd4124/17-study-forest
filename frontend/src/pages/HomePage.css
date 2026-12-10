@@ -1,12 +1,6 @@
+/* 섹션 사이 (PC 40 · 태블릿 24 · 모바일 16) */
 .home {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-}
-
-/* 모바일: 섹션 사이 간격 줄이기 */
-@media (max-width: 743px) {
-  .home {
-    gap: 1.5rem;
-  }
+  gap: var(--section-gap);
 }

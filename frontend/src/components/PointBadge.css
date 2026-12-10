@@ -1,13 +1,27 @@
+/* 흰 유리 배지 (1px 옅은 테두리는 Figma처럼 크기 안쪽에 : 안쪽 여백에서 1px 빼기) */
 .point-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid var(--gray-line);
+  gap: var(--space-4);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: var(--white);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  background: var(--glass);
   color: var(--black);
   white-space: nowrap;
+}
+.point-badge-md {
+  padding: calc(var(--space-8) - 1px) calc(var(--space-12) - 1px);
+  font: var(--text-medium-16);
+}
+.point-badge-md .point-badge-icon {
+  width: 1.1875rem;
+  height: 1.1875rem;
+}
+.point-badge-sm {
+  padding: calc(var(--space-4) - 1px) calc(var(--space-8) - 1px);
+  font: var(--text-medium-12);
+}
+.point-badge-sm .point-badge-icon {
+  width: 0.875rem;
+  height: 0.875rem;
 }

@@ -1,47 +1,87 @@
+/* 스터디 둘러보기 (제목 → 24 → 검색 · 정렬 → 24 → 카드 → 60 → 더보기) */
 .study-browse {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
 .study-browse-header {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: var(--space-24);
+  margin-bottom: var(--space-24);
 }
 .study-browse-tools {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-}
-.study-browse-more {
-  align-self: center;
-  width: 17.5rem;
-  margin-top: 2rem;
+  gap: var(--space-12);
 }
 .study-browse-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: var(--space-24);
 }
 .study-browse-list > li {
   min-width: 0;
 }
+/* 더보기 280 × 53 (흰 바탕 · 초록 글자) */
+.study-browse-more {
+  align-self: center;
+  width: 17.5rem;
+  min-height: 3.3125rem;
+  margin-top: var(--space-60);
+  padding: 0;
+  border-radius: var(--radius-section);
+  color: var(--green-text);
+}
+/* 카드가 없을 때 : 섹션 높이는 그대로, 안내 문구는 섹션 가운데 */
+.study-browse-no-list {
+  min-height: 51.375rem;
+}
+.study-browse-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  pointer-events: none;
+}
 
-/* 태블릿: 2칸 */
+/* 태블릿: 2칸 · 아래 여백 40 */
 @media (max-width: 1199px) {
+  .study-browse {
+    padding-bottom: var(--space-40);
+  }
   .study-browse-list {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  }
+  .study-browse-no-list {
+    min-height: 39.1875rem;
   }
 }
 
-/* 모바일: 1칸 */
+/* 모바일: 1칸 · 검색 아래 정렬 (오른쪽) · 아래 여백 20 */
 @media (max-width: 743px) {
+  .study-browse {
+    padding-bottom: var(--space-20);
+  }
+  .study-browse-header {
+    gap: var(--space-16);
+    margin-bottom: var(--space-12);
+  }
+  .study-browse-tools {
+    flex-direction: column;
+    align-items: flex-end;
+  }
   .study-browse-list {
     grid-template-columns: 1fr;
+    gap: var(--space-16);
   }
   .study-browse-more {
-    width: 100%;
+    margin-top: var(--space-30);
+  }
+  .study-browse-no-list {
+    min-height: 25.3125rem;
   }
 }
