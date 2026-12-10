@@ -4,27 +4,27 @@
   --nickname-color: var(--green-text);
   background: var(--green-bg);
 }
-.background-cream {
+.background-yellow {
   --nickname-color: var(--yellow-text);
   background: var(--yellow-bg);
 }
-.background-mist {
+.background-blue {
   --nickname-color: var(--blue-text);
   background: var(--blue-bg);
 }
-.background-ink {
+.background-pink {
   --nickname-color: var(--pink-text);
   background: var(--pink-bg);
 }
-.background-leaf {
-  background: center / cover var(--photo-leaf);
+.background-desk {
+  background: center / cover var(--photo-desk);
 }
-.background-dawn {
-  background: center / cover var(--photo-dawn);
+.background-laptop {
+  background: center / cover var(--photo-laptop);
 }
-.background-grid {
-  background: center / cover var(--photo-grid);
+.background-tile {
+  background: center / cover var(--photo-tile);
 }
-.background-night {
-  background: center / cover var(--photo-night);
+.background-plant {
+  background: center / cover var(--photo-plant);
 }
