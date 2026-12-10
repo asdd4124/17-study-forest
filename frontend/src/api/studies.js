@@ -27,3 +27,8 @@ export async function createStudy(study) {
   const response = await instance.post("/studies", study);
   return response.data; // 만든 스터디 { id, nickname, name, ... }
 }
+
+// 6. 비밀번호 확인 (POST /studies/{studyId}/verify, 맞으면 204 · 틀리면 401)
+export async function verifyPassword(studyId, password) {
+  await instance.post(`/studies/${studyId}/verify`, { password });
+}

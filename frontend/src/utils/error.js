@@ -7,3 +7,8 @@ export function getErrorMessage(error, fallback) {
 export function isNotFoundError(error) {
   return [400, 404].includes(error?.response?.status);
 }
+
+// 비밀번호가 틀림 (401)
+export function isWrongPasswordError(error) {
+  return error?.response?.status === 401;
+}
