@@ -37,25 +37,25 @@
 .focus-timer-time-over {
   color: var(--gray);
 }
-/* 집중할 시간(분) 입력 : 숫자와 같은 모양, 마우스를 올리거나 입력 중일 때만 밑줄 */
+/* 집중 시간(분) 입력 : 숫자와 같은 모양, 마우스를 올리면 옅은 밑줄 · 입력 중이면 초록 밑줄 */
 .focus-timer-minutes {
   min-width: 1ch;
   padding: 0;
   border: 0;
-  border-bottom: 0.125rem dashed transparent;
+  border-bottom: 0.25rem solid transparent;
   background: none;
   font: inherit;
   line-height: 1;
   color: inherit;
   text-align: right;
+  cursor: text;
 }
-.focus-timer-minutes:hover,
-.focus-timer-minutes:focus {
+.focus-timer-minutes:hover {
   border-bottom-color: var(--gray-line);
 }
-.focus-timer-error {
-  font-size: var(--fs-sm);
-  color: var(--red);
+.focus-timer-minutes:focus {
+  outline: none;
+  border-bottom-color: var(--brand);
 }
 .focus-timer-buttons {
   display: flex;

@@ -17,39 +17,46 @@ import "./FocusTimer.css";
 
 const MINUTE_MS = 60 * 1000;
 
+// 분 → 두 자리 글자 (5 → "05")
+const toMinutesText = (minutes) => String(minutes).padStart(2, "0");
+
 // 오늘의 집중 타이머
 // - 시간(분) 설정 → Start! → 일시정지 · 처음으로 → 시간이 지나면 Stop!으로 포인트 받기
 // - onComplete : 포인트를 받은 뒤 스터디 전체 포인트 전달
 function FocusTimer({ studyId, onComplete }) {
-  const [minutesInput, setMinutesInput] = useState(String(DEFAULT_FOCUS_MINUTES));
+  const [targetMinutes, setTargetMinutes] = useState(DEFAULT_FOCUS_MINUTES); // 확정한 집중 시간(분)
+  const [minutesDraft, setMinutesDraft] = useState(toMinutesText(DEFAULT_FOCUS_MINUTES)); // 입력 중인 글자
   const [sessionId, setSessionId] = useState(null); // 진행 중인 집중 (완료할 때 사용)
   const [isRequesting, setIsRequesting] = useState(false);
   const { toast, showToast } = useToast();
 
-  const targetMinutes = Number(minutesInput);
-  const isValidMinutes =
-    Number.isInteger(targetMinutes) &&
-    targetMinutes >= FOCUS_MINUTES_MIN &&
-    targetMinutes <= FOCUS_MINUTES_MAX;
-  const { status, remainingMs, isOver, start, pause, reset } = useFocusTimer(
-    isValidMinutes ? targetMinutes : 0,
-  );
+  const { status, remainingMs, isOver, start, pause, reset } = useFocusTimer(targetMinutes);
 
   const isIdle = status === FOCUS_STATUS.IDLE;
   const isRunning = status === FOCUS_STATUS.RUNNING;
   const isPaused = status === FOCUS_STATUS.PAUSED;
   // 가운데 버튼 (Start! · 시간이 지나면 Stop!) : 진행 중이거나 요청 중이면 누를 수 없음
   // - disabled 대신 aria-disabled : 키보드 포커스가 버튼에 그대로 남도록
-  const isMainDisabled = isRequesting || (!isOver && (isRunning || !isValidMinutes));
+  const isMainDisabled = isRequesting || (!isOver && isRunning);
 
   // 숫자만 3자리까지
   const handleMinutesChange = (e) => {
-    setMinutesInput(e.target.value.replace(/\D/g, "").slice(0, 3));
+    setMinutesDraft(e.target.value.replace(/\D/g, "").slice(0, 3));
   };
 
-  // 입력을 마치면 두 자리로 ("5" → "05:00")
+  // 입력을 마치면 (Enter · 바깥 클릭) 확정
+  // - 1~180분으로 맞춤 ("0" → 01:00, "500" → 180:00), 비워 두면 원래 시간 그대로
   const handleMinutesBlur = () => {
-    if (isValidMinutes) setMinutesInput(String(targetMinutes).padStart(2, "0"));
+    const minutes =
+      minutesDraft === ""
+        ? targetMinutes
+        : Math.min(Math.max(Number(minutesDraft), FOCUS_MINUTES_MIN), FOCUS_MINUTES_MAX);
+    setTargetMinutes(minutes);
+    setMinutesDraft(toMinutesText(minutes));
+  };
+
+  const handleMinutesKeyDown = (e) => {
+    if (e.key === "Enter") e.currentTarget.blur();
   };
 
   // Start! : 처음이면 서버에 집중 시작 기록, 일시정지 중이면 이어서
@@ -127,20 +134,20 @@ function FocusTimer({ studyId, onComplete }) {
 
       {isIdle ? (
         <div className="focus-timer-time">
-          <label className="visually-hidden" htmlFor="focus-minutes">
-            집중할 시간 (분)
-          </label>
+          {/* 처음 상태에서만 분을 고칠 수 있음 (진행 · 일시정지 중에는 숫자만 보임) */}
           <input
-            id="focus-minutes"
             className="focus-timer-minutes"
             type="text"
             inputMode="numeric"
-            value={minutesInput}
+            enterKeyHint="done"
+            autoComplete="off"
+            aria-label="집중 시간(분)"
+            value={minutesDraft}
             onChange={handleMinutesChange}
+            onFocus={(e) => e.target.select()}
             onBlur={handleMinutesBlur}
-            aria-invalid={!isValidMinutes}
-            aria-describedby={isValidMinutes ? undefined : "focus-minutes-error"}
-            style={{ width: `${Math.max(minutesInput.length, 1)}ch` }}
+            onKeyDown={handleMinutesKeyDown}
+            style={{ width: `${Math.max(minutesDraft.length, 1)}ch` }}
           />
           <span aria-hidden="true">:00</span>
         </div>
@@ -153,11 +160,6 @@ function FocusTimer({ studyId, onComplete }) {
           role="timer"
         >
           {formatTimer(remainingMs)}
-        </p>
-      )}
-      {isIdle && !isValidMinutes && (
-        <p className="focus-timer-error" id="focus-minutes-error" role="alert">
-          {FOCUS_MINUTES_MIN}~{FOCUS_MINUTES_MAX}분 사이로 입력해 주세요
         </p>
       )}
 
