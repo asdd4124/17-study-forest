@@ -79,7 +79,7 @@
       "nickname": "올빼미",
       "name": "리액트 딥다이브 2기",
       "intro": "작은 습관이 숲이 될 때까지 같이 가요.",
-      "background": "cream",
+      "background": "yellow",
       "points": 35,
       "createdAt": "2026-11-18T17:58:24.119Z",
       "updatedAt": "2026-11-18T17:58:24.119Z",
@@ -93,7 +93,7 @@
       "nickname": "새싹이",
       "name": "리액트 딥다이브",
       "intro": "작은 습관이 숲이 될 때까지 같이 가요.",
-      "background": "cream",
+      "background": "yellow",
       "points": 17,
       "createdAt": "2026-10-25T17:58:24.119Z",
       "updatedAt": "2026-10-25T17:58:24.119Z",
@@ -131,7 +131,7 @@
 | `nickname` | 1~10자 (앞뒤 공백 제거 후) |
 | `name` | 1~30자 (앞뒤 공백 제거 후) |
 | `intro` | 1~200자 (앞뒤 공백 제거 후) |
-| `background` | `green` `cream` `mist` `ink` `leaf` `dawn` `grid` `night` 중 하나 |
+| `background` | `green` `yellow` `blue` `pink` `desk` `laptop` `tile` `plant` 중 하나 |
 | `password` | 4~30자 (공백도 입력한 그대로, bcrypt 해시로 저장) |
 
 - 비밀번호 확인은 화면에서만 비교하고 보내지 않습니다 (`passwordConfirm` 같은 키를 보내면 400).
@@ -172,7 +172,7 @@
   "nickname": "토끼발",
   "name": "토익 900 도전 2기",
   "intro": "기록이 쌓이면 실력이 됩니다.",
-  "background": "leaf",
+  "background": "desk",
   "points": 5,
   "createdAt": "2026-11-21T14:58:24.119Z",
   "updatedAt": "2026-11-21T14:58:24.119Z",

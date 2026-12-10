@@ -72,7 +72,7 @@ erDiagram
 | nickname | VARCHAR(10) | NOT NULL | 만든 사람 닉네임 (1~10자) |
 | name | VARCHAR(30) | NOT NULL | 스터디 이름 (1~30자, 목록 검색 대상) |
 | intro | VARCHAR(200) | NOT NULL | 소개 (1~200자) |
-| background | VARCHAR(20) | NOT NULL | 배경 키 `green` `cream` `mist` `ink` `leaf` `dawn` `grid` `night` (화면에서 색 4개 · 사진 4개로 바꿔서 표시) |
+| background | VARCHAR(20) | NOT NULL | 배경 키 `green` `yellow` `blue` `pink` `desk` `laptop` `tile` `plant` (화면에서 색 4개 · 사진 4개로 바꿔서 표시) |
 | password | VARCHAR(100) | NOT NULL | bcrypt 해시 (평문 저장 X, 어떤 응답에도 포함하지 않음) |
 | points | INTEGER | NOT NULL, DEFAULT 0, CHECK ≥ 0 | 집중을 완료할 때마다 쌓이는 포인트 합계 |
 | created_at | TIMESTAMPTZ(3) | NOT NULL, DEFAULT now() | 만든 시각 (최근 순 · 오래된 순 정렬 기준) |
