@@ -5,6 +5,11 @@
   align-items: center;
   gap: 0.25rem;
 }
+.emoji-section-more,
+.emoji-section-add {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 /* "+N.." 버튼 (응원 이모지 칩과 같은 모양) */
 .emoji-section-more {
   display: inline-flex;
