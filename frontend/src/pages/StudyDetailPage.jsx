@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router";
 import useStudyAccess from "../hooks/useStudyAccess";
+import useToast from "../hooks/useToast";
 import Button from "../components/Button";
+import EmojiSection from "../components/EmojiSection";
 import HabitRecordTable from "../components/HabitRecordTable";
 import PasswordModal from "../components/PasswordModal";
 import PointBadge from "../components/PointBadge";
 import StudyHeader from "../components/StudyHeader";
+import Toast from "../components/Toast";
+import { addEmoji } from "../api/emojis";
 import { deleteStudy } from "../api/studies";
+import { updateEmojiCounts } from "../utils/emoji";
+import { getErrorMessage } from "../utils/error";
 import { removeRecentStudy, saveRecentStudy } from "../utils/recentStudies";
 import { removeVerifiedStudy } from "../utils/studyAccess";
 import "./StudyDetailPage.css";
@@ -16,9 +22,10 @@ const ENTER_PAGES = [{ path: "habits", label: "오늘의 습관", submitLabel: "
 
 // 스터디 상세 페이지 (/studies/:studyId)
 function StudyDetailPage() {
-  const { study } = useOutletContext();
+  const { study, setStudy } = useOutletContext();
   const navigate = useNavigate();
   const { isVerified, verify } = useStudyAccess(study.id);
+  const { toast, showToast } = useToast();
   const [enterPage, setEnterPage] = useState(null); // 비밀번호 모달을 연 페이지 버튼
   const [isDeleting, setIsDeleting] = useState(false); // 삭제 비밀번호 모달 열림
 
@@ -26,6 +33,16 @@ function StudyDetailPage() {
   useEffect(() => {
     saveRecentStudy(study.id);
   }, [study.id]);
+
+  // 응원 이모지 보내기 → 받은 누적 개수로 목록 갱신
+  const handleAddEmoji = async (emoji) => {
+    try {
+      const added = await addEmoji(study.id, emoji);
+      setStudy((prev) => ({ ...prev, emojis: updateEmojiCounts(prev.emojis, added) }));
+    } catch (err) {
+      showToast("error", getErrorMessage(err, "응원 이모지를 보내지 못했어요."));
+    }
+  };
 
   // 이 탭에서 이미 비밀번호를 확인했으면 바로 이동, 아니면 비밀번호 모달
   const handleEnterClick = (page) => {
@@ -62,6 +79,7 @@ function StudyDetailPage() {
     <main className="page">
       <article className="panel study-detail">
         <div className="study-detail-top">
+          <EmojiSection emojis={study.emojis} onAdd={handleAddEmoji} />
           <div className="study-detail-actions">
             <Button to={`/studies/${study.id}/edit`} variant="text">
               수정하기
@@ -113,6 +131,7 @@ function StudyDetailPage() {
           onClose={handleDeleteClose}
         />
       )}
+      {toast && <Toast key={toast.id} type={toast.type} message={toast.message} />}
     </main>
   );
 }
