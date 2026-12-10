@@ -3,15 +3,6 @@
   flex-direction: column;
   gap: 1.5rem;
 }
-.study-detail-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-.study-detail-title {
-  font-size: var(--fs-title);
-}
 .study-detail-info {
   display: flex;
   flex-direction: column;
@@ -28,19 +19,4 @@
   line-height: 1.6;
   white-space: pre-line;
   word-break: break-all;
-}
-
-/* 태블릿·모바일: 제목과 버튼을 위아래로 */
-@media (max-width: 1199px) {
-  .study-detail-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-/* 모바일: 제목 크기 줄이기 */
-@media (max-width: 743px) {
-  .study-detail-title {
-    font-size: var(--fs-xl);
-  }
 }

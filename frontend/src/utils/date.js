@@ -10,3 +10,18 @@ export function getProgressDays(createdAt) {
   const days = (getStartOfDay(new Date()) - getStartOfDay(new Date(createdAt))) / DAY_MS;
   return Math.round(days) + 1;
 }
+
+// 날짜 → "2026-12-11"
+export function formatDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+// 시각 → "오후 3:06"
+const TIME_FORMAT = new Intl.DateTimeFormat("ko-KR", { hour: "numeric", minute: "2-digit" });
+
+// 현재 시간 → "2026-12-11 오후 3:06"
+export function formatCurrentTime(date) {
+  return `${formatDate(date)} ${TIME_FORMAT.format(date)}`;
+}

@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { useOutletContext } from "react-router";
+import Button from "../components/Button";
 import HabitRecordTable from "../components/HabitRecordTable";
 import PointBadge from "../components/PointBadge";
-import StudyTitle from "../components/StudyTitle";
+import StudyHeader from "../components/StudyHeader";
 import { saveRecentStudy } from "../utils/recentStudies";
 import "./StudyDetailPage.css";
 
@@ -18,9 +19,11 @@ function StudyDetailPage() {
   return (
     <main className="page">
       <article className="panel study-detail">
-        <div className="study-detail-header">
-          <StudyTitle study={study} as="h1" className="study-detail-title" />
-        </div>
+        <StudyHeader study={study}>
+          <Button to={`/studies/${study.id}/habits`} variant="outline">
+            오늘의 습관
+          </Button>
+        </StudyHeader>
 
         <section className="study-detail-info" aria-labelledby="study-detail-intro">
           <h2 className="study-detail-label" id="study-detail-intro">
