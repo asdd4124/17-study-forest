@@ -1,21 +1,38 @@
+/* 404 : 흰 섹션 가운데 (숫자 → 16 → 제목 → 8 → 안내 → 40 → 버튼) */
 .not-found {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding-top: 6rem;
+  padding-block: var(--space-60);
   text-align: center;
 }
 .not-found-code {
-  font-size: 4rem;
-  font-weight: var(--fw-bold);
+  font: var(--text-xb-80);
   color: var(--brand);
 }
 .not-found-title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+  margin-top: var(--space-16);
+  font: var(--text-xb-24);
+  color: var(--black);
 }
 .not-found-text {
-  margin-bottom: 1rem;
+  margin-top: var(--space-8);
+  font: var(--text-medium-16);
   color: var(--gray);
+}
+.not-found-button {
+  margin-top: var(--space-40);
+}
+
+/* 모바일 : 위아래 40 · 제목 18 · 안내 14 */
+@media (max-width: 743px) {
+  .not-found {
+    padding-block: var(--space-40);
+  }
+  .not-found-title {
+    font: var(--text-xb-18);
+  }
+  .not-found-text {
+    font: var(--text-medium-14);
+  }
 }
