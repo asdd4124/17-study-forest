@@ -4,8 +4,22 @@ import EmojiCounts from "./EmojiCounts";
 import { TOP_EMOJI_COUNT } from "../constants/emoji";
 import "./EmojiSection.css";
 
+// 선택 창 파일을 받지 못했을 때 안내 (한 번 실패하면 새로고침 전까지 이 안내)
+function EmojiPickerError() {
+  return (
+    <p className="emoji-section-picker-error">
+      이모지 목록을 불러오지 못했어요.
+      <br />
+      새로고침 후 다시 시도해 주세요.
+    </p>
+  );
+}
+
 // 이모지 선택 창은 크기가 커서 "추가"를 처음 누를 때 불러오기
-const EmojiPicker = lazy(() => import("emoji-picker-react"));
+// - 파일을 받지 못하면(네트워크 끊김 · 새 배포로 파일 이름이 바뀜) 앱 전체가 흰 화면이 되지 않게 선택 창 자리에 안내
+const EmojiPicker = lazy(() =>
+  import("emoji-picker-react").catch(() => ({ default: EmojiPickerError })),
+);
 
 // 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+ N.." 칩으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
 // - emojis : 많이 받은 순으로 정렬된 전체 이모지 [{ emoji, count }]
