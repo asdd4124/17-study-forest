@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Button from "./Button";
 import Modal from "./Modal";
 import { HABIT_MAX_COUNT, HABIT_NAME_MAX_LENGTH } from "../constants/habit";
+import { joinClassNames } from "../utils/className";
 import { getErrorMessage } from "../utils/error";
 import "./HabitEditModal.css";
 
@@ -64,12 +65,14 @@ function HabitEditModal({ habits, onSave, onClose }) {
                 습관 {index + 1} 이름
               </label>
               <input
-                className="habit-edit-input"
+                className={joinClassNames(
+                  "habit-edit-input",
+                  !item.name && "habit-edit-input-empty",
+                )}
                 id={`habit-${item.key}`}
                 value={item.name}
                 onChange={(e) => handleNameChange(item.key, e.target.value)}
                 maxLength={HABIT_NAME_MAX_LENGTH}
-                placeholder="습관 이름을 입력해 주세요"
                 aria-invalid={Boolean(error) && !item.name.trim()}
                 autoFocus={!item.id}
               />
@@ -79,7 +82,7 @@ function HabitEditModal({ habits, onSave, onClose }) {
                 onClick={() => handleDelete(item.key)}
                 aria-label={`${item.name || "새 습관"} 삭제`}
               >
-                <img src="/images/icons/ic-trash.svg" alt="" width="48" height="48" />
+                <img src="/images/icons/ic_trash.svg" alt="" width="24" height="24" />
               </button>
             </li>
           ))}
@@ -87,7 +90,7 @@ function HabitEditModal({ habits, onSave, onClose }) {
 
         {items.length < HABIT_MAX_COUNT && (
           <button type="button" className="habit-edit-add" onClick={handleAdd}>
-            <img src="/images/icons/ic-plus.svg" alt="" width="24" height="24" />
+            <img src="/images/icons/ic_plus_24_gray.svg" alt="" width="24" height="24" />
             <span className="visually-hidden">습관 추가</span>
           </button>
         )}

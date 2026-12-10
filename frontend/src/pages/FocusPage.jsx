@@ -16,20 +16,21 @@ function FocusPage() {
   };
 
   return (
-    <main className="page">
-      <article className="panel focus-page">
-        <StudyHeader study={study}>
-          <Button to={`/studies/${study.id}/habits`} variant="outline">
-            오늘의 습관
-          </Button>
-          <Button to={`/studies/${study.id}`} variant="outline">
-            홈
-          </Button>
-        </StudyHeader>
-
-        <StudyInfo label="현재까지 획득한 포인트">
-          <PointBadge points={study.points} />
-        </StudyInfo>
+    <main className="page page-wide">
+      <article className="panel panel-tool focus-page">
+        <div className="panel-tool-top">
+          <StudyHeader study={study}>
+            <Button to={`/studies/${study.id}/habits`} variant="outline" hasArrow>
+              오늘의 습관
+            </Button>
+            <Button to={`/studies/${study.id}`} variant="outline" hasArrow>
+              홈
+            </Button>
+          </StudyHeader>
+          <StudyInfo label="현재까지 획득한 포인트">
+            <PointBadge points={study.points} />
+          </StudyInfo>
+        </div>
 
         <FocusTimer studyId={study.id} onComplete={handleComplete} />
       </article>

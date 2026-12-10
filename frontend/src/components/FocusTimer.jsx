@@ -126,7 +126,7 @@ function FocusTimer({ studyId, onComplete }) {
 
       {!isIdle && (
         <p className="focus-timer-target">
-          <img src="/images/icons/ic-timer.svg" alt="" width="19" height="19" />
+          <img src="/images/icons/ic_timer.svg" alt="" width="19" height="19" />
           <span className="visually-hidden">설정한 시간</span>
           {formatTimer(targetMinutes * MINUTE_MS)}
         </p>
@@ -172,7 +172,7 @@ function FocusTimer({ studyId, onComplete }) {
             aria-disabled={isPaused}
             aria-label="일시정지"
           >
-            <img src="/images/icons/ic-pause.svg" alt="" width="26" height="26" />
+            <img src="/images/icons/ic_pause.svg" alt="" width="44" height="44" />
           </button>
         )}
         <Button
@@ -181,12 +181,12 @@ function FocusTimer({ studyId, onComplete }) {
           aria-disabled={isMainDisabled}
         >
           <img
-            src={isOver ? "/images/icons/ic-stop.svg" : "/images/icons/ic-play.svg"}
+            src={isOver ? "/images/icons/ic_stop.svg" : "/images/icons/ic_play.svg"}
             alt=""
-            width="24"
-            height="24"
+            width="44"
+            height="44"
           />
-          {isOver ? "Stop!" : "Start!"}
+          <span className="focus-timer-main-label">{isOver ? "Stop!" : "Start!"}</span>
         </Button>
         {(isRunning || isPaused) && !isOver && (
           <button
@@ -195,7 +195,7 @@ function FocusTimer({ studyId, onComplete }) {
             onClick={handleReset}
             aria-label="처음부터 다시"
           >
-            <img src="/images/icons/ic-restart.svg" alt="" width="26" height="26" />
+            <img src="/images/icons/ic_restart.svg" alt="" width="44" height="44" />
           </button>
         )}
       </div>

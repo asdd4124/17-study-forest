@@ -5,7 +5,6 @@ import CurrentTime from "../components/CurrentTime";
 import StudyHeader from "../components/StudyHeader";
 import TodayHabits from "../components/TodayHabits";
 import { formatDate } from "../utils/date";
-import "./HabitsPage.css";
 
 // 오늘의 습관 페이지 (/studies/:studyId/habits)
 function HabitsPage() {
@@ -13,18 +12,19 @@ function HabitsPage() {
   const now = useNow();
 
   return (
-    <main className="page">
-      <article className="panel habits-page">
-        <StudyHeader study={study}>
-          <Button to={`/studies/${study.id}/focus`} variant="outline">
-            오늘의 집중
-          </Button>
-          <Button to={`/studies/${study.id}`} variant="outline">
-            홈
-          </Button>
-        </StudyHeader>
-
-        <CurrentTime now={now} />
+    <main className="page page-wide">
+      <article className="panel panel-tool">
+        <div className="panel-tool-top">
+          <StudyHeader study={study}>
+            <Button to={`/studies/${study.id}/focus`} variant="outline" hasArrow>
+              오늘의 집중
+            </Button>
+            <Button to={`/studies/${study.id}`} variant="outline" hasArrow>
+              홈
+            </Button>
+          </StudyHeader>
+          <CurrentTime now={now} />
+        </div>
 
         {/* 날짜가 바뀌면 새로 불러오기 (다음 날은 체크하지 않은 상태로 시작) */}
         <TodayHabits key={formatDate(now)} studyId={study.id} />

@@ -55,6 +55,19 @@ main {
   background: var(--white);
 }
 
+/* 오늘의 습관 · 오늘의 집중 흰 섹션
+   - 윗부분 (제목 줄 → 16 → 현재 시간 · 포인트) → 24 (태블릿 40) → 습관 · 타이머 박스 */
+.panel-tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+.panel-tool-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
 /* 섹션 제목 ("최근 조회한 스터디", "스터디 둘러보기" 등) */
 .section-title {
   font: var(--text-xb-24);
@@ -82,8 +95,18 @@ main {
   color: var(--gray);
 }
 
-/* 모바일: 안내 문구 작게 */
+/* 태블릿 : 오늘의 습관 · 오늘의 집중 박스 위 40 */
+@media (max-width: 1199px) {
+  .panel-tool {
+    gap: var(--space-40);
+  }
+}
+
+/* 모바일: 안내 문구 작게 · 박스 위 다시 24 */
 @media (max-width: 743px) {
+  .panel-tool {
+    gap: var(--space-24);
+  }
   .section-title {
     font: var(--text-xb-16);
   }
