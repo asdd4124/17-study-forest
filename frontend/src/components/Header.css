@@ -1,0 +1,27 @@
+.header {
+  height: var(--header-height);
+  padding: 0 var(--gutter);
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--container);
+  height: 100%;
+  margin: 0 auto;
+}
+.header-logo {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--green-text);
+}
+
+/* 모바일: 헤더 높이 줄이기 */
+@media (max-width: 743px) {
+  .header {
+    height: 4rem;
+  }
+  .header-logo {
+    font-size: var(--fs-lg);
+  }
+}
