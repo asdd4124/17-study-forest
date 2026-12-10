@@ -1,0 +1,47 @@
+.study-browse {
+  display: flex;
+  flex-direction: column;
+}
+.study-browse-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.study-browse-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.study-browse-more {
+  align-self: center;
+  width: 17.5rem;
+  margin-top: 2rem;
+}
+.study-browse-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.study-browse-list > li {
+  min-width: 0;
+}
+
+/* 태블릿: 2칸 */
+@media (max-width: 1199px) {
+  .study-browse-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* 모바일: 1칸 */
+@media (max-width: 743px) {
+  .study-browse-list {
+    grid-template-columns: 1fr;
+  }
+  .study-browse-more {
+    width: 100%;
+  }
+}

@@ -1,0 +1,74 @@
+import { useState } from "react";
+import useStudyList from "../hooks/useStudyList";
+import Button from "./Button";
+import SearchForm from "./SearchForm";
+import SortDropdown from "./SortDropdown";
+import StudyCard from "./StudyCard";
+import { ORDER_BY } from "../constants/study";
+import "./StudyBrowse.css";
+
+// 스터디 둘러보기 (검색 · 정렬 · 더보기)
+function StudyBrowse() {
+  const [keyword, setKeyword] = useState("");
+  const [orderBy, setOrderBy] = useState(ORDER_BY.RECENT);
+  const [page, setPage] = useState(1);
+
+  const { studies, isLoading, error, hasMore } = useStudyList({ page, orderBy, keyword });
+
+  const isEmpty = !isLoading && !error && studies.length === 0;
+
+  // 검색어 · 정렬이 바뀌면 첫 페이지부터 다시
+  const handleSearch = (nextKeyword) => {
+    setKeyword(nextKeyword);
+    setPage(1);
+  };
+
+  const handleOrderChange = (nextOrderBy) => {
+    setOrderBy(nextOrderBy);
+    setPage(1);
+  };
+
+  const handleLoadMore = () => {
+    setPage((prev) => prev + 1);
+  };
+
+  return (
+    <section className="panel study-browse" aria-labelledby="study-browse-title">
+      <div className="study-browse-header">
+        <h2 className="section-title" id="study-browse-title">
+          스터디 둘러보기
+        </h2>
+        <div className="study-browse-tools">
+          <SearchForm onSearch={handleSearch} />
+          <SortDropdown value={orderBy} onChange={handleOrderChange} />
+        </div>
+      </div>
+
+      {studies.length > 0 && (
+        <ul className="study-browse-list">
+          {studies.map((study) => (
+            <li key={study.id}>
+              <StudyCard study={study} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {isLoading && <p className="status-text">불러오는 중...</p>}
+      {error && <p className="status-text">스터디 목록을 불러오지 못했어요.</p>}
+      {isEmpty && (
+        <p className="status-text">
+          {keyword ? `"${keyword}"에 대한 검색 결과가 없어요` : "아직 둘러 볼 스터디가 없어요"}
+        </p>
+      )}
+
+      {hasMore && !isLoading && (
+        <Button variant="outline" className="study-browse-more" onClick={handleLoadMore}>
+          더보기
+        </Button>
+      )}
+    </section>
+  );
+}
+
+export default StudyBrowse;

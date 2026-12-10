@@ -40,6 +40,20 @@ main {
   padding: 2.5rem var(--gutter) 5rem;
 }
 
+/* 흰색 카드 상자 (목록 섹션 · 상세 · 오늘의 습관 · 오늘의 집중 공통) */
+.panel {
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+/* 섹션 제목 ("최근 조회한 스터디", "스터디 둘러보기", "습관 기록표" 등) */
+.section-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--black);
+}
+
 /* 화면에는 숨기고 스크린 리더로만 읽기 */
 .visually-hidden {
   position: absolute;
@@ -68,5 +82,11 @@ main {
   }
   .page {
     padding-top: 1.5rem;
+  }
+  .panel {
+    padding: 1.5rem 1rem;
+  }
+  .section-title {
+    font-size: var(--fs-md);
   }
 }
