@@ -95,12 +95,18 @@ function StudyDetailPage() {
         <div className="study-detail-top">
           <EmojiSection emojis={study.emojis} onAdd={handleAddEmoji} />
           <div className="study-detail-actions">
-            <Button variant="text" className="study-detail-share" onClick={handleShare}>
+            <Button variant="text" className="study-detail-link" onClick={handleShare}>
               공유하기
             </Button>
-            <Button to={`/studies/${study.id}/edit`} variant="text">
+            <span className="study-detail-divider" aria-hidden="true">
+              |
+            </span>
+            <Button to={`/studies/${study.id}/edit`} variant="text" className="study-detail-link">
               수정하기
             </Button>
+            <span className="study-detail-divider study-detail-divider-gray" aria-hidden="true">
+              |
+            </span>
             <Button variant="text" onClick={handleDeleteOpen}>
               스터디 삭제하기
             </Button>
@@ -109,19 +115,25 @@ function StudyDetailPage() {
 
         <StudyHeader study={study}>
           {ENTER_PAGES.map((page) => (
-            <Button key={page.path} variant="outline" onClick={() => handleEnterClick(page)}>
+            <Button
+              key={page.path}
+              variant="outline"
+              hasArrow
+              onClick={() => handleEnterClick(page)}
+            >
               {page.label}
             </Button>
           ))}
         </StudyHeader>
 
-        <StudyInfo label="소개">
-          <p className="study-detail-intro">{study.intro}</p>
-        </StudyInfo>
-
-        <StudyInfo label="현재까지 획득한 포인트">
-          <PointBadge points={study.points} />
-        </StudyInfo>
+        <div className="study-detail-info">
+          <StudyInfo label="소개">
+            <p className="study-detail-intro">{study.intro}</p>
+          </StudyInfo>
+          <StudyInfo label="현재까지 획득한 포인트">
+            <PointBadge points={study.points} />
+          </StudyInfo>
+        </div>
 
         <HabitRecordTable studyId={study.id} />
       </article>

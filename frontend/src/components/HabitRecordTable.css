@@ -1,62 +1,111 @@
+/* 습관 기록표 (흰 상자 · 1px 회색 테두리 · 안쪽 24, 테두리 1px 포함)
+   - 습관 이름 칸은 남는 폭 · 요일 칸 118 (태블릿 · 모바일 64) · 줄 높이 64 */
 .habit-record {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  position: relative;
+  padding: calc(var(--space-24) - 1px);
   border: 1px solid var(--gray-line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-section);
+  background: var(--white);
+  overflow: hidden;
 }
-.habit-record-empty {
-  padding: 3rem 0;
-  text-align: center;
-  line-height: 1.6;
-  color: var(--gray);
+.habit-record-title {
+  margin-bottom: var(--space-24);
+  font: var(--text-xb-24);
+  color: var(--black);
 }
-/* 좁은 화면 : 표만 가로로 스크롤 */
+/* 좁은 화면 : 표만 가로로 스크롤 (스크롤 막대는 숨김, 최근 조회한 스터디 줄과 같게) */
 .habit-record-scroll {
   overflow-x: auto;
+  scrollbar-width: none;
 }
 .habit-record-table {
   width: 100%;
-  min-width: 36rem;
   table-layout: fixed;
 }
-.habit-record-table th,
-.habit-record-table td {
-  height: 3.5rem;
+/* 표 칸 기본 안쪽 여백(1px) 지우기 */
+.habit-record-table thead th,
+.habit-record-cell {
+  padding: 0;
+}
+.habit-record-day {
+  width: 7.375rem;
+  height: 1.625rem;
   text-align: center;
-  font-weight: var(--fw-medium);
+  font: var(--text-regular-18-26);
   color: var(--gray);
 }
-.habit-record-table thead th:first-child {
-  width: 40%;
-}
-.habit-record-table .habit-record-name {
-  padding-right: 1rem;
+.habit-record-name {
+  height: 4rem;
+  padding: 0 var(--space-24);
   text-align: right;
-  font-size: var(--fs-md);
+  font: var(--text-bold-18);
   color: var(--black);
-  word-break: break-all;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
-.habit-record-sticker {
-  display: inline-block;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--gray-bg);
+.habit-record-cell {
   vertical-align: middle;
 }
-.habit-record-sticker-checked {
-  background: var(--brand);
+.habit-record-sticker {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto;
 }
 
-/* 모바일: 안쪽 여백 줄이기 */
+/* 표가 없을 때 : 상자 높이는 습관 6개일 때와 같게, 안내 문구는 상자 가운데 */
+.habit-record-no-table {
+  min-height: 31.9375rem;
+}
+.habit-record-notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font: var(--text-medium-16);
+  color: var(--gray);
+}
+
+/* 태블릿 : 요일 칸 64, 습관 이름 오른쪽 여백 16 (Figma 태블릿) · 안내 문구 20 */
+@media (max-width: 1199px) {
+  .habit-record-day {
+    width: 4rem;
+  }
+  .habit-record-name {
+    padding: 0 var(--space-16) 0 var(--space-24);
+  }
+  .habit-record-notice {
+    font: var(--text-medium-20);
+  }
+}
+
+/* 모바일 : 안쪽 16 (아래 0 · 마지막 줄이 상자 아래 끝에 닿음), 표는 오른쪽 끝까지 가로 스크롤 */
 @media (max-width: 743px) {
   .habit-record {
-    padding: 1rem;
+    padding: calc(var(--space-16) - 1px) calc(var(--space-16) - 1px) 0;
   }
-  .habit-record-sticker {
-    width: 1.75rem;
-    height: 1.75rem;
+  .habit-record-title {
+    margin-bottom: var(--space-4);
+    font: var(--text-xb-18);
+  }
+  .habit-record-scroll {
+    margin-right: calc(1px - var(--space-16));
+  }
+  .habit-record-table {
+    min-width: 35.625rem;
+  }
+  .habit-record-day {
+    font: var(--text-regular-14-26);
+  }
+  .habit-record-name {
+    padding: 0 var(--space-16);
+    font: var(--text-bold-14);
+  }
+  .habit-record-no-table {
+    min-height: 15.25rem;
+  }
+  .habit-record-notice {
+    font: var(--text-medium-16);
   }
 }

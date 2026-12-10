@@ -111,7 +111,7 @@
   --radius-button-md: 0.875rem; /* 14px · 헤더 버튼 (태블릿) */
   --radius-button-sm: 0.5rem; /* 8px · 헤더 버튼 (모바일) */
   --radius-field: 0.9375rem; /* 15px · 입력 · 검색 · 정렬 · 라인 버튼 · 팝오버 */
-  --radius-toast: 0.75rem; /* 12px · 알림 */
+  --radius-toast: 0.75rem; /* 12px · 알림 · 이모지 선택 창 */
   --radius-pill: 3.125rem; /* 50px · 칩 · 배지 · Start! */
 
   /* 간격 (Figma px 이름 그대로) */

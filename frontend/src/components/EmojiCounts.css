@@ -13,6 +13,12 @@
   color: var(--white);
   white-space: nowrap;
 }
+/* 이모지 자리는 글자 크기 1칸 (Figma 이모지 상자 16 · 12px, 이모지 글꼴의 넓은 자간은 양옆으로 넘치게) */
+.emoji-count-emoji {
+  display: inline-flex;
+  justify-content: center;
+  width: 1em;
+}
 /* 상세 : 높이 31 · 글자 16 */
 .emoji-counts-md {
   gap: var(--space-4);

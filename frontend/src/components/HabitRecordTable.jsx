@@ -1,10 +1,11 @@
 import useFetch from "../hooks/useFetch";
 import { getHabitRecords } from "../api/habits";
-import { WEEK_DAYS } from "../constants/habit";
+import { EMPTY_STICKER, HABIT_STICKERS, WEEK_DAYS } from "../constants/habit";
 import { joinClassNames } from "../utils/className";
 import "./HabitRecordTable.css";
 
-// 습관 기록표 (이번 주 월~일, 습관마다 체크한 날 표시)
+// 습관 기록표 (이번 주 월~일, 습관마다 한 날은 색 스티커 · 안 한 날은 빈 스티커)
+// - 표가 없을 때(불러오는 중 · 에러 · 습관 없음)는 안내 문구를 상자 가운데에
 function HabitRecordTable({ studyId }) {
   const { data: records, isLoading, error } = useFetch(getHabitRecords, studyId);
 
@@ -12,15 +13,18 @@ function HabitRecordTable({ studyId }) {
   const isEmpty = records?.habits.length === 0;
 
   return (
-    <section className="habit-record" aria-labelledby="habit-record-title">
-      <h2 className="section-title" id="habit-record-title">
+    <section
+      className={joinClassNames("habit-record", !hasHabits && "habit-record-no-table")}
+      aria-labelledby="habit-record-title"
+    >
+      <h2 className="habit-record-title" id="habit-record-title">
         습관 기록표
       </h2>
 
-      {isLoading && <p className="status-text">불러오는 중...</p>}
-      {error && <p className="status-text">습관 기록표를 불러오지 못했어요.</p>}
+      {isLoading && <p className="habit-record-notice">불러오는 중...</p>}
+      {error && <p className="habit-record-notice">습관 기록표를 불러오지 못했어요.</p>}
       {isEmpty && (
-        <p className="habit-record-empty">
+        <p className="habit-record-notice">
           아직 습관이 없어요
           <br />
           오늘의 습관에서 습관을 생성해보세요
@@ -37,35 +41,37 @@ function HabitRecordTable({ studyId }) {
                   <span className="visually-hidden">습관</span>
                 </th>
                 {WEEK_DAYS.map((day) => (
-                  <th scope="col" key={day}>
+                  <th scope="col" key={day} className="habit-record-day">
                     {day}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {records.habits.map((habit) => (
-                <tr key={habit.id}>
-                  <th scope="row" className="habit-record-name">
-                    {habit.name}
-                  </th>
-                  {records.dates.map((date) => {
-                    const isChecked = habit.checkedDates.includes(date);
-                    return (
-                      <td key={date}>
-                        <span
-                          className={joinClassNames(
-                            "habit-record-sticker",
-                            isChecked && "habit-record-sticker-checked",
-                          )}
-                          aria-hidden="true"
-                        />
-                        <span className="visually-hidden">{isChecked ? "완료" : "미완료"}</span>
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
+              {records.habits.map((habit, index) => {
+                const sticker = HABIT_STICKERS[index % HABIT_STICKERS.length];
+                return (
+                  <tr key={habit.id}>
+                    <th scope="row" className="habit-record-name">
+                      {habit.name}
+                    </th>
+                    {records.dates.map((date) => {
+                      const isChecked = habit.checkedDates.includes(date);
+                      return (
+                        <td key={date} className="habit-record-cell">
+                          <img
+                            className="habit-record-sticker"
+                            src={isChecked ? sticker : EMPTY_STICKER}
+                            alt={isChecked ? "완료" : "미완료"}
+                            width="36"
+                            height="36"
+                          />
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
