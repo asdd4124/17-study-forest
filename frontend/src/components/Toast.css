@@ -1,25 +1,25 @@
+/* 화면 아래 가운데 알림 (아래에서 40px) */
 .toast {
   position: fixed;
-  bottom: 5rem;
+  bottom: var(--space-40);
   left: 50%;
   z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   width: max-content;
   max-width: calc(100vw - 2rem);
-  padding: 1rem 1.5rem;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-toast);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-medium);
+  padding: var(--space-14) var(--space-18);
+  border-radius: var(--radius-toast);
+  font: var(--text-medium-16);
+  text-align: center;
   transform: translateX(-50%);
   animation: toast-in 0.2s ease-out;
 }
+/* 경고 (분홍 바탕 · 빨간 글자) */
 .toast-error {
-  background: var(--red-bg);
+  padding-inline: var(--space-28);
+  background: var(--pink-bg);
   color: var(--red);
 }
+/* 포인트 획득 (초록 바탕 · 초록 글자) */
 .toast-success {
   background: var(--green-bg);
   color: var(--green-text);
@@ -32,10 +32,9 @@
   }
 }
 
-/* 모바일: 아래 여백 줄이기 */
+/* 모바일: 글자 14px */
 @media (max-width: 743px) {
   .toast {
-    bottom: 2rem;
-    font-size: var(--fs-sm);
+    font: var(--text-medium-14);
   }
 }

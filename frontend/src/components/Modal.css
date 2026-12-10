@@ -1,19 +1,27 @@
+/* 공통 모달 (흰 바탕 · 모서리 20 · 화면 가운데 · 뒤 화면 어둡게) */
 .modal {
   width: calc(100% - 2rem);
-  max-width: 40rem;
+  max-width: 40.5rem;
   max-height: calc(100% - 2rem);
   margin: auto;
-  padding: 1.5rem;
+  padding: var(--space-40) var(--space-24);
   border: none;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-section);
   background: var(--white);
   color: var(--black);
 }
 .modal::backdrop {
-  background: var(--overlay);
+  background: var(--dim);
 }
 
 /* 모달이 열려 있으면 뒤 화면 스크롤 막기 */
 body:has(.modal[open]) {
   overflow: hidden;
+}
+
+/* 모바일: 양옆 여백 16 */
+@media (max-width: 743px) {
+  .modal {
+    padding-inline: var(--space-16);
+  }
 }

@@ -1,6 +1,6 @@
 /* 페이지 전체 공통 */
 body {
-  font-family: var(--font-sans);
+  font: var(--text-regular-16);
   color: var(--black);
   background: var(--bg);
 }
@@ -15,7 +15,7 @@ button:disabled {
   cursor: default;
 }
 
-/* 키보드로 이동할 때만 포커스 테두리 */
+/* 키보드로 이동할 때만 포커스 테두리 (마우스 클릭에는 안 보임) */
 :focus-visible {
   outline: 2px solid var(--green-text);
   outline-offset: 2px;
@@ -32,25 +32,32 @@ main {
   flex: 1;
 }
 
-/* 페이지 안쪽 폭 (PC 1200px) */
+/* 페이지 안쪽 폭 : 흰 섹션을 가운데에 (PC 1200px · 태블릿 · 모바일은 화면 폭 - 양옆 여백) */
 .page {
   width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
+  max-width: calc(var(--section-width) + var(--page-gutter) * 2);
   margin: 0 auto;
-  padding: 2.5rem var(--gutter) 5rem;
+  padding: var(--page-top) var(--page-gutter) var(--page-bottom);
+}
+/* 오늘의 습관 · 오늘의 집중 (PC 1248px) */
+.page-wide {
+  max-width: calc(var(--section-width-wide) + var(--page-gutter) * 2);
+}
+/* 스터디 만들기 · 수정 (PC 696px) */
+.page-form {
+  max-width: calc(var(--section-width-form) + var(--page-gutter) * 2);
 }
 
-/* 흰색 카드 상자 (목록 섹션 · 상세 · 오늘의 습관 · 오늘의 집중 공통) */
+/* 흰 섹션 (목록 섹션 · 상세 · 오늘의 습관 · 오늘의 집중 · 만들기 공통) */
 .panel {
-  padding: 2.5rem;
-  border-radius: var(--radius-lg);
+  padding: var(--section-padding);
+  border-radius: var(--radius-section);
   background: var(--white);
 }
 
-/* 섹션 제목 ("최근 조회한 스터디", "스터디 둘러보기", "습관 기록표" 등) */
+/* 섹션 제목 ("최근 조회한 스터디", "스터디 둘러보기" 등) */
 .section-title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
+  font: var(--text-xb-24);
   color: var(--black);
 }
 
@@ -69,24 +76,18 @@ main {
 
 /* 불러오는 중 · 빈 목록 · 에러 안내 문구 */
 .status-text {
-  padding: 2rem 0;
+  padding: var(--space-40) 0;
   text-align: center;
-  font-size: var(--fs-base);
+  font: var(--text-medium-20);
   color: var(--gray);
 }
 
-/* 모바일: 양옆 여백 16px */
+/* 모바일: 안내 문구 작게 */
 @media (max-width: 743px) {
-  :root {
-    --gutter: 1rem;
-  }
-  .page {
-    padding-top: 1.5rem;
-  }
-  .panel {
-    padding: 1.5rem 1rem;
-  }
   .section-title {
-    font-size: var(--fs-md);
+    font: var(--text-xb-16);
+  }
+  .status-text {
+    font: var(--text-medium-16);
   }
 }

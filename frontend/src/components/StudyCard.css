@@ -18,7 +18,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--photo-dim);
+  background: var(--cover-dim);
 }
 .study-card-image .study-title,
 .study-card-image .study-card-days {

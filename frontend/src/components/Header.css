@@ -1,27 +1,45 @@
 .header {
   height: var(--header-height);
-  padding: 0 var(--gutter);
+  padding: 0 var(--page-gutter);
 }
 .header-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: var(--container);
+  max-width: var(--header-width);
   height: 100%;
   margin: 0 auto;
 }
-.header-logo {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  color: var(--green-text);
+/* 로고 181.6 × 60 */
+.header-logo img {
+  width: 11.35rem;
+  height: 3.75rem;
+}
+/* 스터디 만들기 252 × 58 */
+.header-button {
+  width: 15.75rem;
 }
 
-/* 모바일: 헤더 높이 줄이기 */
-@media (max-width: 743px) {
-  .header {
-    height: 4rem;
+/* 태블릿: 버튼 160 × 58 */
+@media (max-width: 1199px) {
+  .header-button {
+    width: 10rem;
+    border-radius: var(--radius-button-md);
   }
-  .header-logo {
-    font-size: var(--fs-lg);
+}
+
+/* 모바일: 로고 106 × 35 · 버튼 106 × 38 (글자 11.925px) */
+@media (max-width: 743px) {
+  .header-logo img {
+    width: 6.625rem;
+    height: 2.1888rem;
+  }
+  .header-button {
+    width: 6.625rem;
+    min-height: 2.375rem;
+    padding: 0;
+    border-radius: var(--radius-button-sm);
+    font: var(--text-display-12);
+    text-shadow: var(--button-text-shadow-sm);
   }
 }

@@ -12,7 +12,7 @@
 .study-form-error {
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--red);
+  color: var(--error);
 }
 .study-form-submit {
   width: 100%;

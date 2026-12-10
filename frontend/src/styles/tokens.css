@@ -1,69 +1,179 @@
 /* =========================================================
    tokens.css · 공부의 숲 디자인 시스템 (디자인 토큰)
-   - Figma 값에 이름을 붙인 '사전'이에요. 값은 Figma 그대로.
+   - Figma 「색상 리소스」 · 「폰트 리소스」 · 페이지 실측 값에 이름을 붙인 '사전'이에요.
    - 다른 CSS는 숫자 대신 var(--이름)으로 이 값을 가져다 써요.
-   - 크기는 rem (px ÷ 16). 브라우저 기본 글꼴 크기를 바꾸면 함께 커지고 작아져요.
+   - 크기는 rem (Figma px ÷ 16). 브라우저 기본 글꼴 크기를 바꾸면 함께 커지고 작아져요.
+   - 화면 크기 (Figma 프레임 기준, 모든 CSS가 같은 두 경계를 써요)
+     PC 1200px 이상 (프레임 1920) · 태블릿 744~1199px (프레임 744) · 모바일 743px 이하 (프레임 375)
+     → @media (max-width: 1199px) 태블릿부터 · @media (max-width: 743px) 모바일
    ========================================================= */
+
+/* 버튼 글꼴 : EF_제주돌담 (초록 · 회색 큰 버튼 글자 전용, 눈누 무료 글꼴) */
+@font-face {
+  font-family: "EF_jejudoldam";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-EF@1.0/EF_jejudoldam.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* 색: 기본 (Figma 색상 리소스) */
-  --black: #414141; /* black/black_414141 · 기본 글자 */
-  --gray: #818181; /* gray/gray_818181 · 보조 글자 */
-  --gray-line: #dddddd; /* gray/gray_DDDDDD · 테두리 */
-  --gray-bg: #eeeeee; /* gray/gray_EEEEEE · 비활성 배경 */
-  --bg: #f6f4ef; /* bg/bg_F6F4EF · 페이지 배경 */
-  --brand: #99c08e; /* brand/brand_99C08E · 기본 버튼 */
-  --white: #ffffff; /* 카드·입력창 배경 */
-  --red: #c41013; /* red/error_C41013 · 에러 글자 */
-  --red-bright: #f50e0e; /* red/red_F50E0E · 집중 중 남은 시간 */
-  --red-bg: #fde0e0; /* red_bg · 경고 토스트 배경 */
-  --overlay: rgba(0, 0, 0, 0.5); /* 모달 뒤 화면 */
+  --black: #414141; /* black_414141 · 기본 글자 · + 버튼 테두리 */
+  --gray: #818181; /* gray_818181 · 보조 글자 · placeholder · 비활성 버튼 · 초과 타이머 */
+  --gray-line: #dddddd; /* gray_DDDDDD · 1px 테두리 · 취소 버튼 */
+  --gray-bg: #eeeeee; /* gray_EEEEEE · 안 한 습관 · 빈 스티커 */
+  --bg: #f6f4ef; /* bg_F6F4EF · 페이지 · 헤더 배경 */
+  --brand: #99c08e; /* brand_99C08E · 초록 버튼 · 한 습관 · 다시 시작 */
+  --white: #ffffff; /* 흰 섹션 · 버튼 글자 */
+  --error: #c41013; /* error_C41013 · 입력 에러 테두리 · 문구 */
+  --red: #f50e0e; /* red_F50E0E · 경고 알림 글자 · 진행 중 타이머 · 휴지통 */
+  --password-dot: #333236; /* 비밀번호 가림 점 (●) */
 
-  /* 색: 스터디 카드 배경 · 닉네임 글자 (green · yellow · blue · pink) */
-  --green-bg: #e1edde; /* green/green_E1EDDE */
-  --green-text: #578246; /* green/green_text_578246 · 포인트 · 체크 */
-  --yellow-bg: #fff1cc; /* yellow/yellow_FFF1CC */
-  --yellow-text: #c18e1b; /* yellow/yellow_text_C18E1B */
-  --blue-bg: #e0f1f5; /* blue/blue_E0F1F5 */
-  --blue-text: #418099; /* blue/blue_text_418099 */
-  --pink-bg: #fde0e9; /* pink/pink_FDE0E9 */
-  --pink-text: #bc3c6a; /* pink/pink_text_BC3C6A */
+  /* 색: 짝 (배경 / 글자) · 스터디 카드 4색 · 알림 · 휴지통 버튼 */
+  --green-bg: #e1edde; /* green_E1EDDE · 초록 카드 · 포인트 알림 */
+  --green-text: #578246; /* green_text_578246 · 링크 · 일시정지 · 버튼 글자 그림자 */
+  --yellow-bg: #fff1cc; /* yellow_FFF1CC */
+  --yellow-text: #c18e1b; /* yellow_text_C18E1B */
+  --blue-bg: #e0f1f5; /* blue_E0F1F5 */
+  --blue-text: #418099; /* blue_text_418099 */
+  --pink-bg: #fde0e9; /* pink_FDE0E9 · 분홍 카드 · 경고 알림 · 휴지통 버튼 */
+  --pink-text: #bc3c6a; /* pink_text_BC3C6A */
 
-  /* 스터디 배경 사진 (사진 파일을 받기 전까지 그라데이션) */
-  --photo-desk: linear-gradient(135deg, #4d6b45, #9cbf8a); /* 사진 1 · 책상 위 태블릿 */
-  --photo-laptop: linear-gradient(135deg, #6b5a7a, #e7b49b); /* 사진 2 · 노트북 + 화분 */
-  --photo-tile: linear-gradient(135deg, #5f6b73, #b9c3c8); /* 사진 3 · 타일 무늬 */
-  --photo-plant: linear-gradient(135deg, #1f2a44, #56607e); /* 사진 4 · 몬스테라 잎 */
-  --photo-dim: rgba(0, 0, 0, 0.4); /* 사진 위 글자가 잘 보이도록 어둡게 */
+  /* 색: 반투명 */
+  --dim: rgba(0, 0, 0, 0.5); /* 모달 뒤 화면 */
+  --chip-dark: rgba(0, 0, 0, 0.5); /* 이모지 칩 (사진 카드 · 상세) · 사진 카드 포인트 배지 */
+  --chip-light: rgba(0, 0, 0, 0.4); /* 이모지 칩 (색 카드) */
+  --chip-more: rgba(0, 0, 0, 0.3); /* "+ 5.." 이모지 더보기 칩 */
+  --glass: rgba(255, 255, 255, 0.3); /* 포인트 배지 · 추가 버튼 · 시간 칩 */
+  --hairline: rgba(0, 0, 0, 0.1); /* 카드 · 배지 1px 테두리 */
+  --cover-dim: rgba(65, 65, 65, 0.5); /* 사진 카드 위 덮개 */
 
-  /* 글자: 글꼴 1ea · 크기 · 굵기 */
-  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
-  --fs-timer: 9.375rem; /* 150px · 집중 타이머 (PC) */
-  --fs-timer-tablet: 7.5rem; /* 120px · 집중 타이머 (태블릿) */
-  --fs-timer-mobile: 5rem; /* 80px · 집중 타이머 (모바일) */
-  --fs-title: 2rem; /* 32px · 페이지 제목 */
-  --fs-xl: 1.5rem; /* 24px · 섹션 제목 */
-  --fs-lg: 1.25rem; /* 20px · 버튼 · 습관 */
-  --fs-md: 1.125rem; /* 18px · 입력창 · 본문 */
-  --fs-base: 1rem; /* 16px · 기본 */
-  --fs-sm: 0.875rem; /* 14px · 보조 문구 · 에러 */
-  --fs-xs: 0.75rem; /* 12px · 배지 */
+  /* 그림자 (Figma에 그림자는 팝오버 하나뿐) */
+  --shadow-popover: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.08);
+
+  /* 글꼴 */
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: "EF_jejudoldam", var(--font-sans); /* 큰 버튼 글자 */
+
+  /* 글자 스타일 (font 한 줄 : 굵기 크기/줄 높이 글꼴)
+     - 이름 : 굵기(xb 800 · sb 600 · bold 700 · medium 500 · regular 400)-크기(-줄 높이)
+     - 쓰는 법 : font: var(--text-bold-18); */
+  --text-xb-150: 800 9.375rem / 11.1875rem var(--font-sans); /* 타이머 PC */
+  --text-xb-120: 800 7.5rem / 8.9375rem var(--font-sans); /* 타이머 태블릿 */
+  --text-xb-80: 800 5rem / 5.9375rem var(--font-sans); /* 타이머 모바일 */
+  --text-xb-32: 800 2rem / 2.375rem var(--font-sans); /* 스터디 이름 (상세 · 습관 · 집중) */
+  --text-xb-28: 800 1.75rem / 2.0625rem var(--font-sans); /* Start! · Stop! */
+  --text-xb-24: 800 1.5rem / 1.8125rem var(--font-sans); /* 섹션 · 박스 · 모달 제목 */
+  --text-xb-20: 800 1.25rem / 1.5rem var(--font-sans); /* 습관 목록 모달 제목 (모바일) */
+  --text-xb-18: 800 1.125rem / 1.3125rem var(--font-sans); /* 모바일 제목 · Start! 모바일 */
+  --text-xb-16: 800 1rem / 1.1875rem var(--font-sans); /* 모바일 섹션 제목 */
+  --text-sb-18: 600 1.125rem / 1.3125rem var(--font-sans); /* 입력 라벨 */
+  --text-sb-16: 600 1rem / 1.1875rem var(--font-sans); /* 입력 라벨 (모바일) */
+  --text-bold-18: 700 1.125rem / 1.3125rem var(--font-sans); /* 카드 제목 · 습관 이름 */
+  --text-bold-16: 700 1rem / 1.1875rem var(--font-sans); /* 습관 칩 · 카드 제목 (모바일) */
+  --text-bold-14: 700 0.875rem / 1.0625rem var(--font-sans); /* 습관 이름 (모바일) */
+  --text-medium-20: 500 1.25rem / 1.5rem var(--font-sans); /* 빈 목록 문구 */
+  --text-medium-18: 500 1.125rem / 1.3125rem var(--font-sans); /* "권한이 필요해요!" */
+  --text-medium-18-26: 500 1.125rem / 1.625rem var(--font-sans); /* 상세 소개 */
+  --text-medium-16: 500 1rem / 1.1875rem var(--font-sans); /* 라인 버튼 · 링크 · 배지 · 알림 */
+  --text-medium-14: 500 0.875rem / 1.0625rem var(--font-sans); /* 목록 수정 · 알림 (모바일) */
+  --text-medium-14-26: 500 0.875rem / 1.625rem var(--font-sans); /* 상세 소개 (모바일) */
+  --text-medium-12: 500 0.75rem / 0.875rem var(--font-sans); /* 카드 포인트 배지 · 링크 (모바일) */
+  --text-regular-18: 400 1.125rem / 1.3125rem var(--font-sans); /* 정보 제목 ("소개") */
+  --text-regular-18-26: 400 1.125rem / 1.625rem var(--font-sans); /* 습관 기록표 요일 */
+  --text-regular-16: 400 1rem / 1.1875rem var(--font-sans); /* 입력 · 검색 · 정렬 · 이모지 숫자 */
+  --text-regular-16-24: 400 1rem / 1.5rem var(--font-sans); /* 카드 소개 */
+  --text-regular-14: 400 0.875rem / 1.0625rem var(--font-sans); /* 진행일 · 에러 문구 */
+  --text-regular-14-26: 400 0.875rem / 1.625rem var(--font-sans); /* 습관 기록표 요일 (모바일) */
+  --text-regular-12: 400 0.75rem / 0.875rem var(--font-sans); /* 카드 이모지 숫자 · 진행일 (모바일) */
+  --text-display-18: 400 1.125rem / 1.75rem var(--font-display); /* 큰 버튼 글자 */
+  --text-display-12: 400 0.7453rem / 1.125rem var(--font-display); /* 헤더 버튼 (모바일 11.925px) */
+
+  /* 큰 버튼 글자 효과 : 같은 글자를 초록(취소는 회색)으로 2px 위에 깔기 */
+  --button-text-shadow: 0 -0.125rem 0 var(--green-text);
+  --button-text-shadow-sm: 0 -0.08rem 0 var(--green-text); /* 헤더 버튼 (모바일) */
+  --button-cancel-text-shadow: 0 -0.125rem 0 var(--gray); /* 취소 버튼 */
+
+  /* 모서리 */
+  --radius-section: 1.25rem; /* 20px · 흰 섹션 · 스터디 카드 · 모달 · 습관 칩 · 박스 */
+  --radius-button: 1rem; /* 16px · 큰 버튼 · 배경 타일 */
+  --radius-button-md: 0.875rem; /* 14px · 헤더 버튼 (태블릿) */
+  --radius-button-sm: 0.5rem; /* 8px · 헤더 버튼 (모바일) */
+  --radius-field: 0.9375rem; /* 15px · 입력 · 검색 · 정렬 · 라인 버튼 · 팝오버 */
+  --radius-toast: 0.75rem; /* 12px · 알림 */
+  --radius-pill: 3.125rem; /* 50px · 칩 · 배지 · Start! */
+
+  /* 간격 (Figma px 이름 그대로) */
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-5: 0.3125rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-16: 1rem;
+  --space-18: 1.125rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-28: 1.75rem;
+  --space-30: 1.875rem;
+  --space-40: 2.5rem;
+  --space-60: 3.75rem;
+
+  /* 레이아웃 (PC 값 · 태블릿 · 모바일 값은 아래에서 바꿈) */
+  --header-height: 6.25rem; /* 100px · 헤더 높이 (모든 화면) */
+  --header-width: 92.5rem; /* 1480px · 헤더 안쪽 폭 (1920 화면에서 양옆 220px) */
+  --page-gutter: 1.5rem; /* 24px · 화면 양옆 여백 */
+  --page-top: var(--space-40); /* 헤더 아래 첫 섹션까지 */
+  --page-bottom: 6.25rem; /* 마지막 섹션 아래 */
+  --section-width: 75rem; /* 1200px · 목록 · 상세 섹션 */
+  --section-width-wide: 78rem; /* 1248px · 오늘의 습관 · 오늘의 집중 섹션 */
+  --section-width-form: 43.5rem; /* 696px · 만들기 · 수정 섹션 */
+  --section-padding: var(--space-40); /* 흰 섹션 안쪽 여백 */
+  --section-gap: var(--space-40); /* 섹션 사이 */
+
+  /* 옛 이름 : 페이지마다 위 Figma 토큰으로 옮기는 동안만 남겨 둠 (모두 옮기면 지움) */
+  --fs-timer: 9.375rem;
+  --fs-timer-tablet: 7.5rem;
+  --fs-timer-mobile: 5rem;
+  --fs-title: 2rem;
+  --fs-xl: 1.5rem;
+  --fs-lg: 1.25rem;
+  --fs-md: 1.125rem;
+  --fs-base: 1rem;
+  --fs-sm: 0.875rem;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-extrabold: 800;
-
-  /* 모서리 */
-  --radius-sm: 0.5rem; /* 8px */
-  --radius-md: 0.75rem; /* 12px · 입력창 · 카드 */
-  --radius-lg: 1.25rem; /* 20px · 큰 카드 · 모달 */
-  --radius-pill: 6.25rem; /* 100px · 버튼 · 배지 */
-
-  /* 그림자 */
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
   --shadow-toast: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
+  --photo-desk: linear-gradient(135deg, #4d6b45, #9cbf8a);
+  --photo-laptop: linear-gradient(135deg, #6b5a7a, #e7b49b);
+  --photo-tile: linear-gradient(135deg, #5f6b73, #b9c3c8);
+  --photo-plant: linear-gradient(135deg, #1f2a44, #56607e);
+}
 
-  /* 레이아웃 */
-  --container: 75rem; /* 1200px · 페이지 안쪽 최대 폭 */
-  --gutter: 1.5rem; /* 24px · 좌우 여백 (모바일 16px) */
-  --header-height: 5.5rem; /* 88px · 헤더 높이 */
+/* 태블릿 : 섹션 폭은 화면에 맞게 (양옆 24px) */
+@media (max-width: 1199px) {
+  :root {
+    --page-top: var(--space-20);
+    --section-padding: var(--space-24);
+    --section-gap: var(--space-24);
+  }
+}
+
+/* 모바일 : 양옆 16px */
+@media (max-width: 743px) {
+  :root {
+    --page-gutter: 1rem;
+    --page-bottom: var(--space-40);
+    --section-padding: var(--space-16);
+    --section-gap: var(--space-16);
+  }
 }
