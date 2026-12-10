@@ -11,6 +11,13 @@ const PRISMA_BAD_REQUEST_CODES = ["P2000", "P2020", "P2039"];
 // - P2003 : 참조할 스터디·습관이 없음 (등록 직전에 삭제된 경우)
 const PRISMA_NOT_FOUND_CODES = ["P2025", "P2003"];
 
+// Express가 요청을 읽지 못했을 때 응답 메시지 (상태 코드별, 영어 원문 대신)
+const REQUEST_ERROR_MESSAGES = {
+  400: "요청 형식이 올바르지 않습니다.",
+  413: "요청 내용이 너무 큽니다.",
+  415: "지원하지 않는 요청 형식입니다.",
+};
+
 // 에러 종류 → 상태 코드 + JSON 응답 (인자 4개여야 에러 처리용으로 인식)
 function errorHandler(error, req, res, next) {
   // 400: 형식 검사 실패
@@ -27,12 +34,6 @@ function errorHandler(error, req, res, next) {
     return res.status(400).json({ message: "처리할 수 없는 값이 있습니다." });
   }
 
-  // 4xx: 요청 body 읽기 실패 (express.json이 정한 상태 코드 그대로)
-  // - 깨진 JSON 400, 너무 큰 body 413, 지원하지 않는 charset 415
-  if (error.expose && error.status) {
-    return res.status(error.status).json({ message: error.message });
-  }
-
   // 400 · 401 · 404 · 409: 서비스에서 직접 던진 에러
   if (error instanceof HttpError) {
     return res.status(error.status).json({ message: error.message });
@@ -42,6 +43,15 @@ function errorHandler(error, req, res, next) {
     PRISMA_NOT_FOUND_CODES.includes(error.code)
   ) {
     return res.status(404).json({ message: "요청한 데이터를 찾을 수 없습니다." });
+  }
+
+  // 4xx: Express가 요청을 읽지 못함 (express.json·라우터가 정한 상태 코드 그대로)
+  // - 깨진 JSON 400, 주소의 잘못된 %(예: /studies/%) 400, 너무 큰 body 413, 지원하지 않는 charset 415
+  // - 영어 원문("Unexpected end of JSON input" 등)은 서버 로그로
+  if (error.status >= 400 && error.status < 500) {
+    console.warn(`[${error.status}] ${req.method} ${req.originalUrl} : ${error.message}`);
+    const message = REQUEST_ERROR_MESSAGES[error.status] ?? "요청을 처리할 수 없습니다.";
+    return res.status(error.status).json({ message });
   }
 
   // 500: 그 밖의 서버 오류 (원인은 서버 로그로 확인)
