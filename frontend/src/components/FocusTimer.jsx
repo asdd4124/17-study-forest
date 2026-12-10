@@ -1,0 +1,206 @@
+import { useState } from "react";
+import useFocusTimer from "../hooks/useFocusTimer";
+import useToast from "../hooks/useToast";
+import Button from "./Button";
+import Toast from "./Toast";
+import { completeFocus, startFocus } from "../api/focus";
+import {
+  DEFAULT_FOCUS_MINUTES,
+  FOCUS_MINUTES_MAX,
+  FOCUS_MINUTES_MIN,
+  FOCUS_STATUS,
+} from "../constants/focus";
+import { joinClassNames } from "../utils/className";
+import { formatTimer } from "../utils/date";
+import { getErrorMessage } from "../utils/error";
+import "./FocusTimer.css";
+
+const MINUTE_MS = 60 * 1000;
+
+// 오늘의 집중 타이머
+// - 시간(분) 설정 → Start! → 일시정지 · 처음으로 → 시간이 지나면 Stop!으로 포인트 받기
+// - onComplete : 포인트를 받은 뒤 스터디 전체 포인트 전달
+function FocusTimer({ studyId, onComplete }) {
+  const [minutesInput, setMinutesInput] = useState(String(DEFAULT_FOCUS_MINUTES));
+  const [sessionId, setSessionId] = useState(null); // 진행 중인 집중 (완료할 때 사용)
+  const [isRequesting, setIsRequesting] = useState(false);
+  const { toast, showToast } = useToast();
+
+  const targetMinutes = Number(minutesInput);
+  const isValidMinutes =
+    Number.isInteger(targetMinutes) &&
+    targetMinutes >= FOCUS_MINUTES_MIN &&
+    targetMinutes <= FOCUS_MINUTES_MAX;
+  const { status, remainingMs, isOver, start, pause, reset } = useFocusTimer(
+    isValidMinutes ? targetMinutes : 0,
+  );
+
+  const isIdle = status === FOCUS_STATUS.IDLE;
+  const isRunning = status === FOCUS_STATUS.RUNNING;
+  const isPaused = status === FOCUS_STATUS.PAUSED;
+  // 가운데 버튼 (Start! · 시간이 지나면 Stop!) : 진행 중이거나 요청 중이면 누를 수 없음
+  // - disabled 대신 aria-disabled : 키보드 포커스가 버튼에 그대로 남도록
+  const isMainDisabled = isRequesting || (!isOver && (isRunning || !isValidMinutes));
+
+  // 숫자만 3자리까지
+  const handleMinutesChange = (e) => {
+    setMinutesInput(e.target.value.replace(/\D/g, "").slice(0, 3));
+  };
+
+  // 입력을 마치면 두 자리로 ("5" → "05:00")
+  const handleMinutesBlur = () => {
+    if (isValidMinutes) setMinutesInput(String(targetMinutes).padStart(2, "0"));
+  };
+
+  // Start! : 처음이면 서버에 집중 시작 기록, 일시정지 중이면 이어서
+  const handleStart = async () => {
+    if (isPaused) {
+      start();
+      return;
+    }
+
+    setIsRequesting(true);
+    try {
+      const session = await startFocus(studyId, targetMinutes);
+      setSessionId(session.id);
+      start();
+    } catch (err) {
+      showToast("error", getErrorMessage(err, "집중을 시작하지 못했어요."));
+    } finally {
+      setIsRequesting(false);
+    }
+  };
+
+  // 처음 상태로 (진행 중이던 집중은 포인트 없이 끝)
+  const resetTimer = () => {
+    reset();
+    setSessionId(null);
+  };
+
+  // Stop! : 목표 시간이 지난 뒤 완료 → 포인트 받기
+  const handleStop = async () => {
+    setIsRequesting(true);
+    try {
+      const { points, totalPoints } = await completeFocus(sessionId);
+      resetTimer();
+      onComplete(totalPoints);
+      showToast("success", `${points}포인트를 획득했습니다!`);
+    } catch (err) {
+      // 이미 완료했거나 없는 집중이면 다시 눌러도 받을 수 없으므로 처음 상태로
+      if ([404, 409].includes(err.response?.status)) resetTimer();
+      showToast("error", getErrorMessage(err, "포인트를 받지 못했어요. 다시 눌러 주세요."));
+    } finally {
+      setIsRequesting(false);
+    }
+  };
+
+  const handleMainClick = () => {
+    if (isMainDisabled) return;
+    if (isOver) handleStop();
+    else handleStart();
+  };
+
+  const handlePause = () => {
+    if (isPaused) return;
+    pause();
+    showToast("error", "집중이 중단되었습니다.");
+  };
+
+  const handleReset = () => {
+    resetTimer();
+    showToast("error", "집중이 중단되었습니다.");
+  };
+
+  return (
+    <section className="focus-timer" aria-labelledby="focus-timer-title">
+      <h2 className="focus-timer-title" id="focus-timer-title">
+        오늘의 집중
+      </h2>
+
+      {!isIdle && (
+        <p className="focus-timer-target">
+          <img src="/images/icons/ic-timer.svg" alt="" width="19" height="19" />
+          <span className="visually-hidden">설정한 시간</span>
+          {formatTimer(targetMinutes * MINUTE_MS)}
+        </p>
+      )}
+
+      {isIdle ? (
+        <div className="focus-timer-time">
+          <label className="visually-hidden" htmlFor="focus-minutes">
+            집중할 시간 (분)
+          </label>
+          <input
+            id="focus-minutes"
+            className="focus-timer-minutes"
+            type="text"
+            inputMode="numeric"
+            value={minutesInput}
+            onChange={handleMinutesChange}
+            onBlur={handleMinutesBlur}
+            aria-invalid={!isValidMinutes}
+            aria-describedby={isValidMinutes ? undefined : "focus-minutes-error"}
+            style={{ width: `${Math.max(minutesInput.length, 1)}ch` }}
+          />
+          <span aria-hidden="true">:00</span>
+        </div>
+      ) : (
+        <p
+          className={joinClassNames(
+            "focus-timer-time",
+            isOver ? "focus-timer-time-over" : "focus-timer-time-running",
+          )}
+          role="timer"
+        >
+          {formatTimer(remainingMs)}
+        </p>
+      )}
+      {isIdle && !isValidMinutes && (
+        <p className="focus-timer-error" id="focus-minutes-error" role="alert">
+          {FOCUS_MINUTES_MIN}~{FOCUS_MINUTES_MAX}분 사이로 입력해 주세요
+        </p>
+      )}
+
+      <div className="focus-timer-buttons">
+        {(isRunning || isPaused) && !isOver && (
+          <button
+            type="button"
+            className="focus-timer-icon focus-timer-pause"
+            onClick={handlePause}
+            aria-disabled={isPaused}
+            aria-label="일시정지"
+          >
+            <img src="/images/icons/ic-pause.svg" alt="" width="26" height="26" />
+          </button>
+        )}
+        <Button
+          className="focus-timer-main"
+          onClick={handleMainClick}
+          aria-disabled={isMainDisabled}
+        >
+          <img
+            src={isOver ? "/images/icons/ic-stop.svg" : "/images/icons/ic-play.svg"}
+            alt=""
+            width="24"
+            height="24"
+          />
+          {isOver ? "Stop!" : "Start!"}
+        </Button>
+        {(isRunning || isPaused) && !isOver && (
+          <button
+            type="button"
+            className="focus-timer-icon focus-timer-reset"
+            onClick={handleReset}
+            aria-label="처음부터 다시"
+          >
+            <img src="/images/icons/ic-restart.svg" alt="" width="26" height="26" />
+          </button>
+        )}
+      </div>
+
+      {toast && <Toast key={toast.id} type={toast.type} message={toast.message} />}
+    </section>
+  );
+}
+
+export default FocusTimer;

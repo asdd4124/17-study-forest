@@ -16,6 +16,9 @@ function HabitsPage() {
     <main className="page">
       <article className="panel habits-page">
         <StudyHeader study={study}>
+          <Button to={`/studies/${study.id}/focus`} variant="outline">
+            오늘의 집중
+          </Button>
           <Button to={`/studies/${study.id}`} variant="outline">
             홈
           </Button>

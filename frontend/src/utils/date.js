@@ -25,3 +25,12 @@ const TIME_FORMAT = new Intl.DateTimeFormat("ko-KR", { hour: "numeric", minute: 
 export function formatCurrentTime(date) {
   return `${formatDate(date)} ${TIME_FORMAT.format(date)}`;
 }
+
+// 집중 타이머 시간 → "25:00", 시간이 지나면 "-00:08" (분은 60을 넘어도 그대로 "120:00")
+export function formatTimer(ms) {
+  const isOver = ms < 0;
+  const seconds = isOver ? Math.floor(-ms / 1000) : Math.ceil(ms / 1000);
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const rest = String(seconds % 60).padStart(2, "0");
+  return `${isOver && seconds > 0 ? "-" : ""}${minutes}:${rest}`;
+}
