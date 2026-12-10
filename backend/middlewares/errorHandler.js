@@ -39,9 +39,13 @@ function isPrismaBadRequest(error) {
 function errorHandler(error, req, res, next) {
   // 400: 형식 검사 실패
   // - 12/9 : 검사 도구의 영어 원문("At path: targetMinutes -- Expected an integer ...")이 화면 알림에 그대로 보였음
-  //   → 화면에는 한국어 공통 문구, 원문은 서버 로그로
+  //   → 화면에는 한국어 공통 문구
+  // - 12/11 : 원문에는 받은 값이 그대로 들어 있어(비밀번호 포함) 서버 로그에는 위치 · 규칙만 남김
   if (error instanceof StructError) {
-    console.warn(`[400] ${req.method} ${req.originalUrl} : ${error.message}`);
+    const where = error.path.join(".") || "(전체)";
+    console.warn(
+      `[400] ${req.method} ${req.originalUrl} : ${where} · ${error.refinement ?? error.type}`,
+    );
     return res.status(400).json({ message: "입력한 값을 다시 확인해 주세요." });
   }
   if (isPrismaBadRequest(error)) {
