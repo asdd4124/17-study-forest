@@ -8,6 +8,7 @@ import HabitRecordTable from "../components/HabitRecordTable";
 import PasswordModal from "../components/PasswordModal";
 import PointBadge from "../components/PointBadge";
 import StudyHeader from "../components/StudyHeader";
+import StudyInfo from "../components/StudyInfo";
 import Toast from "../components/Toast";
 import { addEmoji } from "../api/emojis";
 import { deleteStudy } from "../api/studies";
@@ -18,7 +19,10 @@ import { removeVerifiedStudy } from "../utils/studyAccess";
 import "./StudyDetailPage.css";
 
 // 비밀번호를 확인한 뒤 들어가는 페이지 (주소 · 버튼 글자 · 비밀번호 모달 버튼 글자)
-const ENTER_PAGES = [{ path: "habits", label: "오늘의 습관", submitLabel: "오늘의 습관으로 가기" }];
+const ENTER_PAGES = [
+  { path: "habits", label: "오늘의 습관", submitLabel: "오늘의 습관으로 가기" },
+  { path: "focus", label: "오늘의 집중", submitLabel: "오늘의 집중으로 가기" },
+];
 
 // 스터디 상세 페이지 (/studies/:studyId)
 function StudyDetailPage() {
@@ -98,19 +102,13 @@ function StudyDetailPage() {
           ))}
         </StudyHeader>
 
-        <section className="study-detail-info" aria-labelledby="study-detail-intro">
-          <h2 className="study-detail-label" id="study-detail-intro">
-            소개
-          </h2>
+        <StudyInfo label="소개">
           <p className="study-detail-intro">{study.intro}</p>
-        </section>
+        </StudyInfo>
 
-        <section className="study-detail-info" aria-labelledby="study-detail-points">
-          <h2 className="study-detail-label" id="study-detail-points">
-            현재까지 획득한 포인트
-          </h2>
+        <StudyInfo label="현재까지 획득한 포인트">
           <PointBadge points={study.points} />
-        </section>
+        </StudyInfo>
 
         <HabitRecordTable studyId={study.id} />
       </article>

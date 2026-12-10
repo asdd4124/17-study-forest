@@ -13,7 +13,8 @@
   --bg: #f6f4ef; /* bg/bg_F6F4EF · 페이지 배경 */
   --brand: #99c08e; /* brand/brand_99C08E · 기본 버튼 */
   --white: #ffffff; /* 카드·입력창 배경 */
-  --red: #c41013; /* red · 에러 글자 */
+  --red: #c41013; /* red/error_C41013 · 에러 글자 */
+  --red-bright: #f50e0e; /* red/red_F50E0E · 집중 중 남은 시간 */
   --red-bg: #fde0e0; /* red_bg · 경고 토스트 배경 */
   --overlay: rgba(0, 0, 0, 0.5); /* 모달 뒤 화면 */
 
@@ -37,6 +38,8 @@
   /* 글자: 글꼴 1ea · 크기 · 굵기 */
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   --fs-timer: 9.375rem; /* 150px · 집중 타이머 (PC) */
+  --fs-timer-tablet: 7.5rem; /* 120px · 집중 타이머 (태블릿) */
+  --fs-timer-mobile: 5rem; /* 80px · 집중 타이머 (모바일) */
   --fs-title: 2rem; /* 32px · 페이지 제목 */
   --fs-xl: 1.5rem; /* 24px · 섹션 제목 */
   --fs-lg: 1.25rem; /* 20px · 버튼 · 습관 */
@@ -48,6 +51,7 @@
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
+  --fw-extrabold: 800;
 
   /* 모서리 */
   --radius-sm: 0.5rem; /* 8px */

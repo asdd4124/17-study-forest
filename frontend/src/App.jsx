@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router";
 import Layout from "./components/Layout";
 import StudyAccessGate from "./components/StudyAccessGate";
 import StudyLayout from "./components/StudyLayout";
+import FocusPage from "./pages/FocusPage";
 import HabitsPage from "./pages/HabitsPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -24,6 +25,14 @@ function App() {
             element={
               <StudyAccessGate submitLabel="오늘의 습관으로 가기">
                 <HabitsPage />
+              </StudyAccessGate>
+            }
+          />
+          <Route
+            path="focus"
+            element={
+              <StudyAccessGate submitLabel="오늘의 집중으로 가기">
+                <FocusPage />
               </StudyAccessGate>
             }
           />
