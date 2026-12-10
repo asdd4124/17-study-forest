@@ -1,4 +1,4 @@
-import { array, object, optional, size, string, trimmed } from "superstruct";
+import { array, object, optional, size, string, trimmed, type } from "superstruct";
 import { DateString, Id } from "./common.js";
 
 // 습관 요청 값 검사
@@ -24,6 +24,7 @@ export const SaveHabits = object({
 });
 
 // 주간 기록표 쿼리 (?weekStart=2026-11-30, 없으면 이번 주)
-export const HabitRecordQuery = object({
+// - type : 정해진 키 외의 쿼리가 와도 400으로 막지 않음 (목록 쿼리와 같은 기준)
+export const HabitRecordQuery = type({
   weekStart: optional(DateString),
 });
