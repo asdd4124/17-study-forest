@@ -1,35 +1,49 @@
+/* 오늘의 집중 박스 (Figma PC 1168 × 546 · 태블릿 648 × 510 · 모바일 312 × 358, 1px 테두리 포함 안쪽 40 24 / 24 16)
+   - 칸 : 제목 → 목표 시간 칸 (PC 100 · 태블릿 94 · 모바일 64) → 숫자 → (94 · 100 · 64) → 버튼 줄 (64 · 64 · 48)
+   - 작동 중 · 초과일 때 목표 시간 칩은 목표 시간 칸 안에 나타나서 숫자 · 버튼은 움직이지 않음 */
 .focus-timer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem 1.5rem 2.5rem;
+  display: grid;
+  grid-template-rows: auto 6.25rem auto 5.875rem 4rem;
+  align-content: start;
+  justify-items: center;
+  padding: calc(var(--space-40) - 1px) calc(var(--space-24) - 1px);
   border: 1px solid var(--gray-line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-section);
 }
 .focus-timer-title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-extrabold);
+  grid-row: 1;
+  font: var(--text-xb-24);
+  color: var(--black);
 }
-/* 설정한 시간 (⏱ 25:00) */
+
+/* 목표 시간 칩 (⏰ 25:00 · 제목 아래 24, 흰 유리 · 1px 옅은 테두리 포함 안쪽 6 8) */
 .focus-timer-target {
+  grid-row: 2;
+  align-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.375rem 0.5rem;
+  gap: var(--space-4);
+  margin-top: var(--space-24);
+  padding: calc(var(--space-6) - 1px) calc(var(--space-8) - 1px);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-medium);
+  background: var(--glass);
+  font: var(--text-medium-16);
+  color: var(--black);
 }
-/* 큰 시간 숫자 (대기 : 검정 · 진행 : 빨강 · 시간 초과 : 회색) */
+
+/* 큰 숫자 (처음 : 검정 · 작동 중 : 빨강 · 초과 : 회색) */
 .focus-timer-time {
+  grid-row: 3;
+  align-self: center;
   display: flex;
   align-items: center;
-  font-size: var(--fs-timer);
-  font-weight: var(--fw-extrabold);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+  font: var(--text-xb-150);
   color: var(--black);
+}
+/* 1초마다 숫자 폭이 바뀌지 않게 같은 폭 숫자 (font 줄임 속성이 덮어쓰지 않게 따로) */
+.focus-timer .focus-timer-time {
+  font-variant-numeric: tabular-nums;
 }
 .focus-timer-time-running {
   color: var(--red);
@@ -37,51 +51,64 @@
 .focus-timer-time-over {
   color: var(--gray);
 }
-/* 집중 시간(분) 입력 : 숫자와 같은 모양, 마우스를 올리면 옅은 밑줄 · 입력 중이면 초록 밑줄 */
+
+/* 처음 상태의 분 입력 : 숫자와 같은 모양, 마우스를 올리면 옅은 밑줄 */
 .focus-timer-minutes {
   min-width: 1ch;
   padding: 0;
   border: 0;
-  border-bottom: 0.25rem solid transparent;
+  border-radius: var(--radius-toast);
   background: none;
   font: inherit;
-  line-height: 1;
   color: inherit;
   text-align: right;
   cursor: text;
 }
 .focus-timer-minutes:hover {
-  border-bottom-color: var(--gray-line);
+  text-decoration: underline var(--gray-line);
 }
-.focus-timer-minutes:focus {
-  outline: none;
-  border-bottom-color: var(--brand);
-}
+
+/* 버튼 줄 : [일시정지 64] 24 [Start! · Stop! 333 × 60] 24 [다시 시작 64] */
 .focus-timer-buttons {
+  grid-row: 5;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  align-items: center;
+  gap: var(--space-24);
 }
-/* Start! · Stop! */
+
+/* Start! · Stop! (Figma : 아이콘 44 + 16 + 글자 묶음이 가운데보다 13.5 왼쪽) */
 .focus-timer-main {
-  gap: 0.5rem;
-  min-width: 20.8125rem;
+  gap: var(--space-16);
+  width: 20.8125rem;
   min-height: 3.75rem;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-extrabold);
+  padding: 0 1.6875rem 0 0;
+  border-radius: var(--radius-pill);
+  font: var(--text-xb-28);
+  text-shadow: none;
 }
-.focus-timer-main[aria-disabled="true"] {
-  background: var(--gray);
-  cursor: default;
+.focus-timer-main img {
+  width: 2.75rem;
+  height: 2.75rem;
 }
-/* 일시정지 · 처음부터 다시 (동그란 버튼) */
+/* 글자 칸 폭 90 (모바일 60) 가운데 정렬 : Figma 글자 칸 그대로 */
+.focus-timer-main-label {
+  min-width: 5.625rem;
+  text-align: center;
+}
+
+/* 일시정지 (진한 초록 · 일시정지 중에는 회색) · 다시 시작 (초록) : 원 64, 아이콘 35.2 */
 .focus-timer-icon {
   display: grid;
   place-items: center;
   width: 4rem;
   height: 4rem;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
+  transition: filter 0.15s;
+}
+.focus-timer-icon img {
+  width: 2.2rem;
+  height: 2.2rem;
 }
 .focus-timer-pause {
   background: var(--green-text);
@@ -89,32 +116,61 @@
 .focus-timer-reset {
   background: var(--brand);
 }
+.focus-timer-icon:not([aria-disabled="true"]):hover {
+  filter: brightness(0.95);
+}
 .focus-timer-icon[aria-disabled="true"] {
-  background: var(--gray-line);
+  background: var(--gray);
   cursor: default;
 }
 
-/* 태블릿: 숫자 120px */
+/* 태블릿 : 숫자 120, 칸 94 · 100 */
 @media (max-width: 1199px) {
+  .focus-timer {
+    grid-template-rows: auto 5.875rem auto 6.25rem 4rem;
+  }
   .focus-timer-time {
-    font-size: var(--fs-timer-tablet);
+    font: var(--text-xb-120);
   }
 }
-/* 모바일: 숫자 80px · 버튼 작게 */
+
+/* 모바일 : 숫자 80 (칸 79), 칸 64 · 64, 버튼 줄 48 [48] 8 [140 × 45] 8 [48]
+   - 상자 높이 358은 Figma 처음 화면 그대로 (아래 여백이 조금 더 큼) */
 @media (max-width: 743px) {
+  .focus-timer {
+    grid-template-rows: auto 4rem 4.9375rem 4rem 3rem;
+    min-height: 22.375rem;
+    padding: calc(var(--space-24) - 1px) calc(var(--space-16) - 1px);
+  }
+  .focus-timer-target {
+    margin-top: var(--space-16);
+  }
   .focus-timer-time {
-    font-size: var(--fs-timer-mobile);
+    font: var(--text-xb-80);
+  }
+  .focus-timer-buttons {
+    gap: var(--space-8);
   }
   .focus-timer-main {
-    min-width: 8.75rem;
+    gap: var(--space-8);
+    width: 8.75rem;
     min-height: 2.8125rem;
-    font-size: var(--fs-md);
+    padding-right: var(--space-8);
+    font: var(--text-xb-18);
+  }
+  .focus-timer-main img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .focus-timer-main-label {
+    min-width: 3.75rem;
   }
   .focus-timer-icon {
     width: 3rem;
     height: 3rem;
   }
-  .focus-timer-buttons {
-    gap: 0.5rem;
+  .focus-timer-icon img {
+    width: 1.65rem;
+    height: 1.65rem;
   }
 }
