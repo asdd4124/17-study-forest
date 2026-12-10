@@ -15,10 +15,10 @@ button:disabled {
   cursor: default;
 }
 
-/* 키보드로 이동할 때만 포커스 테두리 (마우스 클릭에는 안 보임) */
+/* 키보드로 이동할 때만 포커스 테두리 (마우스 클릭에는 안 보임 · 입력칸은 누를 때도 보임) */
 :focus-visible {
-  outline: 2px solid var(--green-text);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* 내용이 짧아도 페이지가 화면 높이를 채우도록 */

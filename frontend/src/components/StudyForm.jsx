@@ -59,76 +59,78 @@ function StudyForm({ title, submitLabel, initialValues, hasPassword = false, onS
     <form className="panel study-form" onSubmit={handleSubmit} noValidate>
       <h1 className="study-form-title">{title}</h1>
 
-      <Input
-        id="nickname"
-        name="nickname"
-        label="닉네임"
-        value={values.nickname}
-        onChange={handleChange}
-        onBlur={handleBlur}
-        error={getError("nickname")}
-        maxLength={NICKNAME_MAX_LENGTH}
-        placeholder="닉네임을 입력해 주세요"
-      />
-      <Input
-        id="name"
-        name="name"
-        label="스터디 이름"
-        value={values.name}
-        onChange={handleChange}
-        onBlur={handleBlur}
-        error={getError("name")}
-        maxLength={NAME_MAX_LENGTH}
-        placeholder="스터디 이름을 입력해 주세요"
-      />
-      <Input
-        id="intro"
-        name="intro"
-        label="소개"
-        multiline
-        value={values.intro}
-        onChange={handleChange}
-        onBlur={handleBlur}
-        error={getError("intro")}
-        maxLength={INTRO_MAX_LENGTH}
-        placeholder="소개 멘트를 작성해 주세요"
-      />
-      <BackgroundPicker value={values.background} onChange={handleChange} />
+      <div className="study-form-fields">
+        <Input
+          id="nickname"
+          name="nickname"
+          label="닉네임"
+          value={values.nickname}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={getError("nickname")}
+          maxLength={NICKNAME_MAX_LENGTH}
+          placeholder="닉네임을 입력해 주세요"
+        />
+        <Input
+          id="name"
+          name="name"
+          label="스터디 이름"
+          value={values.name}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={getError("name")}
+          maxLength={NAME_MAX_LENGTH}
+          placeholder="스터디 이름을 입력해주세요"
+        />
+        <Input
+          id="intro"
+          name="intro"
+          label="소개"
+          multiline
+          value={values.intro}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={getError("intro")}
+          maxLength={INTRO_MAX_LENGTH}
+          placeholder="소개 멘트를 작성해 주세요"
+        />
+        <BackgroundPicker value={values.background} onChange={handleChange} />
 
-      {hasPassword && (
-        <>
-          <PasswordInput
-            id="password"
-            name="password"
-            label="비밀번호"
-            value={values.password}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            error={getError("password")}
-            maxLength={PASSWORD_MAX_LENGTH}
-            autoComplete="new-password"
-            placeholder="비밀번호를 입력해 주세요"
-          />
-          <PasswordInput
-            id="passwordConfirm"
-            name="passwordConfirm"
-            label="비밀번호 확인"
-            value={values.passwordConfirm}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            error={getError("passwordConfirm")}
-            maxLength={PASSWORD_MAX_LENGTH}
-            autoComplete="new-password"
-            placeholder="비밀번호를 다시 한 번 입력해 주세요"
-          />
-        </>
-      )}
+        {hasPassword && (
+          <>
+            <PasswordInput
+              id="password"
+              name="password"
+              label="비밀번호"
+              value={values.password}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={getError("password")}
+              maxLength={PASSWORD_MAX_LENGTH}
+              autoComplete="new-password"
+              placeholder="비밀번호를 입력해 주세요"
+            />
+            <PasswordInput
+              id="passwordConfirm"
+              name="passwordConfirm"
+              label="비밀번호 확인"
+              value={values.passwordConfirm}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={getError("passwordConfirm")}
+              maxLength={PASSWORD_MAX_LENGTH}
+              autoComplete="new-password"
+              placeholder="비밀번호를 다시 한 번 입력해 주세요"
+            />
+          </>
+        )}
 
-      {submitError && (
-        <p className="study-form-error" role="alert">
-          {submitError}
-        </p>
-      )}
+        {submitError && (
+          <p className="study-form-error" role="alert">
+            {submitError}
+          </p>
+        )}
+      </div>
 
       <Button type="submit" className="study-form-submit" disabled={isSubmitting}>
         {submitLabel}

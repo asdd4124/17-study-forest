@@ -22,13 +22,22 @@ function BackgroundPicker({ value, onChange }) {
               onChange={onChange}
             />
             <span className="visually-hidden">{background.label}</span>
+            {background.image && (
+              <img
+                className="background-picker-photo"
+                src={background.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            )}
             {background.value === value && (
               <img
                 className="background-picker-check"
-                src="/images/icons/ic-check.svg"
+                src="/images/icons/ic_bg_selected.svg"
                 alt=""
-                width="40"
-                height="40"
+                width="32"
+                height="32"
               />
             )}
           </label>

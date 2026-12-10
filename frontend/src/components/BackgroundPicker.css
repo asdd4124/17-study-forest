@@ -1,35 +1,63 @@
+/* 배경 고르기 : 제목 → 24 → 4열 × 2줄 (칸 150 · 사이 16) */
 .background-picker-legend {
-  margin-bottom: 0.5rem;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-24);
+  font: var(--text-sb-18);
   color: var(--black);
 }
 .background-picker-options {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
+  gap: var(--space-16);
 }
+/* 칸 : 정사각형, 1px 옅은 테두리는 사진 위에 (고른 칸은 가운데 체크 32px) */
 .background-picker-option {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   aspect-ratio: 1;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+  isolation: isolate;
   cursor: pointer;
+  transition: filter 0.15s;
+}
+.background-picker-option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--hairline);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.background-picker-option:hover {
+  filter: brightness(0.97);
 }
 /* 라디오 버튼은 숨겼으므로 키보드 포커스는 칸 테두리로 */
 .background-picker-option:has(input:focus-visible) {
-  outline: 2px solid var(--green-text);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+.background-picker-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.background-picker-check {
+  width: 2rem;
+  height: 2rem;
 }
 
-/* 모바일: 칸 사이 간격 줄이기 */
+/* 모바일 : 제목 → 16 → 2열 × 4줄 (칸 148) */
 @media (max-width: 743px) {
-  .background-picker-options {
-    gap: 0.5rem;
+  .background-picker-legend {
+    margin-bottom: var(--space-16);
+    font: var(--text-sb-16);
   }
-  .background-picker-check {
-    width: 2rem;
-    height: 2rem;
+  .background-picker-options {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

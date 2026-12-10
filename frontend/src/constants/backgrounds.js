@@ -1,5 +1,5 @@
 // 스터디 배경 (API background 값 · 백엔드 BACKGROUNDS와 같은 목록)
-// - 색 4개 : styles/backgrounds.css의 .background-{value}로 칠하기
+// - 색 4개 : styles/backgrounds.css의 .background-{value}로 칠하기 (사진은 밑색만)
 // - 사진 4개 : image (public/images/backgrounds, 가로 800px로 줄인 사진)
 export const BACKGROUNDS = [
   { value: "green", label: "초록색" },
