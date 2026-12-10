@@ -103,7 +103,7 @@ function StudyDetailPage() {
   };
 
   return (
-    <main className="page">
+    <main className="page page-study">
       <article className="panel study-detail">
         <div className="study-detail-top">
           <EmojiSection emojis={study.emojis} onAdd={handleAddEmoji} />

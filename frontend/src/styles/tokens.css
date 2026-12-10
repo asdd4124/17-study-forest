@@ -137,6 +137,9 @@
   --header-width: 92.5rem; /* 1480px · 헤더 안쪽 폭 (1920 화면에서 양옆 220px) */
   --page-gutter: 1.5rem; /* 24px · 화면 양옆 여백 */
   --page-top: var(--space-40); /* 헤더 아래 첫 섹션까지 */
+  --page-top-study: var(
+    --page-top
+  ); /* 스터디 상세 · 오늘의 습관 · 오늘의 집중 (태블릿만 16 · Figma 116) */
   --page-bottom: 6.25rem; /* 마지막 섹션 아래 */
   --section-width: 75rem; /* 1200px · 목록 · 상세 섹션 */
   --section-width-wide: 78rem; /* 1248px · 오늘의 습관 · 오늘의 집중 섹션 */
@@ -149,6 +152,7 @@
 @media (max-width: 1199px) {
   :root {
     --page-top: var(--space-20);
+    --page-top-study: var(--space-16);
     --section-padding: var(--space-24);
     --section-gap: var(--space-24);
   }
@@ -158,6 +162,7 @@
 @media (max-width: 743px) {
   :root {
     --page-gutter: 1rem;
+    --page-top-study: var(--page-top);
     --page-bottom: var(--space-40);
     --section-padding: var(--space-16);
     --section-gap: var(--space-16);
