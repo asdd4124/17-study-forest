@@ -67,8 +67,10 @@ function errorHandler(error, req, res, next) {
   // 4xx: Express가 요청을 읽지 못함 (express.json·라우터가 정한 상태 코드 그대로)
   // - 깨진 JSON 400, 주소의 잘못된 %(예: /studies/%) 400, 너무 큰 body 413, 지원하지 않는 charset 415
   // - 영어 원문("Unexpected end of JSON input" 등)은 서버 로그로
+  // - 12/11 : 깨진 JSON의 원문에는 받은 본문 일부가 들어 있어(비밀번호 포함) 에러 종류만 남김
   if (error.status >= 400 && error.status < 500) {
-    console.warn(`[${error.status}] ${req.method} ${req.originalUrl} : ${error.message}`);
+    const detail = error.type === "entity.parse.failed" ? error.type : error.message;
+    console.warn(`[${error.status}] ${req.method} ${req.originalUrl} : ${detail}`);
     const message = REQUEST_ERROR_MESSAGES[error.status] ?? "요청을 처리할 수 없습니다.";
     return res.status(error.status).json({ message });
   }
