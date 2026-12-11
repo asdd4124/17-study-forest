@@ -1,6 +1,6 @@
 # 03. API 명세
 
-- 기본 주소 : 로컬 `http://localhost:3100` (`backend/.env`의 `PORT`) · 배포 : 백엔드 배포 주소
+- 기본 주소 : 로컬 `http://localhost:3100` (`backend/.env`의 `PORT`) · 배포 : `https://study-forest-be-gbp9.onrender.com`
 - 요청 · 응답 : JSON (`Content-Type: application/json`, body는 100kb까지)
 - 에러 응답 : `{ "message": "..." }` (화면에 그대로 보여 줄 수 있는 한국어 문장)
 - 주소의 id (`studyId` · `habitId` · `sessionId`) : 1 이상의 정수 (`abc`, `0`, `1.5` → 400)
@@ -24,7 +24,7 @@
 | 9 | GET | `/studies/{studyId}/habit-records` | 주간 습관 기록표 (월~일) | 200 | 필수 (습관 기록표) |
 | 10 | PUT | `/habits/{habitId}/check` | 오늘 체크 | 200 | 필수 (체크 · 날짜별 저장) |
 | 11 | DELETE | `/habits/{habitId}/check` | 오늘 체크 해제 | 200 | 필수 (해제) |
-| 12 | POST | `/studies/{studyId}/emojis` | 응원 이모지 + 1 | 201 | 선택 (응원 이모지) |
+| 12 | POST | `/studies/{studyId}/emojis` | 응원 이모지 +1 | 201 | 선택 (응원 이모지) |
 | 13 | POST | `/studies/{studyId}/focus-sessions` | 집중 시작 | 201 | 선택 (오늘의 집중) |
 | 14 | PATCH | `/focus-sessions/{sessionId}/complete` | 집중 완료 + 포인트 지급 | 200 | 선택 (오늘의 집중) |
 
@@ -324,13 +324,13 @@
   "dates": ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"],
   "habits": [
     { "id": 246, "name": "아침 꼭 챙겨 먹기", "checkedDates": ["2026-12-11"] },
-    { "id": 247, "name": "알고리즘 1문제", "checkedDates": [] },
+    { "id": 247, "name": "알고리즘 1문제", "checkedDates": ["2026-12-09"] },
     { "id": 248, "name": "TIL 작성", "checkedDates": [] }
   ]
 }
 ```
 
-- 247은 이번 주에 삭제한 습관 (8번 예시) → 이번 주 기록표에는 남고, 다음 주부터 빠짐
+- 247은 이번 주에 삭제한 습관 (8번 예시) → 이번 주에 체크한 날이 있어서 이번 주 기록표에는 남고, 다음 주부터 빠짐
 
 | 상태 | 언제 |
 | --- | --- |
@@ -368,7 +368,7 @@
 - `emoji` : 이모지 1개 (이모지 선택 창에서 고른 값, 피부색 · 국기 같은 조합 이모지도 1개로 인정)
   - 글자, 이모지를 여러 개 붙인 값(`🔥🔥`), 빈 값 → 400
 
-- 같은 이모지는 `count` + 1 (처음이면 1) · 여러 명이 동시에 눌러도 정확히 더해짐 (`INSERT … ON CONFLICT DO UPDATE`)
+- 같은 이모지는 `count` +1 (처음이면 1) · 여러 명이 동시에 눌러도 정확히 더해짐 (`INSERT … ON CONFLICT DO UPDATE`)
 - 응답 `201` : 누른 이모지의 누적 개수
 
 ```json
@@ -420,7 +420,7 @@
 - 응답 `200` : 이번에 받은 포인트 + 스터디 전체 포인트
 
 ```json
-{ "points": 5, "totalPoints": 40 }
+{ "points": 5, "totalPoints": 5 }
 ```
 
 | 상태 | 언제 |
