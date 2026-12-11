@@ -129,12 +129,13 @@ docs/               # 요구사항 · ERD · API 명세 · 트러블슈팅 · RE
 
 ```bash
 # 백엔드 (backend/.env.example을 복사해 backend/.env : DATABASE_URL · CORS_ORIGIN · PORT)
-cd backend && npm install && npm run db:init && npm run dev
+cd backend && npm install && npm run generate && npm run db:init && npm run dev
 
 # 프론트엔드 (frontend/.env.example을 복사해 frontend/.env : VITE_API_URL)
 cd frontend && npm install && npm run dev
 ```
 
+- `npm run generate` : Prisma 클라이언트를 `backend/generated/`에 만듭니다 (저장소에는 올리지 않음, `.env`를 먼저 만들어 두어야 실행됨)
 - `npm run db:init` : 테이블을 만들고 예시 스터디 48개를 넣습니다 (로컬 DB에서만 실행)
 
 ---
