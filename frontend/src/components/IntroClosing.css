@@ -1,0 +1,33 @@
+/* 마지막 권유 상자 (옅은 초록 · 가운데 정렬) */
+.intro-closing {
+  padding-top: 0;
+}
+.intro-closing-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5.5rem var(--space-40);
+  border-radius: var(--radius-section);
+  background: var(--green-bg);
+  text-align: center;
+}
+.intro-closing-box .intro-title {
+  margin-top: 0;
+}
+.intro-closing-actions {
+  justify-content: center;
+  margin-top: var(--space-40);
+}
+@media (max-width: 1199px) {
+  .intro-closing-box {
+    padding: 4.5rem var(--space-30);
+  }
+}
+@media (max-width: 743px) {
+  .intro-closing-box {
+    padding: 3.5rem var(--space-16);
+  }
+  .intro-closing-actions {
+    margin-top: var(--space-28);
+  }
+}
