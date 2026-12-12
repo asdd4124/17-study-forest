@@ -84,6 +84,11 @@
 | --- | --- | --- | --- |
 | ![모바일 목록](./docs/images/09_mobile_home.jpg) | ![모바일 상세](./docs/images/09_mobile_detail.jpg) | ![모바일 습관](./docs/images/09_mobile_habits.jpg) | ![모바일 집중](./docs/images/09_mobile_focus.jpg) |
 
+### 소개 페이지 (`/intro`)
+
+- 처음 온 사람에게 서비스를 한 장으로 소개 : 첫 화면 (스터디 화면 모양) · 세 걸음 · 습관 기록표 · 응원 이모지 · 마무리
+- 버튼은 스터디 만들기 · 목록으로 이동 (새 기능 · 새 API 없음), 기기에서 '동작 줄이기'를 켜면 움직임 없이
+
 ### 백엔드
 
 - API 14개 ([API 명세](./docs/03_API명세.md)), 테이블 5개 ([ERD](./docs/02_ERD.md))
@@ -112,7 +117,7 @@ backend/
 frontend/
 ├─ public/          # 파비콘 · 공유 미리보기 그림 · 아이콘 · 로고 · 스티커
 └─ src/
-   ├─ App.jsx       # 라우터 (목록 · 만들기 · 상세 · 수정 · 습관 · 집중)
+   ├─ App.jsx       # 라우터 (목록 · 만들기 · 상세 · 수정 · 습관 · 집중 · 소개)
    ├─ api/          # axios 인스턴스 · API 함수
    ├─ pages/        # 페이지
    ├─ components/   # 카드 · 폼 · 모달 · 타이머 · 토스트 …
@@ -143,6 +148,8 @@ cd frontend && npm install && npm run dev
 ## 구현 홈페이지
 
 https://study-forest-ejin.netlify.app
+
+- 소개 페이지 : https://study-forest-ejin.netlify.app/intro
 
 (백엔드는 Render 무료 서버라 15분 동안 요청이 없으면 잠듭니다. 처음 접속하면 깨어나는 데 1분 가까이 걸릴 수 있고, 5초가 넘으면 화면에 안내가 나옵니다.)
 
