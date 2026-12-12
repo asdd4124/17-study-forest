@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { NAME_MAX_LENGTH } from "../constants/study";
 import "./SearchForm.css";
 
 // 스터디 이름 검색 (Enter로 검색)
+// - 검색어는 스터디 이름 최대 글자 수(30)까지 : 더 긴 검색어는 맞는 이름이 없고, 아주 길면 서버가 요청을 받지 못함(431)
 function SearchForm({ onSearch }) {
   const [value, setValue] = useState("");
 
@@ -32,6 +34,7 @@ function SearchForm({ onSearch }) {
         type="search"
         value={value}
         onChange={handleChange}
+        maxLength={NAME_MAX_LENGTH}
         placeholder="검색"
       />
     </form>
