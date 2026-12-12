@@ -2,7 +2,7 @@ import { BACKGROUNDS } from "../constants/backgrounds";
 import { joinClassNames } from "../utils/className";
 import "./BackgroundPicker.css";
 
-// 배경 고르기 (색 4개 + 사진 4개 중 하나, 라디오 버튼이라 방향키로도 선택)
+// 배경 고르기 (색 4개 + 무늬 4개 중 하나, 라디오 버튼이라 방향키로도 선택)
 function BackgroundPicker({ value, onChange }) {
   return (
     <fieldset className="background-picker">
@@ -22,15 +22,6 @@ function BackgroundPicker({ value, onChange }) {
               onChange={onChange}
             />
             <span className="visually-hidden">{background.label}</span>
-            {background.image && (
-              <img
-                className="background-picker-photo"
-                src={background.image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            )}
             {background.value === value && (
               <img
                 className="background-picker-check"
