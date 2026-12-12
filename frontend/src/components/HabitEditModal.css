@@ -126,9 +126,9 @@
   .habit-edit-item {
     grid-template-columns: 1fr auto;
   }
+  /* 이름 칸 글자는 16 그대로 (Figma 14) : iOS에서 16보다 작으면 누를 때 화면이 확대됨 (Input.css와 같은 규칙) */
   .habit-edit-input {
     grid-column: 1;
-    font: var(--text-bold-14);
   }
   .habit-edit-add {
     max-width: none;
