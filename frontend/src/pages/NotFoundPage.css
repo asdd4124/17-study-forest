@@ -6,9 +6,10 @@
   padding-block: var(--space-60);
   text-align: center;
 }
+/* 숫자 : 흰 배경에서 --brand(#99C08E)는 대비 2 : 1로 흐려서 진한 초록으로 (약 4.5 : 1) */
 .not-found-code {
   font: var(--text-xb-80);
-  color: var(--brand);
+  color: var(--green-text);
 }
 .not-found-title {
   margin-top: var(--space-16);
