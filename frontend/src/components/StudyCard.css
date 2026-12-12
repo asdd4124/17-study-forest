@@ -109,8 +109,11 @@
     align-items: flex-start;
     gap: var(--space-6);
   }
+  /* 카드 높이가 180으로 고정이라 제목은 한 줄 (피그마 모바일 카드와 같음, 넘치면 …) */
   .study-card-title {
     font: var(--text-bold-16);
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
   }
   .study-card-days {
     margin-top: var(--space-4);
