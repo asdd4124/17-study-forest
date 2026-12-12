@@ -18,6 +18,9 @@ if (missingEnv.length > 0) {
 const app = express();
 const PORT = process.env.PORT || 3100;
 
+// 응답 헤더에 서버 종류(X-Powered-By: Express)를 알리지 않기
+app.disable("x-powered-by");
+
 // 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN)
 app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
 
