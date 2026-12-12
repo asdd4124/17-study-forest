@@ -18,6 +18,10 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
+/* 키보드 포커스 테두리 : 상자(overflow: hidden)에 잘리지 않게 안쪽에 */
+.habit-record-scroll:focus-visible {
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
 .habit-record-table {
   width: 100%;
   table-layout: fixed;
