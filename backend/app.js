@@ -16,7 +16,7 @@ if (missingEnv.length > 0) {
 }
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3100;
 
 // 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN)
 app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
