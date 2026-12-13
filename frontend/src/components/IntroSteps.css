@@ -1,0 +1,186 @@
+/* 세 걸음 (PC : 3칸 / 태블릿 : 한 줄에 하나, 글 왼쪽 · 그림 오른쪽 / 모바일 : 글 → 그림) */
+.intro-steps-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin-top: var(--space-60);
+}
+.intro-step {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-30);
+  border-radius: var(--radius-section);
+  background: var(--white);
+  box-shadow: var(--shadow-panel);
+}
+/* 단계 번호 : 섹션 이름과 같은 초록 글자 */
+.intro-step-number {
+  font: 800 1rem / 1.1875rem var(--font-sans);
+  letter-spacing: 0.04em;
+  color: var(--intro-green-strong);
+}
+.intro-step-title {
+  margin-top: var(--space-12);
+  font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
+  color: var(--black);
+}
+.intro-step-text {
+  margin: var(--space-12) 0 var(--space-30);
+  font: var(--text-regular-16-24);
+  color: var(--black);
+  word-break: keep-all;
+}
+/* 그림 칸 (페이지 바탕색 · 카드 아래 끝에 맞춤) */
+.intro-step-visual {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  margin-top: auto;
+  padding: var(--space-24);
+  border-radius: var(--radius-button);
+  background: var(--bg);
+}
+
+/* 01 배경 고르기 : 4 × 2 타일 (첫 타일을 고른 모습) */
+.intro-step-backgrounds {
+  display: grid;
+  grid-template-columns: repeat(4, 3.5rem);
+  gap: var(--space-10);
+}
+.intro-step-background {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-toast);
+}
+.intro-step-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--hairline);
+  border-radius: inherit;
+}
+.intro-step-check {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* 02 습관 칩 : 위 두 습관은 체크된 모습 (실제 오늘의 습관과 같은 색) */
+.intro-step-habits {
+  display: grid;
+  gap: var(--space-10);
+  width: 100%;
+}
+.intro-step-habit {
+  padding: var(--space-14) var(--space-24);
+  border-radius: var(--radius-section);
+  background: var(--gray-bg);
+  font: var(--text-bold-16);
+  color: var(--text-muted);
+  text-align: center;
+  word-break: keep-all;
+}
+.intro-step-habit-done {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+/* 03 집중 : 목표 시간 칩 → 시간을 다 채운 숫자 → 포인트 알림 */
+.intro-step-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+}
+.intro-step-target {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: calc(var(--space-6) - 1px) calc(var(--space-8) - 1px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font: var(--text-medium-14);
+  color: var(--black);
+}
+.intro-step-digits {
+  font: 800 3.5rem / 4.25rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--black);
+}
+.intro-step-toast {
+  padding: var(--space-10) var(--space-14);
+  border-radius: var(--radius-toast);
+  background: var(--green-bg);
+  font: var(--text-medium-14);
+  color: var(--green-text);
+  white-space: nowrap;
+}
+
+/* 태블릿 : 카드 한 줄에 하나 (번호 · 제목 · 글 왼쪽, 그림 오른쪽 280) */
+@media (max-width: 1199px) {
+  .intro-steps-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+    margin-top: var(--space-40);
+  }
+  .intro-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-30);
+    padding: var(--space-24);
+  }
+  .intro-step-visual {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    min-height: 12.5rem;
+    margin-top: 0;
+  }
+  .intro-step-text {
+    margin-bottom: 0;
+  }
+  /* 그림 칸 280 안에 타일 네 개가 들어가게 (48 · 사이 10) */
+  .intro-step-backgrounds {
+    grid-template-columns: repeat(4, 3rem);
+  }
+}
+/* 모바일 : 글 → 그림 */
+@media (max-width: 743px) {
+  .intro-step {
+    display: flex;
+    padding: var(--space-20);
+  }
+  .intro-step-number {
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+  }
+  .intro-step-title {
+    margin-top: var(--space-8);
+    font: var(--text-xb-20);
+  }
+  .intro-step-text {
+    margin-bottom: var(--space-20);
+    font: var(--text-regular-14);
+    line-height: 1.375rem;
+  }
+  .intro-step-visual {
+    min-height: 11.5rem;
+    margin-top: 0;
+    padding: var(--space-16);
+  }
+  .intro-step-backgrounds {
+    grid-template-columns: repeat(4, 3rem);
+    gap: var(--space-8);
+  }
+  .intro-step-habit {
+    padding: var(--space-12) var(--space-16);
+    font: var(--text-bold-14);
+  }
+  .intro-step-digits {
+    font-size: 2.75rem;
+    line-height: 3.375rem;
+  }
+}

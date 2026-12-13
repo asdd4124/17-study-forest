@@ -7,6 +7,7 @@
 }
 .study-header-title {
   font: var(--text-xb-32);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 .study-header-actions {

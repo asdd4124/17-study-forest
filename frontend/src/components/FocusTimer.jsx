@@ -88,12 +88,13 @@ function FocusTimer({ studyId, onComplete }) {
   const handleStop = async () => {
     setIsRequesting(true);
     try {
-      const { points, totalPoints } = await completeFocus(sessionId);
+      const { points, totalPoints } = await completeFocus(studyId, sessionId);
       resetTimer();
       onComplete(totalPoints);
       showToast("success", `${points}포인트를 획득했습니다!`);
     } catch (err) {
-      // 이미 완료했거나 없는 집중이면 다시 눌러도 받을 수 없으므로 처음 상태로
+      // 다른 곳에서 새 집중을 시작해 끝났거나(409) 없는 집중(404)이면 다시 눌러도 받을 수 없으므로 처음 상태로
+      // (이미 완료한 집중을 다시 보내면 서버가 같은 결과를 200으로 줌)
       if ([404, 409].includes(err.response?.status)) resetTimer();
       showToast("error", getErrorMessage(err, "포인트를 받지 못했어요. 다시 눌러 주세요."));
     } finally {

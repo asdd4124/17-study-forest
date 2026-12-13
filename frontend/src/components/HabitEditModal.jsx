@@ -59,33 +59,37 @@ function HabitEditModal({ habits, onSave, onClose }) {
         </h2>
 
         <ul className="habit-edit-list">
-          {items.map((item, index) => (
-            <li key={item.key} className="habit-edit-item">
-              <label className="visually-hidden" htmlFor={`habit-${item.key}`}>
-                습관 {index + 1} 이름
-              </label>
-              <input
-                className={joinClassNames(
-                  "habit-edit-input",
-                  !item.name && "habit-edit-input-empty",
-                )}
-                id={`habit-${item.key}`}
-                value={item.name}
-                onChange={(e) => handleNameChange(item.key, e.target.value)}
-                maxLength={HABIT_NAME_MAX_LENGTH}
-                aria-invalid={Boolean(error) && !item.name.trim()}
-                autoFocus={!item.id}
-              />
-              <button
-                type="button"
-                className="habit-edit-delete"
-                onClick={() => handleDelete(item.key)}
-                aria-label={`${item.name || "새 습관"} 삭제`}
-              >
-                <img src="/images/icons/ic_trash.svg" alt="" width="24" height="24" />
-              </button>
-            </li>
-          ))}
+          {items.map((item, index) => {
+            const isInvalid = Boolean(error) && !item.name.trim();
+            return (
+              <li key={item.key} className="habit-edit-item">
+                <label className="visually-hidden" htmlFor={`habit-${item.key}`}>
+                  습관 {index + 1} 이름
+                </label>
+                <input
+                  className={joinClassNames(
+                    "habit-edit-input",
+                    !item.name && "habit-edit-input-empty",
+                  )}
+                  id={`habit-${item.key}`}
+                  value={item.name}
+                  onChange={(e) => handleNameChange(item.key, e.target.value)}
+                  maxLength={HABIT_NAME_MAX_LENGTH}
+                  aria-invalid={isInvalid}
+                  aria-describedby={isInvalid ? "habit-edit-error" : undefined}
+                  autoFocus={!item.id}
+                />
+                <button
+                  type="button"
+                  className="habit-edit-delete"
+                  onClick={() => handleDelete(item.key)}
+                  aria-label={`${item.name || "새 습관"} 삭제`}
+                >
+                  <img src="/images/icons/ic_trash.svg" alt="" width="24" height="24" />
+                </button>
+              </li>
+            );
+          })}
         </ul>
 
         {items.length < HABIT_MAX_COUNT && (
@@ -96,7 +100,7 @@ function HabitEditModal({ habits, onSave, onClose }) {
         )}
 
         {error && (
-          <p className="habit-edit-error" role="alert">
+          <p className="habit-edit-error" id="habit-edit-error" role="alert">
             {error}
           </p>
         )}
@@ -105,7 +109,7 @@ function HabitEditModal({ habits, onSave, onClose }) {
           <Button variant="secondary" onClick={onClose}>
             취소
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" isLoading={isSubmitting}>
             수정 완료
           </Button>
         </div>

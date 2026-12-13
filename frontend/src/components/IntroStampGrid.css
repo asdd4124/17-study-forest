@@ -1,0 +1,78 @@
+/* 소개 페이지 장식용 습관 기록표 : 습관 이름 칸(최대 40%) + 월 ~ 일 7칸 */
+.intro-stamp-grid {
+  display: grid;
+  grid-template-columns: fit-content(40%) repeat(7, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-10) var(--space-4);
+}
+.intro-stamp-day {
+  text-align: center;
+  font: var(--text-regular-14);
+  color: var(--gray);
+}
+.intro-stamp-name {
+  padding-right: var(--space-12);
+  text-align: right;
+  font: var(--text-bold-14);
+  color: var(--black);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 칸 : 빈 스티커 위에 찍힌 스티커를 겹쳐서 */
+.intro-stamp-cell {
+  display: grid;
+  place-items: center;
+}
+.intro-stamp-empty,
+.intro-stamp-sticker {
+  grid-area: 1 / 1;
+  width: min(100%, 2rem);
+  aspect-ratio: 1;
+}
+/* 찍힐 때 : 살짝 크게 나타났다가 제자리로 */
+.intro-stamp-sticker {
+  animation: intro-stamp var(--duration-stamp) var(--ease-spring) both;
+}
+@keyframes intro-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+/* 기록표 섹션 : 실제 습관 기록표와 같은 크기 (요일 18 · 습관 이름 18 · 줄 높이 64 · 스티커 36) */
+.intro-stamp-grid-lg {
+  row-gap: 0;
+}
+.intro-stamp-grid-lg .intro-stamp-day {
+  padding-bottom: var(--space-8);
+  font: var(--text-regular-18-26);
+}
+.intro-stamp-grid-lg .intro-stamp-name {
+  padding-right: var(--space-24);
+  font: var(--text-bold-18);
+}
+.intro-stamp-grid-lg .intro-stamp-cell {
+  height: 4rem;
+}
+.intro-stamp-grid-lg .intro-stamp-empty,
+.intro-stamp-grid-lg .intro-stamp-sticker {
+  width: min(100%, 2.25rem);
+}
+/* 모바일 : 실제 기록표 모바일과 같은 글자 (요일 14 · 습관 이름 14) · 줄 높이 48 */
+@media (max-width: 743px) {
+  .intro-stamp-grid-lg .intro-stamp-day {
+    font: var(--text-regular-14-26);
+  }
+  .intro-stamp-grid-lg .intro-stamp-name {
+    padding-right: var(--space-12);
+    font: var(--text-bold-14);
+  }
+  .intro-stamp-grid-lg .intro-stamp-cell {
+    height: 3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-stamp-sticker {
+    animation: none;
+  }
+}

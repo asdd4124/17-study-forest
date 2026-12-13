@@ -1,22 +1,27 @@
-import { readIds, writeIds } from "./storage";
+import { readJson, writeJson } from "./storage";
 
-// 비밀번호를 확인한 스터디 id 목록 (sessionStorage : 탭을 닫으면 사라짐)
-// - 비밀번호 자체는 저장하지 않고 "확인했다"는 표시(id)만 저장
-const VERIFIED_STUDIES_KEY = "verifiedStudyIds";
+// 스터디 입장 표 (비밀번호를 확인하면 서버가 주는 표, sessionStorage : 탭을 닫으면 사라짐)
+// - 비밀번호 자체는 저장하지 않고 표만 저장 → 습관 · 집중 API를 부를 때 헤더로 보냄 (api/instance.js)
+// - { [스터디 id]: { token, expiresAt } } · 만료 시각(2시간)이 지난 표는 없는 것으로
+const STUDY_TOKENS_KEY = "studyTokens";
 
-export function getVerifiedStudyIds() {
-  return readIds(sessionStorage, VERIFIED_STUDIES_KEY);
+function readTokens() {
+  const tokens = readJson(sessionStorage, STUDY_TOKENS_KEY);
+  return tokens && typeof tokens === "object" ? tokens : {};
 }
 
-// 확인한 스터디 추가 → 바뀐 목록 반환
-export function saveVerifiedStudy(studyId) {
-  const ids = [...getVerifiedStudyIds().filter((id) => id !== studyId), studyId];
-  writeIds(sessionStorage, VERIFIED_STUDIES_KEY, ids);
-  return ids;
+export function getStudyToken(studyId) {
+  const access = readTokens()[studyId];
+  return access && Date.parse(access.expiresAt) > Date.now() ? access.token : null;
 }
 
-// 삭제한 스터디는 목록에서 빼기
-export function removeVerifiedStudy(studyId) {
-  const ids = getVerifiedStudyIds().filter((id) => id !== studyId);
-  writeIds(sessionStorage, VERIFIED_STUDIES_KEY, ids);
+export function saveStudyToken(studyId, { token, expiresAt }) {
+  writeJson(sessionStorage, STUDY_TOKENS_KEY, { ...readTokens(), [studyId]: { token, expiresAt } });
+}
+
+// 삭제한 스터디의 표는 지우기
+export function removeStudyToken(studyId) {
+  const tokens = readTokens();
+  delete tokens[studyId];
+  writeJson(sessionStorage, STUDY_TOKENS_KEY, tokens);
 }

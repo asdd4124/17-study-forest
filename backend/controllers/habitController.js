@@ -4,6 +4,7 @@ import { Id } from "../structs/common.js";
 import { HabitRecordQuery, SaveHabits } from "../structs/habit.js";
 
 // 습관 요청·응답 처리
+// - 저장 · 체크 · 체크 해제는 입장 표가 있어야 함 (req.studyAccessId : middlewares/requireStudyToken.js)
 
 // 1. 오늘의 습관 조회 (GET /studies/{studyId}/habits)
 export async function getTodayHabits(req, res) {
@@ -16,7 +17,7 @@ export async function getTodayHabits(req, res) {
 export async function saveHabits(req, res) {
   const studyId = create(req.params.studyId, Id);
   const { habits } = create(req.body, SaveHabits);
-  const result = await habitService.saveHabits(studyId, habits);
+  const result = await habitService.saveHabits(studyId, habits, req.studyAccessId);
   res.json(result);
 }
 
@@ -31,13 +32,13 @@ export async function getHabitRecords(req, res) {
 // 4. 오늘 체크 (PUT /habits/{habitId}/check)
 export async function checkHabit(req, res) {
   const habitId = create(req.params.habitId, Id);
-  const result = await habitService.setTodayCheck(habitId, true);
+  const result = await habitService.setTodayCheck(habitId, true, req.studyAccessId);
   res.json(result);
 }
 
 // 5. 오늘 체크 해제 (DELETE /habits/{habitId}/check)
 export async function uncheckHabit(req, res) {
   const habitId = create(req.params.habitId, Id);
-  const result = await habitService.setTodayCheck(habitId, false);
+  const result = await habitService.setTodayCheck(habitId, false, req.studyAccessId);
   res.json(result);
 }

@@ -38,7 +38,7 @@ function TodayHabits({ studyId }) {
     const nextChecked = !habit.isChecked;
     setHabitChecked(habit.id, nextChecked);
     try {
-      await (nextChecked ? checkHabit(habit.id) : uncheckHabit(habit.id));
+      await (nextChecked ? checkHabit(studyId, habit.id) : uncheckHabit(studyId, habit.id));
     } catch (err) {
       setHabitChecked(habit.id, !nextChecked);
       showToast("error", getErrorMessage(err, "습관을 체크하지 못했어요."));
@@ -69,7 +69,7 @@ function TodayHabits({ studyId }) {
           오늘의 습관
         </h2>
         <Button
-          variant="text"
+          variant="link"
           className="today-habits-edit"
           onClick={handleEditOpen}
           disabled={!data}
@@ -89,7 +89,7 @@ function TodayHabits({ studyId }) {
         </p>
       )}
       {isEmpty && (
-        <p className="today-habits-empty">
+        <p className="today-habits-empty status-empty">
           아직 습관이 없어요
           <br />
           목록 수정을 눌러 습관을 생성해보세요

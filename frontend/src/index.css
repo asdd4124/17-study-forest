@@ -1,4 +1,9 @@
 /* 페이지 전체 공통 */
+/* 헤더가 위에 고정되어 있어서, 키보드 이동 · 주소의 #으로 내려갈 때 헤더 밑에 가리지 않게 */
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   font: var(--text-regular-16);
   color: var(--black);
@@ -13,6 +18,11 @@ button {
 
 button:disabled {
   cursor: default;
+}
+
+/* 글자를 끌어 고를 때 : 옅은 초록 (Figma 초록 카드 색) */
+::selection {
+  background: var(--green-bg);
 }
 
 /* 키보드로 이동할 때만 포커스 테두리 (마우스 클릭에는 안 보임 · 입력칸은 누를 때도 보임) */
@@ -57,6 +67,7 @@ main {
   padding: var(--section-padding);
   border-radius: var(--radius-section);
   background: var(--white);
+  box-shadow: var(--shadow-panel);
 }
 
 /* 오늘의 습관 · 오늘의 집중 흰 섹션
@@ -75,7 +86,35 @@ main {
 /* 섹션 제목 ("최근 조회한 스터디", "스터디 둘러보기" 등) */
 .section-title {
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
+}
+
+/* 목록 카드 : 처음 그릴 때 아래에서 8px 떠오르며 차례로 (--stagger 번째 × 50ms 늦게 · 동작 줄이기면 바로)
+   - 숨은 탭에서 그린 목록은 class를 붙이지 않아 바로 보임 (StudyBrowse · RecentStudies의 canAnimate) */
+@media (prefers-reduced-motion: no-preference) {
+  .card-enter {
+    animation: card-enter var(--duration-enter) var(--ease-out) both;
+    animation-delay: calc(var(--stagger, 0) * var(--stagger-step));
+  }
+}
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+/* 누르는 자리 44 × 44 (버튼 · 작은 링크 · 아이콘 버튼 공통)
+   - 모양은 그대로 두고, 44보다 작을 때만 보이지 않는 여백으로 넓힘
+   - 위치를 따로 정한 요소(absolute 등)는 그 위치 그대로 (컴포넌트 CSS가 뒤에 읽혀 덮어씀) */
+.hit-area {
+  position: relative;
+}
+.hit-area::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--hit-min)) / 2));
 }
 
 /* 화면에는 숨기고 스크린 리더로만 읽기 */
@@ -96,7 +135,29 @@ main {
   padding: var(--space-40) 0;
   text-align: center;
   font: var(--text-medium-20);
-  color: var(--gray);
+  color: var(--text-muted); /* Figma 회색은 흰 바탕 3.9 : 1 → 4.5 이상 (5.9 : 1) */
+}
+/* 빈 목록 : 문구 위에 옅은 초록 동그라미 아이콘 (검색 결과 없음 = 돋보기 · 그 밖 = 잎)
+   - 불러오는 중(도는 고리) · 불러오지 못함(느낌표)과 같은 크기 · 같은 자리 */
+.status-empty {
+  flex-direction: column;
+}
+.status-empty::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto var(--space-16);
+  border-radius: 50%;
+  background:
+    url("/images/icons/ic_point.svg") center / 1.5rem no-repeat,
+    var(--green-bg);
+}
+.status-empty-search::before {
+  background:
+    url("/images/icons/ic_search.svg") center / 1.375rem no-repeat,
+    var(--green-bg);
 }
 
 /* 태블릿 : 오늘의 습관 · 오늘의 집중 박스 위 40 */
@@ -116,5 +177,13 @@ main {
   }
   .status-text {
     font: var(--text-medium-16);
+  }
+}
+
+/* 메뉴 · 팝오버가 열릴 때 : 위에서 살짝 내려오며 나타나기 (정렬 메뉴 · 이모지 창) */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
   }
 }

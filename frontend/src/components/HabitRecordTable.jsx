@@ -41,10 +41,18 @@ function HabitRecordTable({ studyId }) {
         </p>
       )}
 
+      {/* 좁은 화면에서 가로로 스크롤 : 키보드(방향키)로도 움직이게 포커스를 받고, 표 설명으로 이름 붙임 */}
       {hasHabits && (
-        <div className="habit-record-scroll">
+        <div
+          className="habit-record-scroll"
+          tabIndex={0}
+          role="region"
+          aria-labelledby="habit-record-caption"
+        >
           <table className="habit-record-table">
-            <caption className="visually-hidden">이번 주 습관 기록표 (월요일 ~ 일요일)</caption>
+            <caption className="visually-hidden" id="habit-record-caption">
+              이번 주 습관 기록표 (월요일 ~ 일요일)
+            </caption>
             <thead>
               <tr>
                 <th scope="col">

@@ -9,7 +9,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-16);
 }
-/* 칸 : 정사각형, 1px 옅은 테두리는 사진 위에 (고른 칸은 가운데 체크 32px) */
+/* 칸 : 정사각형, 1px 옅은 테두리는 무늬 위에 (고른 칸은 가운데 체크 32px) */
 .background-picker-option {
   position: relative;
   display: flex;
@@ -20,7 +20,7 @@
   overflow: hidden;
   isolation: isolate;
   cursor: pointer;
-  transition: filter 0.15s;
+  transition: filter var(--duration-fast);
 }
 .background-picker-option::after {
   content: "";
@@ -37,14 +37,6 @@
 .background-picker-option:has(input:focus-visible) {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
-}
-.background-picker-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .background-picker-check {
   width: 2rem;

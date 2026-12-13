@@ -7,8 +7,10 @@
   padding: var(--space-30);
   border-radius: var(--radius-section);
   overflow: hidden;
-  isolation: isolate;
-  transition: filter 0.15s;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 .study-card::after {
   content: "";
@@ -18,43 +20,24 @@
   border-radius: inherit;
   pointer-events: none;
 }
+/* 마우스를 올리면 2px 떠오르며 옅은 그림자 (동작 줄이기면 그림자만) */
 .study-card:hover {
-  filter: brightness(0.97);
+  box-shadow: var(--shadow-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-card:hover {
+    transform: translateY(-2px);
+  }
+}
+/* 누르는 동안 : 제자리로 내려앉기 */
+.study-card:active {
+  transform: none;
+  box-shadow: var(--shadow-press);
 }
 
-/* 사진 배경 : 사진 위를 회색 반투명으로 덮고 글자는 흰색 */
-.study-card-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.study-card-image {
-  --nickname-color: var(--white);
-  color: var(--white);
-}
-.study-card-image::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--cover-dim);
-}
-.study-card-image .study-title {
-  color: var(--white);
-}
-.study-card-image .study-card-days {
-  color: var(--gray-bg);
-}
-.study-card-image .point-badge {
-  background: var(--chip-dark);
-  color: var(--white);
-}
-/* 색 배경 칩은 조금 옅게 */
-.study-card:not(.study-card-image) .emoji-count {
-  background: var(--chip-light);
+/* 카드 위 이모지 칩은 조금 옅게 (무늬 카드는 styles/backgrounds.css의 --emoji-chip-background) */
+.study-card .emoji-count {
+  background: var(--emoji-chip-background, var(--chip-light));
 }
 
 /* 제목 ↔ 포인트 배지 양 끝 */
@@ -109,8 +92,11 @@
     align-items: flex-start;
     gap: var(--space-6);
   }
+  /* 카드 높이가 180으로 고정이라 제목은 한 줄 (피그마 모바일 카드와 같음, 넘치면 …) */
   .study-card-title {
     font: var(--text-bold-16);
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
   }
   .study-card-days {
     margin-top: var(--space-4);

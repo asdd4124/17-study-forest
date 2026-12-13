@@ -16,10 +16,22 @@ if (missingEnv.length > 0) {
 }
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3100;
 
-// 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN)
-app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
+// 응답 헤더에 서버 종류(X-Powered-By: Express)를 알리지 않기
+app.disable("x-powered-by");
+
+// 앞단 프록시(Render) 1단을 믿고 req.ip = 실제 접속 주소 (X-Forwarded-For의 맨 오른쪽 값)
+// - 맨 오른쪽 값은 Render 프록시가 붙이므로 사용자가 헤더를 꾸며도 바뀌지 않음
+// - 비밀번호 확인 · 응원 횟수 제한을 접속 주소별로 세는 데 사용
+app.set("trust proxy", 1);
+
+// 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN, 쉼표로 구분)
+// - 앞뒤 공백 · 끝의 /는 지우고 비교 (브라우저가 보내는 Origin에는 끝 /가 없음)
+const corsOrigins = process.env.CORS_ORIGIN.split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+app.use(cors({ origin: corsOrigins }));
 
 // 요청 로그 (메서드, 주소, 상태 코드, 응답 시간)
 app.use(morgan("dev"));
@@ -30,6 +42,13 @@ app.use(express.json());
 // 서버 동작 확인 (GET /) : 배포 서버가 잠들었는지 확인하는 용도로도 사용
 app.get("/", (req, res) => {
   res.send("공부의 숲 API 서버");
+});
+
+// 서버 깨우기 · 상태 확인 (GET /health → { status: "ok" })
+// - 무료 서버(Render)는 15분 동안 요청이 없으면 잠들고, 깨어나는 첫 요청은 약 17초 → 발표 15분쯤 전에 한 번 열기
+// - DB는 부르지 않음 (주기적으로 불러도 DB(Neon) 사용 시간을 쓰지 않도록) · 응답을 저장해 두지 않게 no-store
+app.get("/health", (req, res) => {
+  res.set("Cache-Control", "no-store").json({ status: "ok" });
 });
 
 // 스터디 API (/studies) : 스터디, 습관 목록, 기록표, 이모지, 집중 시작

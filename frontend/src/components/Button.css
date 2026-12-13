@@ -1,75 +1,172 @@
+/* =========================================================
+   버튼 하나의 체계 (토큰은 tokens.css 「버튼 하나의 체계」)
+   - primary   주 버튼 : 초록 유리 (진한 초록 94% + 위쪽 광택 + 빛 가장자리 + 초록 그림자) · 흰 글자
+   - secondary 보조 버튼 : 맑은 유리 (흰색 60% + 빛 가장자리 + 1px 옅은 선) · 짙은 회색 글자
+   - text      글자 버튼 : 회색 글자 (마우스를 올리면 밑줄)
+   - link      초록 글자 버튼 : 진한 초록 글자
+   - 크기 : lg 큰 버튼 (높이 58 · EF_제주돌담) · md 이동 버튼 (높이 48 · 모바일 40)
+   - 상태 : 마우스 올림 · 누름 · 키보드 포커스 · 누를 수 없음 · 처리 중 (aria-busy)
+   - 누르는 자리 44 × 44 : 모든 버튼에 .hit-area (index.css)
+   ========================================================= */
 .button {
+  position: relative;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: var(--space-4);
   white-space: nowrap;
   transition:
-    filter 0.15s,
-    background-color 0.15s;
+    background-color var(--duration-fast),
+    box-shadow var(--duration-fast) var(--ease-out),
+    color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
 }
-/* 초록 큰 버튼 (높이 58 · EF_제주돌담 · 흰 글자 + 초록 그림자) */
-.button-primary {
+
+/* 크기 : 큰 버튼 (높이 58 · EF_제주돌담 18) */
+.button-lg {
   min-height: 3.625rem;
   padding: 0 var(--space-24);
   border-radius: var(--radius-button);
-  background: var(--brand);
   font: var(--text-display-18);
-  color: var(--white);
-  text-shadow: var(--button-text-shadow);
 }
-/* 회색 큰 버튼 (취소 : 회색 그림자) */
-.button-secondary {
-  min-height: 3.625rem;
-  padding: 0 var(--space-24);
-  border-radius: var(--radius-button);
-  background: var(--gray-line);
-  font: var(--text-display-18);
-  color: var(--white);
-  text-shadow: var(--button-cancel-text-shadow);
-}
-/* 흰 테두리 버튼 ("오늘의 습관 >" 높이 48 · 꺾쇠 안 여백만큼 오른쪽 여백이 좁음) */
-.button-outline {
+/* 크기 : 이동 버튼 ("오늘의 습관 >" 높이 48 · 꺾쇠 안 여백만큼 오른쪽 여백이 좁음) */
+.button-md {
   min-height: 3rem;
   padding: 0 var(--space-16) 0 var(--space-24);
-  border: 1px solid var(--gray-line);
   border-radius: var(--radius-field);
-  background: var(--white);
   font: var(--text-medium-16);
-  color: var(--gray);
 }
-/* 글자만 (공유하기 · 나가기 · 목록 수정 등) */
-.button-text {
+
+/* 주 버튼 : 초록 유리 */
+.button-primary {
+  background: var(--button-sheen), var(--button-green);
+  color: var(--white);
+  text-shadow: var(--button-text-shadow-deep);
+  box-shadow: var(--button-edge-green), var(--button-shadow-green);
+}
+.button-primary.button-md {
+  text-shadow: none;
+}
+/* 보조 버튼 : 맑은 유리 */
+.button-secondary {
+  background: var(--button-clear);
+  color: var(--text-muted);
+  box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
+}
+.button-secondary.button-lg {
+  color: var(--black);
+  text-shadow: 0 1px 0 var(--white);
+}
+/* 글자 버튼 (공유하기 · 수정하기 · 목록 수정 등) · 초록 글자 버튼 (나가기 · 다시 불러오기 등) */
+.button-text,
+.button-link {
   padding: 0;
+  border-radius: var(--space-4);
   font: var(--text-medium-16);
-  color: var(--gray);
+  color: var(--text-muted);
+}
+.button-link {
+  color: var(--green-deep);
 }
 .button-arrow {
   flex-shrink: 0;
 }
 
-/* 마우스를 올리면 살짝 어둡게 · 글자 버튼은 밑줄 */
-.button:not(.button-text, :disabled, [aria-disabled="true"]):hover {
-  filter: brightness(0.95);
+/* 마우스를 올리면 : 유리가 조금 더 밝게 + 그림자가 조금 더 넓게 · 글자 버튼은 밑줄 */
+.button-primary:not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--button-sheen), var(--button-green-hover);
+  box-shadow: var(--button-edge-green), var(--button-shadow-green-hover);
 }
-.button-text:not(:disabled, [aria-disabled="true"]):hover {
+.button-secondary:not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--button-clear-hover);
+  color: var(--black);
+}
+:is(.button-text, .button-link):not(:disabled, [aria-disabled="true"]):hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-/* 누를 수 없을 때 : 회색 (Figma 비활성 Start!와 같은 색) */
+.button-text:not(:disabled, [aria-disabled="true"]):hover {
+  color: var(--black);
+}
+
+/* 누르는 동안 : 진하게 + 1px 눌림 (동작 줄이기면 눌림 없이 색만) */
+.button-primary:not(:disabled, [aria-disabled="true"]):active {
+  background: var(--button-green-press);
+  box-shadow: var(--button-edge-green), var(--button-shadow-green-press);
+}
+.button-secondary:not(:disabled, [aria-disabled="true"]):active {
+  background: var(--button-clear-press);
+  box-shadow: var(--button-edge-clear);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button-primary, .button-secondary):not(:disabled, [aria-disabled="true"]):active {
+    transform: translateY(1px);
+  }
+}
+
+/* 누를 수 없을 때 : 회색 유리 (Figma 비활성 Start!와 같은 회색) · 보조 · 글자 버튼은 흐리게 */
 .button:disabled,
 .button[aria-disabled="true"] {
   cursor: default;
 }
 .button-primary:disabled,
 .button-primary[aria-disabled="true"] {
-  background: var(--gray);
+  background: var(--button-disabled);
   text-shadow: none;
+  box-shadow: var(--button-edge-green);
+}
+:is(.button-secondary, .button-text, .button-link):is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.55;
 }
 
-/* 모바일: 흰 테두리 버튼 높이 40 */
+/* 처리 중 (aria-busy) : 글자 자리는 그대로 두고 가운데에 도는 고리 · 누를 수 없음 */
+.button[aria-busy="true"] {
+  color: transparent;
+  text-shadow: none;
+  cursor: progress;
+}
+.button[aria-busy="true"] > * {
+  visibility: hidden;
+}
+.button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  border: 2px solid currentColor;
+  border-color: var(--white) var(--white) transparent transparent;
+  border-radius: 50%;
+  animation: button-spin 0.8s linear infinite;
+}
+.button-primary[aria-busy="true"]:disabled {
+  background: var(--button-green);
+  box-shadow: var(--button-edge-green), var(--button-shadow-green);
+}
+:is(.button-secondary, .button-text, .button-link)[aria-busy="true"]::after {
+  border-color: var(--text-muted) var(--text-muted) transparent transparent;
+}
+@keyframes button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* 동작 줄이기 : 도는 대신 천천히 깜빡임 */
+@media (prefers-reduced-motion: reduce) {
+  .button[aria-busy="true"]::after {
+    animation: button-busy-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes button-busy-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* 모바일: 이동 버튼 높이 40 (누르는 자리는 44) */
 @media (max-width: 743px) {
-  .button-outline {
+  .button-md {
     min-height: 2.5rem;
     padding: 0 var(--space-6) 0 var(--space-10);
   }

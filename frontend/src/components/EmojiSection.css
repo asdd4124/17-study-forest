@@ -24,21 +24,28 @@
   white-space: nowrap;
 }
 /* 추가 버튼 (67 × 31 · 흰 유리 + 1px 옅은 테두리, 안쪽 여백은 테두리 포함) */
+/* "추가" : 맑은 유리 보조 버튼과 같은 마감 (반투명 흰색 + 빛 테두리 + 옅은 그림자 · 누르면 내려앉기) */
 .emoji-section-add {
   display: inline-flex;
   align-items: center;
   gap: var(--space-5);
-  padding: calc(var(--space-6) - 1px) calc(var(--space-8) - 1px);
-  border: 1px solid var(--hairline);
+  padding: var(--space-6) var(--space-8);
   border-radius: var(--radius-pill);
-  background: var(--glass);
+  background: var(--button-clear);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
   font: var(--text-medium-16);
   color: var(--black);
   white-space: nowrap;
 }
+.emoji-section-add:active {
+  background: var(--button-clear-press);
+  box-shadow: var(--button-edge-clear);
+}
 .emoji-section-more,
 .emoji-section-add {
-  transition: filter 0.15s;
+  transition: filter var(--duration-fast);
 }
 .emoji-section-more:hover,
 .emoji-section-add:hover {
@@ -55,10 +62,13 @@
   grid-template-columns: repeat(4, max-content);
   gap: var(--space-4);
   padding: calc(var(--space-12) - 1px);
-  border: 1px solid var(--gray-line);
+  border: 1px solid transparent;
   border-radius: var(--radius-field);
-  background: var(--white);
-  box-shadow: var(--shadow-popover);
+  background: var(--glass-1);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  animation: float-in var(--duration-base) var(--ease-out);
 }
 /* 이모지 선택 창 : 추가 버튼 아래 8 · 왼쪽 맞춤 (Figma 307 × 393 흰 상자 · 모서리 12) */
 .emoji-section-picker {
@@ -69,11 +79,12 @@
   width: min(19.1875rem, calc(100vw - 4rem));
   height: 24.5625rem;
   padding: calc(var(--space-12) - 1px) calc(var(--space-10) - 1px);
-  border: 1px solid var(--hairline);
+  border: 1px solid transparent;
   border-radius: var(--radius-toast);
-  background: var(--white);
-  box-shadow: var(--shadow-popover);
+  background: var(--white); /* 이모지 목록은 읽기 좋게 불투명 · 가장자리만 유리 */
+  box-shadow: var(--glass-edge), var(--glass-shadow);
   overflow: hidden;
+  animation: float-in var(--duration-base) var(--ease-out);
 }
 /* 선택 창 파일을 받지 못했을 때 안내 (선택 창 가운데) */
 .emoji-section-picker-error {

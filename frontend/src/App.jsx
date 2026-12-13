@@ -5,6 +5,7 @@ import StudyLayout from "./components/StudyLayout";
 import FocusPage from "./pages/FocusPage";
 import HabitsPage from "./pages/HabitsPage";
 import HomePage from "./pages/HomePage";
+import IntroPage from "./pages/IntroPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import StudyCreatePage from "./pages/StudyCreatePage";
 import StudyDetailPage from "./pages/StudyDetailPage";
@@ -16,6 +17,7 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/intro" element={<IntroPage />} />
         <Route path="/studies/new" element={<StudyCreatePage />} />
         <Route path="/studies/:studyId" element={<StudyLayout />}>
           <Route index element={<StudyDetailPage />} />
