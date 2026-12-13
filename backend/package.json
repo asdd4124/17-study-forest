@@ -8,6 +8,7 @@
     "start": "node app.js",
     "dev": "node --watch app.js",
     "db:init": "node scripts/runSql.js sql/01_study_forest_ddl.sql sql/02_study_forest_dml.sql",
+    "db:fill": "node scripts/runSql.js sql/04_seed_fill_checks.sql",
     "db:pull": "prisma db pull",
     "generate": "prisma generate",
     "build": "npm install && npm run generate",
