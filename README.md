@@ -3,7 +3,8 @@
 코드잇 풀스택 17기 초급 프로젝트 (개인 프로젝트)
 
 - 배포 사이트 : https://study-forest-ejin.netlify.app
-- 협업 문서 : [노션 4팀 페이지](https://app.notion.com/p/codeit/17-5466fd228e8d82a3b5b20117590179da) · [개발 문서](./docs) · [이슈](https://github.com/asdd4124/17-study-forest/issues?q=is%3Aissue) · [PR](https://github.com/asdd4124/17-study-forest/pulls?q=is%3Apr)
+- 발표 자료 · 시연 영상 : [구글 드라이브 4팀 폴더](https://drive.google.com/drive/folders/1NUkgnfUudDpOaN5zJO3yFSxoi26GiX0w)
+- 협업 문서 : [노션 4팀 페이지](https://app.notion.com/p/codeit/4-a376fd228e8d8204a30581fb2c1f3b6c) · [개발 문서](./docs) · [이슈](https://github.com/asdd4124/17-study-forest/issues?q=is%3Aissue) · [PR](https://github.com/asdd4124/17-study-forest/pulls?q=is%3Apr)
 
 ## 팀원 구성
 
@@ -35,8 +36,9 @@
 ### 스터디 목록 (`/`)
 
 - 최근 조회한 스터디 : 상세 페이지를 연 스터디 최대 3개 (localStorage, 최근에 본 순서)
+- 목록 위 한 줄 소개 : "작은 습관이 모여 숲이 됩니다" · 스터디 만들기 · 소개 보기 (→ `/intro`)
 - 스터디 둘러보기 : 이름 검색 · 정렬 4가지 (최근 순 · 오래된 순 · 많은 포인트 순 · 적은 포인트 순) · 더보기 (6개씩)
-- 카드 : 배경 8종 (색 4 · 사진 4), 진행 일수, 포인트, 많이 받은 응원 이모지 3개
+- 카드 : 배경 8종 (색 4 · 무늬 4), 진행 일수, 포인트, 많이 받은 응원 이모지 3개
 
 ![스터디 목록](./docs/images/01_home.jpg)
 
@@ -84,6 +86,12 @@
 | --- | --- | --- | --- |
 | ![모바일 목록](./docs/images/09_mobile_home.jpg) | ![모바일 상세](./docs/images/09_mobile_detail.jpg) | ![모바일 습관](./docs/images/09_mobile_habits.jpg) | ![모바일 집중](./docs/images/09_mobile_focus.jpg) |
 
+### 소개 페이지 (`/intro`)
+
+- 목록 위 한 줄 소개의 '소개 보기'로 들어옴
+- 처음 온 사람에게 서비스를 한 장으로 소개 : 첫 화면 (스터디 화면 모양) · 세 걸음 · 습관 기록표 · 응원 이모지 · 마무리
+- 버튼은 스터디 만들기 · 목록으로 이동 (새 기능 · 새 API 없음), 기기에서 '동작 줄이기'를 켜면 움직임 없이
+
 ### 백엔드
 
 - API 14개 ([API 명세](./docs/03_API명세.md)), 테이블 5개 ([ERD](./docs/02_ERD.md))
@@ -110,16 +118,16 @@ backend/
 ├─ sql/             # 01 DDL (테이블 · 제약 조건) · 02 DML (예시 데이터)
 └─ scripts/         # SQL 실행 · 동시 요청 시연
 frontend/
-├─ public/          # 파비콘 · 공유 미리보기 그림 · 아이콘 · 로고 · 배경 사진 · 스티커
+├─ public/          # 파비콘 · 공유 미리보기 그림 · 아이콘 · 로고 · 스티커
 └─ src/
-   ├─ App.jsx       # 라우터 (목록 · 만들기 · 상세 · 수정 · 습관 · 집중)
+   ├─ App.jsx       # 라우터 (목록 · 만들기 · 상세 · 수정 · 습관 · 집중 · 소개)
    ├─ api/          # axios 인스턴스 · API 함수
    ├─ pages/        # 페이지
    ├─ components/   # 카드 · 폼 · 모달 · 타이머 · 토스트 …
    ├─ hooks/        # 데이터 불러오기 · 폼 검사 · 타이머 · 팝오버
    ├─ constants/    # 배경 · 정렬 · 글자 수 · 집중 시간
    ├─ utils/        # 저장소 (최근 조회 · 비밀번호 확인) · 날짜
-   └─ styles/       # 디자인 토큰 (피그마 색 · 글자) · 배경
+   └─ styles/       # 디자인 토큰 (피그마 색 · 글자) · 배경 (색 · 무늬)
 docs/               # 요구사항 · ERD · API 명세 · 트러블슈팅 · 개발 리포트 · README 사진
 ```
 
@@ -127,8 +135,13 @@ docs/               # 요구사항 · ERD · API 명세 · 트러블슈팅 · �
 
 ## 실행 방법
 
+준비물 : Node.js 22.18 이상 (`backend/package.json`의 `engines`) · PostgreSQL (로컬에 설치)
+
 ```bash
-# 백엔드 (backend/.env.example을 복사해 backend/.env : DATABASE_URL · CORS_ORIGIN · PORT)
+# 0. DB 만들기 (처음 한 번만) : 이름은 backend/.env의 DATABASE_URL 끝과 같게
+createdb study_forest   # 또는 DataGrip · psql에서 CREATE DATABASE study_forest;
+
+# 백엔드 (backend/.env.example을 복사해 backend/.env : DATABASE_URL · CORS_ORIGIN · PORT · (선택) STUDY_TOKEN_SECRET)
 cd backend && npm install && npm run generate && npm run db:init && npm run dev
 
 # 프론트엔드 (frontend/.env.example을 복사해 frontend/.env : VITE_API_URL)
@@ -136,13 +149,16 @@ cd frontend && npm install && npm run dev
 ```
 
 - `npm run generate` : Prisma 클라이언트를 `backend/generated/`에 만듭니다 (저장소에는 올리지 않음, `.env`를 먼저 만들어 두어야 실행됨)
-- `npm run db:init` : 테이블을 만들고 예시 스터디 48개를 넣습니다 (로컬 DB에서만 실행)
+- `npm run db:init` : 테이블을 만들고 예시 스터디 48개를 넣습니다 (로컬 DB에서만 실행, `DATABASE_URL`의 DB가 이미 만들어져 있어야 합니다)
+- `npm run db:fill` : 시드를 넣은 지 며칠 지난 DB에서, 시드 스터디의 기록표를 오늘까지 채웁니다 (로컬 · 선택)
 
 ---
 
 ## 구현 홈페이지
 
 https://study-forest-ejin.netlify.app
+
+- 소개 페이지 : https://study-forest-ejin.netlify.app/intro
 
 (백엔드는 Render 무료 서버라 15분 동안 요청이 없으면 잠듭니다. 처음 접속하면 깨어나는 데 1분 가까이 걸릴 수 있고, 5초가 넘으면 화면에 안내가 나옵니다.)
 

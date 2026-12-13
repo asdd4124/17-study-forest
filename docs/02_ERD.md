@@ -72,7 +72,7 @@ erDiagram
 | nickname | VARCHAR(10) | NOT NULL | 만든 사람 닉네임 (1~10자) |
 | name | VARCHAR(30) | NOT NULL | 스터디 이름 (1~30자, 목록 검색 대상) |
 | intro | VARCHAR(200) | NOT NULL | 소개 (1~200자) |
-| background | VARCHAR(20) | NOT NULL | 배경 키 `green` `yellow` `blue` `pink` `desk` `laptop` `tile` `plant` (화면에서 색 4개 · 사진 4개로 바꿔서 표시) |
+| background | VARCHAR(20) | NOT NULL | 배경 키 `green` `yellow` `blue` `pink` `desk` `laptop` `tile` `plant` (화면에서 색 4개 · 무늬 4개로 바꿔서 표시) |
 | password | VARCHAR(100) | NOT NULL | bcrypt 해시 (평문 저장 X, 어떤 응답에도 포함하지 않음) |
 | points | INTEGER | NOT NULL, DEFAULT 0, CHECK ≥ 0 | 집중을 완료할 때마다 쌓이는 포인트 합계 |
 | created_at | TIMESTAMPTZ(3) | NOT NULL, DEFAULT now() | 만든 시각 (최근 순 · 오래된 순 정렬 기준) |
@@ -140,11 +140,13 @@ erDiagram
 | study_emojis | `study_emojis_study_id_emoji_key` | UNIQUE (study_id, emoji) | 이모지마다 한 줄 → `INSERT … ON CONFLICT DO UPDATE SET count = count + 1` 한 번으로 동시에 눌러도 정확히 + 1, 스터디별 이모지 조회 |
 | study_emojis | `study_emojis_count_check` | CHECK (count >= 0) | 누른 횟수는 음수가 될 수 없음 |
 | focus_sessions | `focus_sessions_study_id_idx` | B-tree (study_id) | 스터디 삭제(CASCADE) 때 집중 기록 찾기 |
+| focus_sessions | `focus_sessions_study_id_active_key` | 부분 UNIQUE (study_id) WHERE ended_at IS NULL | 진행 중 집중은 스터디마다 하나 (12/13 · 이미 만든 DB는 `sql/03_focus_one_active.sql`) |
 | focus_sessions | `focus_sessions_target_minutes_check` | CHECK (target_minutes BETWEEN 1 AND 180) | 요청 값 검사와 같은 범위 |
 | focus_sessions | `focus_sessions_points_check` | CHECK (points >= 0) | |
 
 - FK 인덱스 : `habit_checks.habit_id`, `study_emojis.study_id`는 UNIQUE 인덱스의 첫 컬럼이라 따로 만들지 않음
 - 검색 인덱스는 이름 하나만 (가이드 : 스터디 이름으로 검색)
+- 부분 UNIQUE 인덱스는 DDL에만 둠 (`db pull`을 하면 `studyId`에 `@unique(where)`가 붙고 관계가 1:1로 바뀌므로 그 부분은 되돌리기)
 
 ## 설계 결정과 이유
 
@@ -179,9 +181,11 @@ erDiagram
 ```bash
 cd backend
 npm run db:init   # 01 DDL → 02 DML (psql 없이 Node로 실행, 테이블을 지우고 다시 만듦)
+npm run db:fill   # 시드를 넣고 며칠 지난 DB : 시드 다음 날부터 오늘까지 시드 스터디 기록표 채우기 (여러 번 실행해도 안전)
 npm run db:pull   # (DDL을 바꿨을 때만) DB 구조 → schema.prisma
 npm run generate  # Prisma Client 생성
 ```
 
 - `db:init`은 `.env`의 `DATABASE_URL`이 로컬 DB(localhost · 127.0.0.1 · ::1)일 때만 실행됩니다 (배포 DB가 실수로 초기화되지 않도록).
 - 배포 DB를 처음 만들 때만 `npm run db:init -- --allow-remote`로 실행합니다.
+- 이미 만든 DB에 12/13 바뀐 구조 반영 : `node scripts/runSql.js sql/03_focus_one_active.sql` (배포 DB는 끝에 `--allow-remote`, 여러 번 실행해도 안전)
