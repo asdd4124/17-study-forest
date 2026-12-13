@@ -76,15 +76,20 @@
 .intro-step-habit {
   padding: var(--space-14) var(--space-24);
   border-radius: var(--radius-section);
-  background: var(--gray-bg);
+  background: var(--habit-off);
+  box-shadow: var(--edge-light), var(--lift-chip);
   font: var(--text-bold-16);
-  color: var(--text-muted);
+  color: var(--habit-off-ink);
   text-align: center;
   word-break: keep-all;
 }
 .intro-step-habit-done {
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--habit-on);
+  box-shadow:
+    var(--edge-light),
+    0 1px 2px rgb(var(--shade-rgb) / 0.16),
+    0 6px 14px -8px rgb(63 110 79 / 0.42);
+  color: var(--habit-on-ink);
 }
 
 /* 03 집중 : 목표 시간 칩 → 시간을 다 채운 숫자 → 포인트 알림 */
