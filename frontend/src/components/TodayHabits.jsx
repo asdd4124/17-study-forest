@@ -69,7 +69,7 @@ function TodayHabits({ studyId }) {
           오늘의 습관
         </h2>
         <Button
-          variant="text"
+          variant="link"
           className="today-habits-edit"
           onClick={handleEditOpen}
           disabled={!data}
