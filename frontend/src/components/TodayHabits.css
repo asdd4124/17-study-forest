@@ -38,7 +38,7 @@
   align-items: center;
   text-align: center;
   font: var(--text-medium-20);
-  color: var(--gray);
+  color: var(--text-muted); /* Figma 회색 3.9 : 1 → 5.9 : 1 */
 }
 
 /* 습관 칩 (400 × 54, 사이 20) : 안 한 습관 회색 · 한 습관 초록 */

@@ -136,6 +136,28 @@ main {
   font: var(--text-medium-20);
   color: var(--text-muted); /* Figma 회색은 흰 바탕 3.9 : 1 → 4.5 이상 (5.9 : 1) */
 }
+/* 빈 목록 : 문구 위에 옅은 초록 동그라미 아이콘 (검색 결과 없음 = 돋보기 · 그 밖 = 잎)
+   - 불러오는 중(도는 고리) · 불러오지 못함(느낌표)과 같은 크기 · 같은 자리 */
+.status-empty {
+  flex-direction: column;
+}
+.status-empty::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto var(--space-16);
+  border-radius: 50%;
+  background:
+    url("/images/icons/ic_point.svg") center / 1.5rem no-repeat,
+    var(--green-bg);
+}
+.status-empty-search::before {
+  background:
+    url("/images/icons/ic_search.svg") center / 1.375rem no-repeat,
+    var(--green-bg);
+}
 
 /* 태블릿 : 오늘의 습관 · 오늘의 집중 박스 위 40 */
 @media (max-width: 1199px) {

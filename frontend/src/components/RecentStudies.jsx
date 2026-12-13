@@ -36,7 +36,9 @@ function RecentStudies() {
           <LoadErrorText message="최근 조회한 스터디를 불러오지 못했어요." onRetry={reload} />
         </p>
       )}
-      {isEmpty && <p className="status-text recent-studies-empty">아직 조회한 스터디가 없어요</p>}
+      {isEmpty && (
+        <p className="status-text recent-studies-empty status-empty">아직 조회한 스터디가 없어요</p>
+      )}
     </section>
   );
 }

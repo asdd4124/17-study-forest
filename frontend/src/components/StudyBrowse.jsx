@@ -71,7 +71,14 @@ function StudyBrowse() {
       )}
 
       {(isLoading || error || isEmpty) && (
-        <p className={joinClassNames("status-text", isNoticeCentered && "study-browse-empty")}>
+        <p
+          className={joinClassNames(
+            "status-text",
+            isNoticeCentered && "study-browse-empty",
+            isEmpty && "status-empty",
+            isEmpty && keyword && "status-empty-search",
+          )}
+        >
           {isLoading && <LoadingText />}
           {error && <LoadErrorText message="스터디 목록을 불러오지 못했어요." onRetry={reload} />}
           {isEmpty &&
