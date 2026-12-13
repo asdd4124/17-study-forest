@@ -58,8 +58,9 @@
   font: var(--text-bold-16);
   color: var(--black);
 }
-/* 첫 화면 : 아래에서 살짝 떠오르며 차례로 나타나기 (--rise-delay, 한 번만) */
-.intro-rise {
+/* 첫 화면 : 아래에서 살짝 떠오르며 차례로 나타나기 (--rise-delay, 한 번만)
+   - 보이는 탭으로 열었을 때만 (.intro-hero-live) · 숨은 탭 · 동작 줄이기면 처음부터 그대로 */
+.intro-hero-live .intro-rise {
   animation: intro-rise var(--duration-reveal) var(--ease-out) var(--rise-delay, 0s) both;
 }
 @keyframes intro-rise {
@@ -108,7 +109,7 @@
 }
 /* 동작 줄이기 : 나타나기 움직임 없이 */
 @media (prefers-reduced-motion: reduce) {
-  .intro-rise {
+  .intro-hero-live .intro-rise {
     animation: none;
   }
 }

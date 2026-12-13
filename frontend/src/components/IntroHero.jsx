@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "./Button";
 import EmojiCounts from "./EmojiCounts";
 import IntroStampGrid from "./IntroStampGrid";
@@ -8,6 +9,8 @@ import { DEFAULT_FOCUS_MINUTES, FOCUS_MINUTES_MAX, FOCUS_MINUTES_MIN } from "../
 import { HABIT_STICKERS } from "../constants/habit";
 import { INTRO_HERO_HABITS, INTRO_HERO_STUDY } from "../constants/intro";
 import useInView from "../hooks/useInView";
+import { canAnimate } from "../hooks/useReveal";
+import { joinClassNames } from "../utils/className";
 import { formatTimer } from "../utils/date";
 import "./IntroHero.css";
 
@@ -16,12 +19,18 @@ const MINUTE_MS = 60 * 1000;
 // 소개 페이지 첫 화면 : 가운데 글 (제목 · 소개 · 버튼 · 숫자 3개) + 아래에 스터디 화면 한 장
 // - 스터디 화면은 실제 상세 페이지 부품(응원 이모지 · 제목 · 포인트 · 습관 기록표)과 오늘의 집중 처음 모습
 // - 스터디 화면은 보기만 (inert : 누르거나 키보드로 갈 수 없음 · aria-hidden : 화면 읽기에서 빼기)
-// - 움직임은 화면에 보이면 기록표에 발자국이 한 번 찍히는 것만
+// - 움직임은 처음 떠오르기와 화면에 보이면 기록표에 발자국이 한 번 찍히는 것만 (보이는 탭으로 열었을 때)
 function IntroHero({ isReduced }) {
   const [ref, isInView] = useInView({ once: true });
+  // 페이지가 보이는 채로 열렸을 때만 움직이기 (숨은 탭 · 동작 줄이기면 처음부터 다 보이는 마지막 모습)
+  const [isLive] = useState(() => !isReduced && canAnimate());
 
   return (
-    <section ref={ref} className="intro-hero" aria-labelledby="intro-hero-title">
+    <section
+      ref={ref}
+      className={joinClassNames("intro-hero", isLive && "intro-hero-live")}
+      aria-labelledby="intro-hero-title"
+    >
       <div className="intro-inner intro-hero-inner">
         <div className="intro-hero-copy">
           <p className="intro-eyebrow intro-rise">함께 쌓는 공부 습관</p>
@@ -86,7 +95,7 @@ function IntroHero({ isReduced }) {
               <IntroStampGrid
                 habits={INTRO_HERO_HABITS}
                 isPlaying={isInView}
-                isReduced={isReduced}
+                isReduced={!isLive}
                 size="lg"
               />
             </div>

@@ -2,12 +2,13 @@ import IntroReveal from "./IntroReveal";
 import IntroStampGrid from "./IntroStampGrid";
 import { HABIT_STICKERS } from "../constants/habit";
 import { INTRO_RECORD_HABITS } from "../constants/intro";
-import useInView from "../hooks/useInView";
+import useReveal from "../hooks/useReveal";
 import "./IntroRecord.css";
 
-// 습관 기록표 소개 : 왼쪽 글 + 오른쪽 실제 크기 기록표 (화면에 보이면 발자국이 한 번 찍힘)
+// 습관 기록표 소개 : 왼쪽 글 + 오른쪽 실제 크기 기록표 (스크롤해서 화면에 들어오면 발자국이 한 번 찍힘)
+// - 기본은 다 찍힌 모습 (숨은 탭 · 동작 줄이기 · 스크롤 없이 찍은 화면) · 찍히는 움직임은 스크롤할 때만
 function IntroRecord({ isReduced }) {
-  const [ref, isInView] = useInView({ once: true, rootMargin: "0px 0px -20% 0px" });
+  const [ref, phase] = useReveal({ rootMargin: "0px 0px -20% 0px" });
 
   return (
     <section className="intro-section intro-record" aria-labelledby="intro-record-title">
@@ -35,8 +36,8 @@ function IntroRecord({ isReduced }) {
           <p className="intro-record-panel-title">습관 기록표</p>
           <IntroStampGrid
             habits={INTRO_RECORD_HABITS}
-            isPlaying={isInView}
-            isReduced={isReduced}
+            isPlaying={phase === "shown"}
+            isReduced={isReduced || phase === "static"}
             size="lg"
           />
         </div>
