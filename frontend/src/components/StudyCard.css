@@ -7,6 +7,7 @@
   padding: var(--space-30);
   border-radius: var(--radius-section);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
   transition:
     transform var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
@@ -27,6 +28,11 @@
   .study-card:hover {
     transform: translateY(-2px);
   }
+}
+/* 누르는 동안 : 제자리로 내려앉기 */
+.study-card:active {
+  transform: none;
+  box-shadow: var(--shadow-press);
 }
 
 /* 카드 위 이모지 칩은 조금 옅게 (무늬 카드는 styles/backgrounds.css의 --emoji-chip-background) */
