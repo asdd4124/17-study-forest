@@ -26,8 +26,12 @@ app.disable("x-powered-by");
 // - 비밀번호 확인 · 응원 횟수 제한을 접속 주소별로 세는 데 사용
 app.set("trust proxy", 1);
 
-// 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN)
-app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
+// 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN, 쉼표로 구분)
+// - 앞뒤 공백 · 끝의 /는 지우고 비교 (브라우저가 보내는 Origin에는 끝 /가 없음)
+const corsOrigins = process.env.CORS_ORIGIN.split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+app.use(cors({ origin: corsOrigins }));
 
 // 요청 로그 (메서드, 주소, 상태 코드, 응답 시간)
 app.use(morgan("dev"));
