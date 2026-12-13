@@ -59,7 +59,7 @@
   border-radius: var(--radius-section);
   background: var(--gray-bg);
   font: var(--text-bold-16);
-  color: var(--gray);
+  color: var(--text-muted); /* 안 한 습관 : 회색 칩 위 5.1 : 1 (Figma #818181은 3.35 : 1) */
   word-break: keep-all;
   overflow-wrap: anywhere;
   transition:
@@ -71,7 +71,7 @@
 }
 .today-habit-checked {
   background: var(--brand);
-  color: var(--white);
+  color: var(--brand-ink); /* 한 습관 : 연초록 칩 위 4.8 : 1 (흰 글자는 2.04 : 1) */
 }
 
 /* 태블릿 : "목록 수정"은 제목 오른쪽 105 */

@@ -29,6 +29,7 @@
   --gray-bg: #eeeeee; /* gray_EEEEEE · 안 한 습관 · 빈 스티커 */
   --bg: #f6f4ef; /* bg_F6F4EF · 페이지 · 헤더 배경 */
   --brand: #99c08e; /* brand_99C08E · 한 습관 · 발자국 (버튼은 「버튼 하나의 체계」의 진한 초록) */
+  --brand-ink: #2f4a26; /* 연초록(brand) 칩 위 글자 · 4.8 : 1 (흰 글자는 2.04 : 1) */
   --white: #ffffff; /* 흰 섹션 · 버튼 글자 */
   --error: #c41013; /* error_C41013 · 입력 에러 테두리 · 문구 */
   --red: #f50e0e; /* red_F50E0E · 경고 알림 글자 · 진행 중 타이머 · 휴지통 */

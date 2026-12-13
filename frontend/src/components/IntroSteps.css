@@ -78,13 +78,13 @@
   border-radius: var(--radius-section);
   background: var(--gray-bg);
   font: var(--text-bold-16);
-  color: var(--gray);
+  color: var(--text-muted);
   text-align: center;
   word-break: keep-all;
 }
 .intro-step-habit-done {
   background: var(--brand);
-  color: var(--white);
+  color: var(--brand-ink);
 }
 
 /* 03 집중 : 목표 시간 칩 → 시간을 다 채운 숫자 → 포인트 알림 */
