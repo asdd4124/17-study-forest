@@ -26,6 +26,12 @@
     <meta property="og:image:alt" content="공부의 숲 로고" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- 글꼴 서버에 미리 연결 (글꼴 CSS · 파일을 받기 전 연결 시간 줄이기)
+         - 글꼴 파일은 crossorigin 연결로 받아서 같은 주소도 두 번 (CSS용 · 글꼴 파일용) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin />
+
     <!-- 본문 글꼴 : Pretendard (화면에 나온 글자가 든 조각만 받기 : dynamic-subset)
          - 12/13 : 굵기마다 글꼴 파일 전체(약 750KB)를 받아 첫 방문 글꼴만 2 ~ 3MB였음 -->
     <link
