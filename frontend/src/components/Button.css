@@ -1,7 +1,7 @@
 /* =========================================================
    버튼 하나의 체계 (토큰은 tokens.css 「버튼 하나의 체계」)
-   - primary   주 버튼 : 초록 유리 (진한 초록 94% + 위쪽 광택 + 빛 가장자리 + 초록 그림자) · 흰 글자
-   - secondary 보조 버튼 : 맑은 유리 (흰색 60% + 빛 가장자리 + 1px 옅은 선) · 짙은 회색 글자
+   - primary   주 버튼 : 초록 유리 (차분한 숲 초록 + 위쪽 옅은 광택 + 빛 가장자리 + 초록 그림자) · 흰 글자
+   - secondary 보조 버튼 : 맑은 유리 (옅은 초록빛 흰색 82% + 빛 가장자리 + 옅은 색 그림자, 선 없음) · 숲 먹색 글자
    - text      글자 버튼 : 회색 글자 (마우스를 올리면 밑줄)
    - link      초록 글자 버튼 : 진한 초록 글자
    - 크기 : lg 큰 버튼 (높이 58 · EF_제주돌담) · md 이동 버튼 (높이 48 · 모바일 40)
@@ -22,40 +22,40 @@
     transform var(--duration-fast) var(--ease-out);
 }
 
-/* 크기 : 큰 버튼 (높이 58 · EF_제주돌담 18) */
+/* 크기 : 큰 버튼 (높이 58 · EF_제주돌담 18) · 모양은 캡슐 (크기 · 자리는 Figma 그대로) */
 .button-lg {
   min-height: 3.625rem;
   padding: 0 var(--space-24);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   font: var(--text-display-18);
 }
 /* 크기 : 이동 버튼 ("오늘의 습관 >" 높이 48 · 꺾쇠 안 여백만큼 오른쪽 여백이 좁음) */
 .button-md {
   min-height: 3rem;
   padding: 0 var(--space-16) 0 var(--space-24);
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-pill);
   font: var(--text-medium-16);
 }
 
 /* 주 버튼 : 초록 유리 */
 .button-primary {
   background: var(--button-sheen), var(--button-green);
-  color: var(--white);
+  color: var(--button-primary-ink);
   text-shadow: var(--button-text-shadow-deep);
   box-shadow: var(--button-edge-green), var(--button-shadow-green);
 }
 .button-primary.button-md {
   text-shadow: none;
 }
+/* 주 버튼 안 흰 아이콘 (Start! 재생 · 정지) : 글자와 같은 색 */
+.button-primary img {
+  filter: var(--button-primary-icon);
+}
 /* 보조 버튼 : 맑은 유리 */
 .button-secondary {
   background: var(--button-clear);
-  color: var(--text-muted);
-  box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
-}
-.button-secondary.button-lg {
   color: var(--black);
-  text-shadow: 0 1px 0 var(--white);
+  box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
 }
 /* 글자 버튼 (공유하기 · 수정하기 · 목록 수정 등) · 초록 글자 버튼 (나가기 · 다시 불러오기 등) */
 .button-text,
@@ -104,7 +104,7 @@
   }
 }
 
-/* 누를 수 없을 때 : 회색 유리 (Figma 비활성 Start!와 같은 회색) · 보조 · 글자 버튼은 흐리게 */
+/* 누를 수 없을 때 : 옅은 유리 (회색 대신 버튼과 같은 결) · 보조 · 글자 버튼은 흐리게 */
 .button:disabled,
 .button[aria-disabled="true"] {
   cursor: default;
@@ -112,6 +112,7 @@
 .button-primary:disabled,
 .button-primary[aria-disabled="true"] {
   background: var(--button-disabled);
+  color: var(--button-disabled-ink);
   text-shadow: none;
   box-shadow: var(--button-edge-green);
 }
@@ -136,7 +137,7 @@
   height: 1.25rem;
   margin: auto;
   border: 2px solid currentColor;
-  border-color: var(--white) var(--white) transparent transparent;
+  border-color: var(--button-primary-ink) var(--button-primary-ink) transparent transparent;
   border-radius: 50%;
   animation: button-spin 0.8s linear infinite;
 }
