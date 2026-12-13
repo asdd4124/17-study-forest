@@ -57,7 +57,7 @@
   --shadow-popover: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.08);
 
   /* 키보드 포커스 테두리 (Figma에 없음 → 모든 버튼 · 입력칸 · 링크에 같은 모양) */
-  --focus-ring: 2px solid var(--green-text);
+  --focus-ring: 2px solid var(--green-deep); /* 진한 초록 : 페이지 바탕 대비 5.0 : 1 (green-text는 4.1) */
   --focus-ring-offset: 2px;
 
   /* 글꼴 */
