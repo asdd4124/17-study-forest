@@ -50,25 +50,26 @@ export function checkStudyAccess(studyId, accessStudyId) {
   }
 }
 
-// 비밀번호 확인 (없는 스터디 404, 틀리면 401, 15분에 10번을 넘으면 429)
-export async function verifyPassword(id, password) {
+// 비밀번호 확인 (없는 스터디 404, 틀리면 401, 같은 주소에서 15분에 10번을 넘으면 429)
+// - ip : 요청한 사람의 접속 주소 (횟수 제한을 주소 + 스터디로 셈)
+export async function verifyPassword(id, password, ip) {
   const study = await studyRepository.findPasswordById(id);
   if (!study) {
     throw new NotFoundError(STUDY_NOT_FOUND_MESSAGE);
   }
-  if (!takePasswordAttempt(id)) {
+  if (!takePasswordAttempt(ip, id)) {
     throw new TooManyRequestsError(TOO_MANY_ATTEMPTS_MESSAGE);
   }
   const isMatch = await bcrypt.compare(password, study.password);
   if (!isMatch) {
     throw new UnauthorizedError(WRONG_PASSWORD_MESSAGE);
   }
-  clearPasswordAttempts(id);
+  clearPasswordAttempts(ip, id);
 }
 
 // 입장 확인 (오늘의 습관 · 집중 들어가기 전) : 비밀번호가 맞으면 입장 표 발급 → { token, expiresAt }
-export async function enterStudy(id, password) {
-  await verifyPassword(id, password);
+export async function enterStudy(id, password, ip) {
+  await verifyPassword(id, password, ip);
   return createStudyToken(id);
 }
 
@@ -78,13 +79,13 @@ export async function createStudy({ password, ...data }) {
 }
 
 // 수정 : 비밀번호 확인 후 보낸 필드만 (비밀번호 자체는 변경하지 않음)
-export async function updateStudy(id, { password, ...data }) {
-  await verifyPassword(id, password);
+export async function updateStudy(id, { password, ...data }, ip) {
+  await verifyPassword(id, password, ip);
   return studyRepository.update(id, data);
 }
 
 // 삭제 : 비밀번호 확인 후 삭제 (습관·기록·이모지·집중 기록은 DB가 함께 삭제 : ON DELETE CASCADE)
-export async function deleteStudy(id, password) {
-  await verifyPassword(id, password);
+export async function deleteStudy(id, password, ip) {
+  await verifyPassword(id, password, ip);
   await studyRepository.remove(id);
 }

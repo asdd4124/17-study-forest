@@ -21,6 +21,11 @@ const PORT = process.env.PORT || 3100;
 // 응답 헤더에 서버 종류(X-Powered-By: Express)를 알리지 않기
 app.disable("x-powered-by");
 
+// 앞단 프록시(Render) 1단을 믿고 req.ip = 실제 접속 주소 (X-Forwarded-For의 맨 오른쪽 값)
+// - 맨 오른쪽 값은 Render 프록시가 붙이므로 사용자가 헤더를 꾸며도 바뀌지 않음
+// - 비밀번호 확인 · 응원 횟수 제한을 접속 주소별로 세는 데 사용
+app.set("trust proxy", 1);
+
 // 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN)
 app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
 
