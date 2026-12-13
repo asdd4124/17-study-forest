@@ -42,7 +42,7 @@ function IntroHero({ isReduced }) {
             style={{ "--rise-delay": "0.24s" }}
           >
             <Button to="/studies/new">스터디 만들기</Button>
-            <Button to="/" variant="outline" hasArrow>
+            <Button to="/" variant="secondary" size="md" hasArrow>
               스터디 둘러보기
             </Button>
           </div>

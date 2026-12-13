@@ -10,7 +10,7 @@ function Header() {
     <header className="header">
       <div className="header-inner">
         {/* 로고 → 스터디 목록 (/), 모바일은 작은 로고 */}
-        <Link to="/" className="header-logo">
+        <Link to="/" className="header-logo hit-area">
           <picture>
             <source media="(max-width: 743px)" srcSet="/images/logo/img_logo_mobile.svg" />
             <img src="/images/logo/img_logo.svg" alt="공부의 숲" width="182" height="60" />

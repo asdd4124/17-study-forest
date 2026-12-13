@@ -16,10 +16,10 @@ function HabitsPage() {
       <article className="panel panel-tool">
         <div className="panel-tool-top">
           <StudyHeader study={study}>
-            <Button to={`/studies/${study.id}/focus`} variant="outline" hasArrow>
+            <Button to={`/studies/${study.id}/focus`} variant="secondary" size="md" hasArrow>
               오늘의 집중
             </Button>
-            <Button to={`/studies/${study.id}`} variant="outline" hasArrow>
+            <Button to={`/studies/${study.id}`} variant="secondary" size="md" hasArrow>
               홈
             </Button>
           </StudyHeader>

@@ -17,9 +17,8 @@
   word-break: keep-all;
 }
 /* 초록 글자는 크게 (19px 굵게 = 큰 글자 → 대비 기준 3 : 1, 페이지 바탕에서 4.1 : 1) */
-.intro-cheer-browse .button-text {
+.intro-cheer-browse .button-link {
   font: 800 1.1875rem / 1.5rem var(--font-sans);
-  color: var(--green-text);
 }
 /* 태블릿 : 카드 두 장 (세 번째 카드는 빼기) */
 @media (max-width: 1199px) {

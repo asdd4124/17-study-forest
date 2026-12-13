@@ -99,30 +99,42 @@
   text-align: center;
 }
 
-/* 일시정지 (진한 초록 · 일시정지 중에는 회색) · 다시 시작 (초록) : 원 64, 아이콘 35.2 */
+/* 일시정지 (주 버튼 · 초록 유리 · 일시정지 중에는 회색) · 다시 시작 (보조 버튼 · 맑은 유리) : 원 64, 아이콘 35.2
+   - 버튼 하나의 체계 (Button.css)와 같은 토큰 : 흰 아이콘 대비 5.5 : 1 · 다시 시작 아이콘은 짙은 회색 */
 .focus-timer-icon {
   display: grid;
   place-items: center;
   width: 4rem;
   height: 4rem;
   border-radius: var(--radius-pill);
-  transition: filter 0.15s;
+  transition:
+    background-color var(--duration-fast),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 .focus-timer-icon img {
   width: 2.2rem;
   height: 2.2rem;
 }
 .focus-timer-pause {
-  background: var(--green-text);
+  background: var(--button-sheen), var(--button-green);
+  box-shadow: var(--button-edge-green), var(--button-shadow-green);
+}
+.focus-timer-pause:not([aria-disabled="true"]):hover {
+  background: var(--button-sheen), var(--button-green-hover);
 }
 .focus-timer-reset {
-  background: var(--brand);
+  background: var(--button-clear);
+  box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
 }
-.focus-timer-icon:not([aria-disabled="true"]):hover {
-  filter: brightness(0.95);
+.focus-timer-reset img {
+  filter: brightness(0.35);
+}
+.focus-timer-reset:hover {
+  background: var(--button-clear-hover);
 }
 .focus-timer-icon[aria-disabled="true"] {
-  background: var(--gray);
+  background: var(--button-disabled);
+  box-shadow: var(--button-edge-green);
   cursor: default;
 }
 

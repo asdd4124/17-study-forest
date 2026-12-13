@@ -18,7 +18,7 @@ function PasswordInput({ className, ...props }) {
       action={
         <button
           type="button"
-          className="input-action"
+          className="input-action hit-area"
           onClick={handleToggle}
           aria-label={isVisible ? "비밀번호 숨기기" : "비밀번호 보기"}
         >

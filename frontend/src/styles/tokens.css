@@ -28,7 +28,7 @@
   --gray-line: #dddddd; /* gray_DDDDDD · 1px 테두리 · 취소 버튼 */
   --gray-bg: #eeeeee; /* gray_EEEEEE · 안 한 습관 · 빈 스티커 */
   --bg: #f6f4ef; /* bg_F6F4EF · 페이지 · 헤더 배경 */
-  --brand: #99c08e; /* brand_99C08E · 초록 버튼 · 한 습관 · 다시 시작 */
+  --brand: #99c08e; /* brand_99C08E · 한 습관 · 발자국 (버튼은 「버튼 하나의 체계」의 진한 초록) */
   --white: #ffffff; /* 흰 섹션 · 버튼 글자 */
   --error: #c41013; /* error_C41013 · 입력 에러 테두리 · 문구 */
   --red: #f50e0e; /* red_F50E0E · 경고 알림 글자 · 진행 중 타이머 · 휴지통 */
@@ -97,11 +97,6 @@
   --text-regular-12: 400 0.75rem / 0.875rem var(--font-sans); /* 카드 이모지 숫자 · 진행일 (모바일) */
   --text-display-18: 400 1.125rem / 1.75rem var(--font-display); /* 큰 버튼 글자 */
   --text-display-12: 400 0.7453rem / 1.125rem var(--font-display); /* 헤더 버튼 (모바일 11.925px) */
-
-  /* 큰 버튼 글자 효과 : 같은 글자를 초록(취소는 회색)으로 2px 위에 깔기 */
-  --button-text-shadow: 0 -0.125rem 0 var(--green-text);
-  --button-text-shadow-sm: 0 -0.08rem 0 var(--green-text); /* 헤더 버튼 (모바일) */
-  --button-cancel-text-shadow: 0 -0.125rem 0 var(--gray); /* 취소 버튼 */
 
   /* 모서리 */
   --radius-section: 1.25rem; /* 20px · 흰 섹션 · 스터디 카드 · 모달 · 습관 칩 · 박스 */
@@ -175,8 +170,44 @@
   --glass-dim: rgba(65, 65, 65, 0.3); /* 모달 뒤 : 검정 50% 대신 옅은 회색 + 흐림 */
   --glass-dim-blur: blur(8px);
   /* 유리 위 작은 글자 (대비 4.5 : 1 이상) : Figma 회색 · 초록 글자에 검정 토큰을 섞어서 */
-  --glass-text-muted: color-mix(in srgb, var(--gray) 55%, var(--black));
-  --glass-text-green: color-mix(in srgb, var(--green-text) 70%, var(--black));
+  --glass-text-muted: color-mix(
+    in srgb,
+    var(--gray) 55%,
+    var(--black)
+  ); /* #646464 · 흰 바탕 5.9 : 1 */
+  --glass-text-green: var(--green-deep);
+
+  /* 버튼 하나의 체계 : 주 버튼 = 초록 유리 · 보조 버튼 = 맑은 유리 · 글자 버튼 (Button.css)
+     - 글자 대비 4.5 : 1 이상 : Figma 초록(#99C08E)에 흰 글자는 2.04 : 1 → 같은 초록 계열에서 진하게
+     - 누르는 자리 44 × 44 이상 : 눈에 보이는 크기는 Figma 그대로, 모자라면 보이지 않는 여백으로 넓힘
+     - 유리는 버튼 가장자리 빛 · 위쪽 옅은 광택 · 색 그림자로만 (글자 뒤는 거의 불투명이라 읽기 그대로) */
+  --green-deep: #48733a; /* 주 버튼 · 초록 글자 버튼 · 흰 글자 5.54 : 1 (유리 94%가 흰 바탕 위에 놓여도 4.9 : 1) */
+  --green-deep-hover: #4f7c40; /* 마우스를 올렸을 때 (흰 글자 5.0 : 1) */
+  --green-deeper: #3b602f; /* 누를 때 · 큰 버튼 글자 그림자 (흰 글자 7.2 : 1) */
+  --text-muted: var(--glass-text-muted); /* 보조 · 글자 버튼 글자 */
+  --button-green: color-mix(in srgb, var(--green-deep) 94%, transparent);
+  --button-green-hover: color-mix(in srgb, var(--green-deep-hover) 94%, transparent);
+  --button-green-press: color-mix(in srgb, var(--green-deeper) 96%, transparent);
+  --button-clear: rgba(255, 255, 255, 0.6);
+  --button-clear-hover: rgba(255, 255, 255, 0.86);
+  --button-clear-press: rgba(238, 238, 238, 0.86);
+  --button-disabled: color-mix(in srgb, var(--gray) 92%, transparent);
+  /* 위쪽 옅은 광택 (빛이 위에서 비치는 유리) */
+  --button-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 62%);
+  --button-edge-green:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  --button-edge-clear:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 0 0 1px rgba(65, 65, 65, 0.13);
+  --button-shadow-green: 0 1px 2px rgba(59, 96, 47, 0.22), 0 8px 18px -8px rgba(59, 96, 47, 0.5);
+  --button-shadow-green-hover:
+    0 1px 2px rgba(59, 96, 47, 0.22), 0 12px 24px -10px rgba(59, 96, 47, 0.55);
+  --button-shadow-green-press: 0 1px 2px rgba(59, 96, 47, 0.3);
+  --button-shadow-clear: 0 1px 2px rgba(65, 65, 65, 0.06), 0 8px 18px -10px rgba(65, 65, 65, 0.22);
+  --button-text-shadow-deep: 0 1px 1px rgba(30, 52, 24, 0.35); /* 큰 버튼 글자 : 옅게 새긴 그림자 */
+  --button-text-shadow-deep-sm: 0 1px 1px rgba(30, 52, 24, 0.3);
+  --hit-min: 2.75rem; /* 44px · 누르는 자리 최소 크기 */
 }
 
 /* 태블릿 : 섹션 폭은 화면에 맞게 (양옆 24px) */
@@ -218,6 +249,13 @@
     --glass-green: var(--green-bg);
     --glass-pink: var(--pink-bg);
     --glass-dim: var(--dim);
+    --button-green: var(--green-deep);
+    --button-green-hover: var(--green-deep-hover);
+    --button-green-press: var(--green-deeper);
+    --button-clear: var(--white);
+    --button-clear-hover: var(--white);
+    --button-clear-press: var(--gray-bg);
+    --button-disabled: var(--gray);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -230,5 +268,13 @@
     --glass-blur: none;
     --glass-dim: var(--dim);
     --glass-dim-blur: none;
+    --button-green: var(--green-deep);
+    --button-green-hover: var(--green-deep-hover);
+    --button-green-press: var(--green-deeper);
+    --button-clear: var(--white);
+    --button-clear-hover: var(--white);
+    --button-clear-press: var(--gray-bg);
+    --button-disabled: var(--gray);
+    --button-sheen: none;
   }
 }

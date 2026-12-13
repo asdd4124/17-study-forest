@@ -76,7 +76,12 @@ function StudyBrowse() {
       )}
 
       {hasMore && !isLoading && (
-        <Button variant="outline" className="study-browse-more" onClick={handleLoadMore}>
+        <Button
+          variant="secondary"
+          size="md"
+          className="study-browse-more"
+          onClick={handleLoadMore}
+        >
           더보기
         </Button>
       )}

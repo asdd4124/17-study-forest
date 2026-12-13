@@ -109,7 +109,7 @@ function HabitEditModal({ habits, onSave, onClose }) {
           <Button variant="secondary" onClick={onClose}>
             취소
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" isLoading={isSubmitting}>
             수정 완료
           </Button>
         </div>

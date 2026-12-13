@@ -90,6 +90,18 @@ main {
   color: var(--black);
 }
 
+/* 누르는 자리 44 × 44 (버튼 · 작은 링크 · 아이콘 버튼 공통)
+   - 모양은 그대로 두고, 44보다 작을 때만 보이지 않는 여백으로 넓힘
+   - 위치를 따로 정한 요소(absolute 등)는 그 위치 그대로 (컴포넌트 CSS가 뒤에 읽혀 덮어씀) */
+.hit-area {
+  position: relative;
+}
+.hit-area::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--hit-min)) / 2));
+}
+
 /* 화면에는 숨기고 스크린 리더로만 읽기 */
 .visually-hidden {
   position: absolute;

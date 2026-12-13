@@ -11,20 +11,20 @@
   gap: var(--space-16);
   margin-bottom: var(--space-24);
 }
-/* 공유하기 | 수정하기 | 스터디 삭제하기 (사이 16 · 앞 두 개와 첫 세로줄은 초록) */
+/* 공유하기 | 수정하기 | 스터디 삭제하기 (사이 16 · 앞 두 개와 첫 세로줄은 초록)
+   - 버튼 하나의 체계 : 공유 · 수정은 초록 글자 버튼(link), 삭제는 회색 글자 버튼(text) */
 .study-detail-actions {
   display: flex;
   align-items: center;
   gap: var(--space-16);
   font: var(--text-medium-16);
-  color: var(--gray);
+  color: var(--text-muted);
 }
-.study-detail-actions .study-detail-link,
 .study-detail-divider {
-  color: var(--green-text);
+  color: var(--green-deep);
 }
 .study-detail-divider-gray {
-  color: var(--gray);
+  color: var(--text-muted);
 }
 .study-detail-info {
   display: flex;

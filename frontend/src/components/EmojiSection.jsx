@@ -56,7 +56,7 @@ function EmojiSection({ emojis, onAdd }) {
         <div ref={moreRef}>
           <button
             type="button"
-            className="emoji-section-more"
+            className="emoji-section-more hit-area"
             ref={moreButtonRef}
             onClick={toggleMore}
             aria-expanded={isMoreOpen}
@@ -72,7 +72,7 @@ function EmojiSection({ emojis, onAdd }) {
       <div className="emoji-section-add-wrap" ref={pickerRef}>
         <button
           type="button"
-          className="emoji-section-add"
+          className="emoji-section-add hit-area"
           ref={pickerButtonRef}
           onClick={togglePicker}
           aria-expanded={isPickerOpen}

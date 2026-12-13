@@ -134,7 +134,9 @@
   max-width: 12rem;
   min-height: 2.75rem;
   border-radius: var(--radius-pill);
-  background: var(--brand);
+  /* 실제 Start! 버튼(주 버튼 · 초록 유리)과 같은 모양 */
+  background: var(--button-sheen), var(--button-green);
+  box-shadow: var(--button-edge-green), var(--button-shadow-green);
   font: var(--text-xb-18);
   color: var(--white);
 }

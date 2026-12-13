@@ -7,7 +7,7 @@ function LoadErrorText({ message, onRetry }) {
   return (
     <span className="load-error-text">
       {message}
-      <Button variant="text" className="load-error-retry" onClick={onRetry}>
+      <Button variant="link" className="load-error-retry" onClick={onRetry}>
         다시 불러오기
       </Button>
     </span>

@@ -15,7 +15,7 @@ function IntroClosing() {
           <p className="intro-text">가입 없이, 스터디 정보와 비밀번호만 적으면 바로 시작해요.</p>
           <div className="intro-actions intro-closing-actions">
             <Button to="/studies/new">스터디 만들기</Button>
-            <Button to="/" variant="outline" hasArrow>
+            <Button to="/" variant="secondary" size="md" hasArrow>
               스터디 둘러보기
             </Button>
           </div>

@@ -132,7 +132,7 @@ function StudyForm({ title, submitLabel, initialValues, hasPassword = false, onS
         )}
       </div>
 
-      <Button type="submit" className="study-form-submit" disabled={isSubmitting}>
+      <Button type="submit" className="study-form-submit" isLoading={isSubmitting}>
         {submitLabel}
       </Button>
     </form>

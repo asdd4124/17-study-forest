@@ -108,13 +108,13 @@ function StudyDetailPage() {
         <div className="study-detail-top">
           <EmojiSection emojis={study.emojis} onAdd={handleAddEmoji} />
           <div className="study-detail-actions">
-            <Button variant="text" className="study-detail-link" onClick={handleShare}>
+            <Button variant="link" onClick={handleShare}>
               공유하기
             </Button>
             <span className="study-detail-divider" aria-hidden="true">
               |
             </span>
-            <Button variant="text" className="study-detail-link" onClick={handleEditClick}>
+            <Button variant="link" onClick={handleEditClick}>
               수정하기
             </Button>
             <span className="study-detail-divider study-detail-divider-gray" aria-hidden="true">
@@ -130,7 +130,8 @@ function StudyDetailPage() {
           {ENTER_PAGES.map((page) => (
             <Button
               key={page.path}
-              variant="outline"
+              variant="secondary"
+              size="md"
               hasArrow
               onClick={() => handleEnterClick(page.path)}
             >

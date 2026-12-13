@@ -44,14 +44,14 @@
   color: var(--black);
   word-break: keep-all;
 }
-/* 버튼 줄 : 흰 테두리 버튼을 초록 버튼과 같은 높이 · 모서리 · 진한 글자로 */
+/* 버튼 줄 : 보조 버튼(맑은 유리)을 주 버튼과 같은 높이 · 모서리 · 진한 글자로 */
 .intro-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
 }
-.intro-actions .button-outline {
+.intro-actions .button-secondary {
   min-height: 3.625rem;
   padding: 0 var(--space-18) 0 var(--space-24);
   border-radius: var(--radius-button);

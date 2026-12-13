@@ -71,10 +71,10 @@ function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
           placeholder="비밀번호를 입력해 주세요"
         />
 
-        <Button type="submit" className="password-modal-submit" disabled={isSubmitting}>
+        <Button type="submit" className="password-modal-submit" isLoading={isSubmitting}>
           {submitLabel}
         </Button>
-        <Button variant="text" className="password-modal-close" onClick={onClose}>
+        <Button variant="link" className="password-modal-close" onClick={onClose}>
           나가기
         </Button>
       </form>

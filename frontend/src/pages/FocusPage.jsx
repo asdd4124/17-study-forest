@@ -20,10 +20,10 @@ function FocusPage() {
       <article className="panel panel-tool focus-page">
         <div className="panel-tool-top">
           <StudyHeader study={study}>
-            <Button to={`/studies/${study.id}/habits`} variant="outline" hasArrow>
+            <Button to={`/studies/${study.id}/habits`} variant="secondary" size="md" hasArrow>
               오늘의 습관
             </Button>
-            <Button to={`/studies/${study.id}`} variant="outline" hasArrow>
+            <Button to={`/studies/${study.id}`} variant="secondary" size="md" hasArrow>
               홈
             </Button>
           </StudyHeader>

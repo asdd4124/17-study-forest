@@ -61,6 +61,6 @@
     padding: 0;
     border-radius: var(--radius-button-sm);
     font: var(--text-display-12);
-    text-shadow: var(--button-text-shadow-sm);
+    text-shadow: var(--button-text-shadow-deep-sm);
   }
 }
