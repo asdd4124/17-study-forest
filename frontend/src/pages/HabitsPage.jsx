@@ -4,7 +4,7 @@ import Button from "../components/Button";
 import CurrentTime from "../components/CurrentTime";
 import StudyHeader from "../components/StudyHeader";
 import TodayHabits from "../components/TodayHabits";
-import { formatDate } from "../utils/date";
+import { formatKstDate } from "../utils/date";
 
 // 오늘의 습관 페이지 (/studies/:studyId/habits)
 function HabitsPage() {
@@ -26,8 +26,8 @@ function HabitsPage() {
           <CurrentTime now={now} />
         </div>
 
-        {/* 날짜가 바뀌면 새로 불러오기 (다음 날은 체크하지 않은 상태로 시작) */}
-        <TodayHabits key={formatDate(now)} studyId={study.id} />
+        {/* 한국 날짜가 바뀌면 새로 불러오기 (서버의 '오늘'과 같은 기준 · 다음 날은 체크하지 않은 상태로 시작) */}
+        <TodayHabits key={formatKstDate(now)} studyId={study.id} />
       </article>
     </main>
   );
