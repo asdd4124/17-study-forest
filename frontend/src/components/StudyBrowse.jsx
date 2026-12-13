@@ -6,7 +6,7 @@ import LoadingText from "./LoadingText";
 import SearchForm from "./SearchForm";
 import SortDropdown from "./SortDropdown";
 import StudyCard from "./StudyCard";
-import { ORDER_BY } from "../constants/study";
+import { ORDER_BY, STUDY_PAGE_SIZE } from "../constants/study";
 import { joinClassNames } from "../utils/className";
 import "./StudyBrowse.css";
 
@@ -58,8 +58,12 @@ function StudyBrowse() {
 
       {studies.length > 0 && (
         <ul className="study-browse-list">
-          {studies.map((study) => (
-            <li key={study.id}>
+          {studies.map((study, index) => (
+            <li
+              key={study.id}
+              className="card-enter"
+              style={{ "--stagger": index % STUDY_PAGE_SIZE }}
+            >
               <StudyCard study={study} />
             </li>
           ))}

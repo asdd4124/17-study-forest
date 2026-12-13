@@ -151,7 +151,9 @@
   --duration-base: 0.2s; /* 메뉴 · 알림 나타나기 */
   --duration-slow: 0.28s; /* 모달 나타나기 */
   --duration-stamp: 0.4s; /* 소개 페이지 발자국 찍힘 */
-  --duration-reveal: 0.7s; /* 소개 페이지 · 목록 카드 나타나기 */
+  --duration-reveal: 0.7s; /* 소개 페이지 나타나기 */
+  --duration-enter: 0.4s; /* 목록 카드 나타나기 */
+  --stagger-step: 50ms; /* 나란한 카드가 차례로 나타나는 간격 */
   --ease-spring: cubic-bezier(0.3, 1.3, 0.5, 1); /* 살짝 튕기며 멈춤 (발자국) */
 
   /* 유리 : 떠 있는 층에만 (헤더 · 모달 · 알림 · 메뉴 · 집중 타이머 · 소개 페이지 스터디 화면)
@@ -242,6 +244,7 @@
     --duration-slow: 0s;
     --duration-stamp: 0s;
     --duration-reveal: 0s;
+    --duration-enter: 0s;
   }
 }
 

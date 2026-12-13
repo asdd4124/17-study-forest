@@ -18,8 +18,8 @@ function RecentStudies() {
 
       {studies.length > 0 && (
         <ul className="recent-studies-list">
-          {studies.map((study) => (
-            <li key={study.id}>
+          {studies.map((study, index) => (
+            <li key={study.id} className="card-enter" style={{ "--stagger": index }}>
               <StudyCard study={study} />
             </li>
           ))}
