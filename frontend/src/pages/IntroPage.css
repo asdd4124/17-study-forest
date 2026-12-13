@@ -60,7 +60,7 @@
 }
 /* 첫 화면 : 아래에서 살짝 떠오르며 차례로 나타나기 (--rise-delay, 한 번만) */
 .intro-rise {
-  animation: intro-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rise-delay, 0s) both;
+  animation: intro-rise var(--duration-reveal) var(--ease-out) var(--rise-delay, 0s) both;
 }
 @keyframes intro-rise {
   from {

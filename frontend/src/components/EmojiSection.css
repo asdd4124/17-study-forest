@@ -38,7 +38,7 @@
 }
 .emoji-section-more,
 .emoji-section-add {
-  transition: filter 0.15s;
+  transition: filter var(--duration-fast);
 }
 .emoji-section-more:hover,
 .emoji-section-add:hover {

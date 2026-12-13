@@ -31,7 +31,7 @@
 }
 /* 찍힐 때 : 살짝 크게 나타났다가 제자리로 */
 .intro-stamp-sticker {
-  animation: intro-stamp 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  animation: intro-stamp var(--duration-stamp) var(--ease-spring) both;
 }
 @keyframes intro-stamp {
   from {

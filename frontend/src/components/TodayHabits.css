@@ -63,8 +63,8 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
   transition:
-    filter 0.15s,
-    background-color 0.15s;
+    filter var(--duration-fast),
+    background-color var(--duration-fast);
 }
 .today-habit:hover {
   filter: brightness(0.95);

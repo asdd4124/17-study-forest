@@ -20,7 +20,7 @@
   overflow: hidden;
   isolation: isolate;
   cursor: pointer;
-  transition: filter 0.15s;
+  transition: filter var(--duration-fast);
 }
 .background-picker-option::after {
   content: "";
