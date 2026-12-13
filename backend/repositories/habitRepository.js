@@ -52,11 +52,13 @@ export function findActiveById(id) {
 // 1. 목록에서 빠진 습관 → 소프트 삭제 (지난 기록표에는 남김)
 // 2. id가 있는 습관 → 이름 수정 (다른 스터디의 습관 id는 where에서 걸러져 수정되지 않음)
 // 3. id가 없는 습관 → 새로 추가
+// - 같은 스터디의 저장은 한 번에 하나씩 (스터디 줄 잠금 : 동시에 두 번 저장하면 20개를 넘을 수 있었음)
 export function saveAll(studyId, habits) {
   const keepIds = habits.filter((habit) => habit.id).map((habit) => habit.id);
   const newHabits = habits.filter((habit) => !habit.id);
 
   return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT 1 FROM studies WHERE id = ${studyId} FOR NO KEY UPDATE`;
     await tx.habit.updateMany({
       where: { studyId, deletedAt: null, id: { notIn: keepIds } },
       data: { deletedAt: new Date() },
