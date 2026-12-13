@@ -7,7 +7,9 @@
   padding: var(--space-30);
   border-radius: var(--radius-section);
   overflow: hidden;
-  transition: filter 0.15s;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 .study-card::after {
   content: "";
@@ -17,8 +19,14 @@
   border-radius: inherit;
   pointer-events: none;
 }
+/* 마우스를 올리면 2px 떠오르며 옅은 그림자 (동작 줄이기면 그림자만) */
 .study-card:hover {
-  filter: brightness(0.97);
+  box-shadow: var(--shadow-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* 카드 위 이모지 칩은 조금 옅게 (무늬 카드는 styles/backgrounds.css의 --emoji-chip-background) */

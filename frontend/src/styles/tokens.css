@@ -144,6 +144,39 @@
   --section-width-form: 43.5rem; /* 696px · 만들기 · 수정 섹션 */
   --section-padding: var(--space-40); /* 흰 섹션 안쪽 여백 */
   --section-gap: var(--space-40); /* 섹션 사이 */
+
+  /* 세련 : 제목 자간 · 머리카락 선 · 움직임 (색은 Figma 그대로)
+     - 제목 자간은 소개 페이지 제목(-0.03em)과 같은 결로 앱 제목에도
+     - 면은 그림자 대신 1px 옅은 선으로 나누고, 그림자는 떠 있는 층(메뉴 · 알림)에만 Figma 팝오버 그림자 */
+  --tracking-title: -0.02em;
+  --hairline-soft: rgba(65, 65, 65, 0.06); /* 흰 섹션 가장자리 (바탕 위 흰 면을 또렷하게) */
+  --shadow-hover: 0 0.625rem 1.5rem -0.75rem rgba(65, 65, 65, 0.28); /* 카드에 마우스를 올렸을 때 */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* 빨리 시작해서 부드럽게 멈춤 */
+  --duration-fast: 0.15s; /* 마우스 올림 · 누름 */
+  --duration-base: 0.2s; /* 메뉴 · 알림 나타나기 */
+  --duration-slow: 0.28s; /* 모달 나타나기 */
+
+  /* 유리 : 떠 있는 층에만 (헤더 · 모달 · 알림 · 메뉴 · 집중 타이머 · 소개 페이지 스터디 화면)
+     - 색은 Figma 흰색 · 바탕색 · 초록 · 분홍만 반투명으로 (새 색 없음)
+     - 만드는 법 하나 : 반투명 흰색 + 뒤 흐림 · 채도 + 1px 빛 테두리 + 안쪽 위 빛 + 바깥 1px 옅은 선 + 넓고 옅은 그림자
+     - 비치는 정도는 Apple 문서 사이트 상단 바(흰 70~80% · 흐림 20px · 채도 180%)보다 조금 차분하게 */
+  /* 헤더 : 페이지 바탕색 84% (맨 위에서는 바탕과 똑같이 보이고, 밑으로 지나가는 글자는 옅은 그림자 정도로만) */
+  --glass-bar: rgba(246, 244, 239, 0.84);
+  --glass-1: rgba(255, 255, 255, 0.74); /* 메뉴 · 작은 판 */
+  --glass-2: rgba(255, 255, 255, 0.9); /* 모달 · 큰 판 (글이 많아 더 불투명) */
+  --glass-green: color-mix(in srgb, var(--green-bg) 84%, transparent); /* 포인트 알림 */
+  --glass-pink: color-mix(in srgb, var(--pink-bg) 86%, transparent); /* 경고 알림 */
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-edge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(65, 65, 65, 0.08);
+  --glass-shadow: 0 1px 2px rgba(65, 65, 65, 0.06), 0 12px 32px -12px rgba(65, 65, 65, 0.22);
+  --glass-shadow-lg: 0 2px 6px rgba(65, 65, 65, 0.06), 0 32px 64px -24px rgba(65, 65, 65, 0.32);
+  --glass-dim: rgba(65, 65, 65, 0.3); /* 모달 뒤 : 검정 50% 대신 옅은 회색 + 흐림 */
+  --glass-dim-blur: blur(8px);
+  /* 유리 위 작은 글자 (대비 4.5 : 1 이상) : Figma 회색 · 초록 글자에 검정 토큰을 섞어서 */
+  --glass-text-muted: color-mix(in srgb, var(--gray) 55%, var(--black));
+  --glass-text-green: color-mix(in srgb, var(--green-text) 70%, var(--black));
 }
 
 /* 태블릿 : 섹션 폭은 화면에 맞게 (양옆 24px) */
@@ -164,5 +197,38 @@
     --page-bottom: var(--space-40);
     --section-padding: var(--space-16);
     --section-gap: var(--space-16);
+  }
+}
+
+/* 동작 줄이기 : 나타나기 · 마우스 올림 움직임 없이 (바로 완성된 모습) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+    --duration-base: 0s;
+    --duration-slow: 0s;
+  }
+}
+
+/* 유리를 그리지 못하는 브라우저 · 투명도 줄이기를 켠 사람 : 불투명한 Figma 색 그대로 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bar: var(--bg);
+    --glass-1: var(--white);
+    --glass-2: var(--white);
+    --glass-green: var(--green-bg);
+    --glass-pink: var(--pink-bg);
+    --glass-dim: var(--dim);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bar: var(--bg);
+    --glass-1: var(--white);
+    --glass-2: var(--white);
+    --glass-green: var(--green-bg);
+    --glass-pink: var(--pink-bg);
+    --glass-blur: none;
+    --glass-dim: var(--dim);
+    --glass-dim-blur: none;
   }
 }

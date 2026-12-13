@@ -73,6 +73,7 @@
   padding: var(--space-40);
   border-radius: var(--radius-section);
   background: var(--white);
+  box-shadow: 0 0 0 1px var(--hairline-soft);
 }
 .intro-window-head {
   display: flex;
@@ -83,6 +84,7 @@
 .intro-window-title {
   margin-top: var(--space-16);
   font: var(--text-xb-32);
+  letter-spacing: var(--tracking-title);
 }
 .intro-window-points {
   display: flex;
@@ -100,12 +102,13 @@
 }
 .intro-window-box {
   padding: var(--space-24) var(--space-24) var(--space-16);
-  border: 1px solid var(--gray-line);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-section);
 }
 .intro-window-box-title {
   margin-bottom: var(--space-16);
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 /* 오늘의 집중 : 제목 · 숫자 · Start! 를 가운데로 */

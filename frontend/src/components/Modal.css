@@ -7,11 +7,34 @@
   padding: var(--space-40) var(--space-24);
   border: none;
   border-radius: var(--radius-section);
-  background: var(--white);
+  /* 흐림은 뒤 화면(::backdrop)에서 (모달 자체에 흐림을 주면 모달 안 알림이 화면 아래가 아니라 모달 기준으로 놓임) */
+  background: var(--glass-2);
   color: var(--black);
+  box-shadow: var(--glass-edge), var(--glass-shadow-lg);
 }
+/* 뒤 화면 : 검게 가리지 않고 옅은 회색 + 흐림 (어디 위에 떠 있는지 보이게) */
 .modal::backdrop {
-  background: var(--dim);
+  background: var(--glass-dim);
+  -webkit-backdrop-filter: var(--glass-dim-blur);
+  backdrop-filter: var(--glass-dim-blur);
+}
+/* 열릴 때 : 살짝 아래에서 떠오르며 나타나기 · 뒤 화면은 천천히 어두워짐 */
+.modal[open] {
+  animation: modal-in var(--duration-slow) var(--ease-out);
+}
+.modal[open]::backdrop {
+  animation: modal-dim-in var(--duration-slow) ease-out;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+@keyframes modal-dim-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* 모달이 열려 있으면 뒤 화면 스크롤 막기 */

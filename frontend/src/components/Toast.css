@@ -10,19 +10,22 @@
   border-radius: var(--radius-toast);
   font: var(--text-medium-16);
   text-align: center;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
   transform: translateX(-50%);
-  animation: toast-in 0.2s ease-out;
+  animation: toast-in var(--duration-base) var(--ease-out);
 }
 /* 경고 (분홍 바탕 · 빨간 글자) */
 .toast-error {
   padding-inline: var(--space-28);
-  background: var(--pink-bg);
-  color: var(--red);
+  background: var(--glass-pink);
+  color: var(--error);
 }
 /* 포인트 획득 (초록 바탕 · 초록 글자) */
 .toast-success {
-  background: var(--green-bg);
-  color: var(--green-text);
+  background: var(--glass-green);
+  color: var(--glass-text-green);
 }
 
 @keyframes toast-in {

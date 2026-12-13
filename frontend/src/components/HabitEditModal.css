@@ -3,7 +3,7 @@
    - 습관이 많아 화면을 넘치면 목록만 안쪽 스크롤 */
 .habit-edit {
   padding: calc(var(--space-40) - 1px) calc(var(--space-24) - 1px);
-  border: 1px solid var(--gray-line);
+  border: 1px solid transparent; /* 테두리는 유리 가장자리(Modal.css)로 */
 }
 .habit-edit[open] {
   display: flex;
@@ -20,6 +20,7 @@
   align-items: center;
   min-height: 1.8125rem;
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 

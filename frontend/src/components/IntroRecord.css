@@ -25,10 +25,12 @@
   padding: var(--space-30) var(--space-30) var(--space-16);
   border-radius: var(--radius-section);
   background: var(--white);
+  box-shadow: 0 0 0 1px var(--hairline-soft);
 }
 .intro-record-panel-title {
   margin-bottom: var(--space-24);
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 @media (max-width: 1199px) {

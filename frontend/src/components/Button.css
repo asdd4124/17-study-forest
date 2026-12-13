@@ -5,8 +5,9 @@
   gap: var(--space-4);
   white-space: nowrap;
   transition:
-    filter 0.15s,
-    background-color 0.15s;
+    filter var(--duration-fast),
+    background-color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
 }
 /* 초록 큰 버튼 (높이 58 · EF_제주돌담 · 흰 글자 + 초록 그림자) */
 .button-primary {
@@ -51,6 +52,12 @@
 /* 마우스를 올리면 살짝 어둡게 · 글자 버튼은 밑줄 */
 .button:not(.button-text, :disabled, [aria-disabled="true"]):hover {
   filter: brightness(0.95);
+}
+/* 누르는 동안 1px 눌림 (동작 줄이기면 없음) */
+@media (prefers-reduced-motion: no-preference) {
+  .button:not(.button-text, :disabled, [aria-disabled="true"]):active {
+    transform: translateY(1px);
+  }
 }
 .button-text:not(:disabled, [aria-disabled="true"]):hover {
   text-decoration: underline;

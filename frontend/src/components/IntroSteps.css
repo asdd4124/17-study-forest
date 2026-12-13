@@ -11,6 +11,7 @@
   padding: var(--space-30);
   border-radius: var(--radius-section);
   background: var(--white);
+  box-shadow: 0 0 0 1px var(--hairline-soft);
 }
 /* 단계 번호 : 섹션 이름과 같은 초록 글자 */
 .intro-step-number {
@@ -21,6 +22,7 @@
 .intro-step-title {
   margin-top: var(--space-12);
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 .intro-step-text {

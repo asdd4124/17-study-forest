@@ -3,7 +3,7 @@
 .habit-record {
   position: relative;
   padding: calc(var(--space-24) - 1px);
-  border: 1px solid var(--gray-line);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-section);
   background: var(--white);
   overflow: hidden;
@@ -11,6 +11,7 @@
 .habit-record-title {
   margin-bottom: var(--space-24);
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 /* 좁은 화면 : 표만 가로로 스크롤 (스크롤 막대는 숨김, 최근 조회한 스터디 줄과 같게) */

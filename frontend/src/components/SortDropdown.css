@@ -27,13 +27,17 @@
   right: 0;
   z-index: 10;
   width: 100%;
-  border: 1px solid var(--gray-line);
+  border: 1px solid transparent;
   border-radius: var(--radius-field);
-  background: var(--white);
+  background: var(--glass-1);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
   overflow: hidden;
+  animation: float-in var(--duration-base) var(--ease-out);
 }
 .sort-dropdown-menu li + li {
-  border-top: 1px solid var(--gray-line);
+  border-top: 1px solid var(--hairline);
 }
 .sort-dropdown-item {
   width: 100%;
@@ -42,5 +46,5 @@
   color: var(--black);
 }
 .sort-dropdown-item:hover {
-  background: var(--bg);
+  background: color-mix(in srgb, var(--black) 5%, transparent);
 }

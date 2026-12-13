@@ -7,7 +7,7 @@
   gap: var(--space-24);
   min-height: 39.4375rem;
   padding: calc(var(--space-40) - 1px) calc(var(--space-24) - 1px);
-  border: 1px solid var(--gray-line);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-section);
 }
 
@@ -21,6 +21,7 @@
 .today-habits-title {
   grid-column: 2;
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 .today-habits-edit {

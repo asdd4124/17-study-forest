@@ -1,4 +1,9 @@
 /* 페이지 전체 공통 */
+/* 헤더가 위에 고정되어 있어서, 키보드 이동 · 주소의 #으로 내려갈 때 헤더 밑에 가리지 않게 */
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   font: var(--text-regular-16);
   color: var(--black);
@@ -13,6 +18,11 @@ button {
 
 button:disabled {
   cursor: default;
+}
+
+/* 글자를 끌어 고를 때 : 옅은 초록 (Figma 초록 카드 색) */
+::selection {
+  background: var(--green-bg);
 }
 
 /* 키보드로 이동할 때만 포커스 테두리 (마우스 클릭에는 안 보임 · 입력칸은 누를 때도 보임) */
@@ -57,6 +67,7 @@ main {
   padding: var(--section-padding);
   border-radius: var(--radius-section);
   background: var(--white);
+  box-shadow: 0 0 0 1px var(--hairline-soft);
 }
 
 /* 오늘의 습관 · 오늘의 집중 흰 섹션
@@ -75,6 +86,7 @@ main {
 /* 섹션 제목 ("최근 조회한 스터디", "스터디 둘러보기" 등) */
 .section-title {
   font: var(--text-xb-24);
+  letter-spacing: var(--tracking-title);
   color: var(--black);
 }
 
@@ -116,5 +128,13 @@ main {
   }
   .status-text {
     font: var(--text-medium-16);
+  }
+}
+
+/* 메뉴 · 팝오버가 열릴 때 : 위에서 살짝 내려오며 나타나기 (정렬 메뉴 · 이모지 창) */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
   }
 }
