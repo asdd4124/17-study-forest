@@ -54,7 +54,7 @@
 .intro-actions .button-secondary {
   min-height: 3.625rem;
   padding: 0 var(--space-18) 0 var(--space-24);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   font: var(--text-bold-16);
   color: var(--black);
 }

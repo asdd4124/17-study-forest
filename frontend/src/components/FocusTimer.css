@@ -26,9 +26,10 @@
   gap: var(--space-4);
   margin-top: var(--space-24);
   padding: calc(var(--space-6) - 1px) calc(var(--space-8) - 1px);
-  border: 1px solid var(--hairline);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--glass);
+  box-shadow: var(--edge-light), var(--lift-chip);
   font: var(--text-medium-16);
   color: var(--black);
 }
@@ -119,6 +120,9 @@
   background: var(--button-sheen), var(--button-green);
   box-shadow: var(--button-edge-green), var(--button-shadow-green);
 }
+.focus-timer-pause img {
+  filter: var(--button-primary-icon);
+}
 .focus-timer-pause:not([aria-disabled="true"]):hover {
   background: var(--button-sheen), var(--button-green-hover);
 }
@@ -126,8 +130,9 @@
   background: var(--button-clear);
   box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
 }
+/* 다시 시작 아이콘 : 회색 대신 먹색 */
 .focus-timer-reset img {
-  filter: brightness(0.35);
+  filter: brightness(0) invert(21%) sepia(10%) saturate(700%) hue-rotate(82deg);
 }
 .focus-timer-reset:hover {
   background: var(--button-clear-hover);

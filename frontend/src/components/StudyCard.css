@@ -1,5 +1,10 @@
 /* 스터디 카드 (PC · 태블릿 높이 243 · 안쪽 30, 1px 옅은 테두리) */
 .study-card {
+  /* 카드 위 칩 그림자 : 카드 색의 짙은 글자색으로 (분홍 카드엔 분홍 그림자) */
+  --lift-card:
+    0 1px 2px color-mix(in srgb, var(--nickname-color, rgb(var(--shade-rgb))) 22%, transparent),
+    0 4px 10px -6px
+      color-mix(in srgb, var(--nickname-color, rgb(var(--shade-rgb))) 42%, transparent);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -12,12 +17,13 @@
     transform var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
 }
+/* 카드 가장자리 : 선 대신 위가 밝은 빛 (종이 위 유리 한 장) */
 .study-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid var(--hairline);
   border-radius: inherit;
+  box-shadow: var(--edge-light-lg);
   pointer-events: none;
 }
 /* 마우스를 올리면 2px 떠오르며 옅은 그림자 (동작 줄이기면 그림자만) */
@@ -35,9 +41,13 @@
   box-shadow: var(--shadow-press);
 }
 
-/* 카드 위 이모지 칩은 조금 옅게 (무늬 카드는 styles/backgrounds.css의 --emoji-chip-background) */
+/* 카드 위 이모지 칩 · 포인트 배지 : 카드 색이 비치는 서리 유리 (무늬 카드는 styles/backgrounds.css의 --emoji-chip-background) */
 .study-card .emoji-count {
   background: var(--emoji-chip-background, var(--chip-light));
+  box-shadow: var(--edge-light), var(--lift-card);
+}
+.study-card .point-badge {
+  box-shadow: var(--edge-light), var(--lift-card);
 }
 
 /* 제목 ↔ 포인트 배지 양 끝 */
