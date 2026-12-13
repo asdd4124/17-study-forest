@@ -152,6 +152,8 @@
     0 1.5rem 3rem -2rem rgba(65, 65, 65, 0.3);
   --shadow-card: 0 1px 2px rgba(65, 65, 65, 0.06); /* 카드 놓인 모습 */
   --shadow-press: 0 1px 1px rgba(65, 65, 65, 0.1); /* 카드를 누르는 동안 */
+  --field-ring: 0 0 0 0.25rem rgba(72, 115, 58, 0.14); /* 입력 · 검색 · 정렬 포커스 둘레 빛 (진한 초록 14%) */
+  --field-hover-border: #c9c9c9; /* 입력칸에 마우스를 올렸을 때 테두리 (Figma 테두리보다 한 단계 진하게) */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* 빨리 시작해서 부드럽게 멈춤 */
   --duration-fast: 0.15s; /* 마우스 올림 · 누름 */
   --duration-base: 0.2s; /* 메뉴 · 알림 나타나기 */

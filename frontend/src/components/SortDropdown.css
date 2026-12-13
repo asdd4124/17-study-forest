@@ -19,6 +19,26 @@
 .sort-dropdown-arrow {
   width: 1.5rem;
   height: 1.5rem;
+  transition: rotate var(--duration-base) var(--ease-out);
+}
+/* 상태 : 마우스 올림 = 테두리 한 단계 진하게 · 열림 · 포커스 = 초록 고리 + 둘레 빛 · 열리면 삼각형이 위로 */
+.sort-dropdown-button {
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+.sort-dropdown-button:hover {
+  border-color: var(--field-hover-border);
+}
+.sort-dropdown-button[aria-expanded="true"] {
+  border-color: var(--green-deep);
+  box-shadow: var(--field-ring);
+}
+.sort-dropdown-button:focus-visible {
+  box-shadow: var(--field-ring);
+}
+.sort-dropdown-button[aria-expanded="true"] .sort-dropdown-arrow {
+  rotate: 180deg;
 }
 /* 메뉴 : 정렬 바로 아래 8px, 4줄 × 44 (줄 사이 1px 선) */
 .sort-dropdown-menu {
@@ -47,4 +67,24 @@
 }
 .sort-dropdown-item:hover {
   background: color-mix(in srgb, var(--black) 5%, transparent);
+}
+/* 지금 고른 정렬 : 진한 초록 굵은 글자 + 오른쪽 체크 (색만으로 구분하지 않게) */
+.sort-dropdown-item[aria-current="true"] {
+  position: relative;
+  font: var(--text-sb-16);
+  color: var(--green-deep);
+}
+.sort-dropdown-item[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-16);
+  width: 0.875rem;
+  height: 0.875rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5 5.5 11 12 3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: translateY(-50%);
 }
