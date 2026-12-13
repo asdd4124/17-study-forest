@@ -10,7 +10,7 @@
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-/* 스크롤하면 헤더 아래에 1px 옅은 선 (처음 24px 동안 천천히 나타남 · 지원하지 않는 브라우저는 선 없이) */
+/* 스크롤하면 헤더 아래에 1px 옅은 선 + 옅은 그림자 (처음 24px 동안 천천히 나타남 · 지원하지 않는 브라우저는 선 없이) */
 @supports (animation-timeline: scroll()) {
   .header {
     animation: header-edge linear both;
@@ -20,7 +20,9 @@
 }
 @keyframes header-edge {
   to {
-    box-shadow: 0 1px 0 var(--hairline);
+    box-shadow:
+      0 1px 0 var(--hairline),
+      0 0.75rem 1.75rem -1.25rem rgba(65, 65, 65, 0.3);
   }
 }
 .header-inner {

@@ -166,13 +166,13 @@
      - 색은 Figma 흰색 · 바탕색 · 초록 · 분홍만 반투명으로 (새 색 없음)
      - 만드는 법 하나 : 반투명 흰색 + 뒤 흐림 · 채도 + 1px 빛 테두리 + 안쪽 위 빛 + 바깥 1px 옅은 선 + 넓고 옅은 그림자
      - 비치는 정도는 Apple 문서 사이트 상단 바(흰 70~80% · 흐림 20px · 채도 180%)보다 조금 차분하게 */
-  /* 헤더 : 페이지 바탕색 84% (맨 위에서는 바탕과 똑같이 보이고, 밑으로 지나가는 글자는 옅은 그림자 정도로만) */
-  --glass-bar: rgba(246, 244, 239, 0.84);
+  /* 헤더 : 페이지 바탕색 74% (맨 위에서는 바탕과 똑같이 보이고, 밑으로 지나가는 카드 색이 흐리게 비침) */
+  --glass-bar: rgba(246, 244, 239, 0.74);
   --glass-1: rgba(255, 255, 255, 0.74); /* 메뉴 · 작은 판 */
   --glass-2: rgba(255, 255, 255, 0.9); /* 모달 · 큰 판 (글이 많아 더 불투명) */
   --glass-green: color-mix(in srgb, var(--green-bg) 84%, transparent); /* 포인트 알림 */
   --glass-pink: color-mix(in srgb, var(--pink-bg) 86%, transparent); /* 경고 알림 */
-  --glass-blur: blur(20px) saturate(160%);
+  --glass-blur: blur(20px) saturate(180%);
   --glass-edge:
     inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.55),
     0 0 0 1px rgba(65, 65, 65, 0.08);
