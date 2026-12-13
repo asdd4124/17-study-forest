@@ -40,6 +40,13 @@ app.get("/", (req, res) => {
   res.send("공부의 숲 API 서버");
 });
 
+// 서버 깨우기 · 상태 확인 (GET /health → { status: "ok" })
+// - 무료 서버(Render)는 15분 동안 요청이 없으면 잠들고, 깨어나는 첫 요청은 약 17초 → 발표 15분쯤 전에 한 번 열기
+// - DB는 부르지 않음 (주기적으로 불러도 DB(Neon) 사용 시간을 쓰지 않도록) · 응답을 저장해 두지 않게 no-store
+app.get("/health", (req, res) => {
+  res.set("Cache-Control", "no-store").json({ status: "ok" });
+});
+
 // 스터디 API (/studies) : 스터디, 습관 목록, 기록표, 이모지, 집중 시작
 app.use("/studies", studyRouter);
 
