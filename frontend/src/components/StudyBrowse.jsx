@@ -6,12 +6,15 @@ import LoadingText from "./LoadingText";
 import SearchForm from "./SearchForm";
 import SortDropdown from "./SortDropdown";
 import StudyCard from "./StudyCard";
+import { canAnimate } from "../hooks/useReveal";
 import { ORDER_BY, STUDY_PAGE_SIZE } from "../constants/study";
 import { joinClassNames } from "../utils/className";
 import "./StudyBrowse.css";
 
 // 스터디 둘러보기 (검색 · 정렬 · 더보기)
 function StudyBrowse() {
+  // 카드 나타나기는 목록을 처음 그릴 때 보이는 탭이면만 (숨은 탭에서는 애니메이션이 멈춰 카드가 투명하게 남음 · 동작 줄이기면 바로)
+  const [isEntering] = useState(canAnimate);
   const [keyword, setKeyword] = useState("");
   const [orderBy, setOrderBy] = useState(ORDER_BY.RECENT);
   const [page, setPage] = useState(1);
@@ -61,7 +64,7 @@ function StudyBrowse() {
           {studies.map((study, index) => (
             <li
               key={study.id}
-              className="card-enter"
+              className={isEntering ? "card-enter" : undefined}
               style={{ "--stagger": index % STUDY_PAGE_SIZE }}
             >
               <StudyCard study={study} />

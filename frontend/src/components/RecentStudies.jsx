@@ -1,4 +1,6 @@
+import { useState } from "react";
 import useRecentStudies from "../hooks/useRecentStudies";
+import { canAnimate } from "../hooks/useReveal";
 import LoadErrorText from "./LoadErrorText";
 import LoadingText from "./LoadingText";
 import StudyCard from "./StudyCard";
@@ -7,6 +9,7 @@ import "./RecentStudies.css";
 // 최근 조회한 스터디 (목록 페이지 상단, localStorage)
 function RecentStudies() {
   const { studies, isLoading, error, reload } = useRecentStudies();
+  const [isEntering] = useState(canAnimate); // 카드 나타나기 : 처음 그릴 때 보이는 탭이면만 (스터디 둘러보기와 같음)
 
   const isEmpty = !isLoading && !error && studies.length === 0;
 
@@ -19,7 +22,11 @@ function RecentStudies() {
       {studies.length > 0 && (
         <ul className="recent-studies-list">
           {studies.map((study, index) => (
-            <li key={study.id} className="card-enter" style={{ "--stagger": index }}>
+            <li
+              key={study.id}
+              className={isEntering ? "card-enter" : undefined}
+              style={{ "--stagger": index }}
+            >
               <StudyCard study={study} />
             </li>
           ))}
