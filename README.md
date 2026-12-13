@@ -132,7 +132,12 @@ docs/               # 요구사항 · ERD · API 명세 · 트러블슈팅 · �
 
 ## 실행 방법
 
+준비물 : Node.js 22.18 이상 (`backend/package.json`의 `engines`) · PostgreSQL (로컬에 설치)
+
 ```bash
+# 0. DB 만들기 (처음 한 번만) : 이름은 backend/.env의 DATABASE_URL 끝과 같게
+createdb study_forest   # 또는 DataGrip · psql에서 CREATE DATABASE study_forest;
+
 # 백엔드 (backend/.env.example을 복사해 backend/.env : DATABASE_URL · CORS_ORIGIN · PORT)
 cd backend && npm install && npm run generate && npm run db:init && npm run dev
 
@@ -141,7 +146,7 @@ cd frontend && npm install && npm run dev
 ```
 
 - `npm run generate` : Prisma 클라이언트를 `backend/generated/`에 만듭니다 (저장소에는 올리지 않음, `.env`를 먼저 만들어 두어야 실행됨)
-- `npm run db:init` : 테이블을 만들고 예시 스터디 48개를 넣습니다 (로컬 DB에서만 실행)
+- `npm run db:init` : 테이블을 만들고 예시 스터디 48개를 넣습니다 (로컬 DB에서만 실행, `DATABASE_URL`의 DB가 이미 만들어져 있어야 합니다)
 
 ---
 
