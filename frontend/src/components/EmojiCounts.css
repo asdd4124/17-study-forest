@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
 }
-/* 어두운 반투명 칩 (이모지 + 숫자 사이 5px) */
+/* 서리 유리 칩 (이모지 + 숫자 사이 5px) : 흐림 없음 (내용 층) · 빛 가장자리 + 옅은 색 그림자 · 먹색 숫자 */
 .emoji-count {
   display: inline-flex;
   align-items: center;
@@ -10,7 +10,8 @@
   padding: var(--space-6) var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--chip-dark);
-  color: var(--white);
+  box-shadow: var(--edge-light), var(--lift-chip);
+  color: var(--black);
   white-space: nowrap;
 }
 /* 이모지 자리는 글자 크기 1칸 (Figma 이모지 상자 16 · 12px, 이모지 글꼴의 넓은 자간은 양옆으로 넘치게) */
