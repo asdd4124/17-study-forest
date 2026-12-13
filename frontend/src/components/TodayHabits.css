@@ -41,7 +41,7 @@
   color: var(--text-muted); /* Figma 회색 3.9 : 1 → 5.9 : 1 */
 }
 
-/* 습관 칩 (400 × 54, 사이 20) : 안 한 습관 회색 · 한 습관 초록 */
+/* 습관 칩 (400 × 54, 사이 20) : 안 한 습관 서리 유리 · 한 습관 세이지 유리 (회색 · 진한 연두 없음) */
 .today-habits-list {
   display: flex;
   flex-direction: column;
@@ -57,21 +57,26 @@
   min-height: 3.375rem;
   padding: var(--space-8) var(--space-24);
   border-radius: var(--radius-section);
-  background: var(--gray-bg);
+  background: var(--habit-off);
+  box-shadow: var(--edge-light), var(--lift-chip);
   font: var(--text-bold-16);
-  color: var(--text-muted); /* 안 한 습관 : 회색 칩 위 5.1 : 1 (Figma #818181은 3.35 : 1) */
+  color: var(--habit-off-ink);
   word-break: keep-all;
   overflow-wrap: anywhere;
   transition:
     filter var(--duration-fast),
-    background-color var(--duration-fast);
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 .today-habit:hover {
-  filter: brightness(0.95);
+  filter: brightness(0.97);
 }
 .today-habit-checked {
-  background: var(--brand);
-  color: var(--brand-ink); /* 한 습관 : 연초록 칩 위 4.8 : 1 (흰 글자는 2.04 : 1) */
+  background: var(--habit-on);
+  box-shadow:
+    var(--edge-light),
+    0 1px 2px rgb(var(--shade-rgb) / 0.16),
+    0 6px 14px -8px rgb(63 110 79 / 0.42);
+  color: var(--habit-on-ink);
 }
 
 /* 태블릿 : "목록 수정"은 제목 오른쪽 105 */

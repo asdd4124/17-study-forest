@@ -11,9 +11,10 @@
 }
 .current-time-value {
   padding: calc(var(--space-8) - 1px) calc(var(--space-12) - 1px);
-  border: 1px solid var(--hairline);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--glass);
+  box-shadow: var(--edge-light), var(--lift-chip);
   font: var(--text-medium-16);
   color: var(--black);
   white-space: nowrap;
