@@ -1,4 +1,4 @@
-import { createRateLimit } from "./rateLimit.js";
+import { clientKey, createRateLimit } from "./rateLimit.js";
 
 // 비밀번호 확인 횟수 제한 (접속 주소(IP) + 스터디마다 15분에 10번)
 // - 12/13 : 틀린 비밀번호를 제한 없이 보낼 수 있었음 (한 사람이 1시간에 약 3만 번)
@@ -13,14 +13,12 @@ const attempts = createRateLimit({
   windowMs: PASSWORD_ATTEMPT_WINDOW_MS,
 });
 
-const keyOf = (ip, studyId) => `${ip}|${studyId}`;
-
 // 이번 확인을 세고, 더 확인할 수 없으면 false
 export function takePasswordAttempt(ip, studyId) {
-  return attempts.take(keyOf(ip, studyId));
+  return attempts.take(clientKey(ip, studyId));
 }
 
 // 비밀번호를 맞히면 기록 지우기
 export function clearPasswordAttempts(ip, studyId) {
-  attempts.clear(keyOf(ip, studyId));
+  attempts.clear(clientKey(ip, studyId));
 }

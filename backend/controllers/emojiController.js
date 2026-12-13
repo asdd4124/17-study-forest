@@ -9,6 +9,6 @@ import { AddEmoji } from "../structs/emoji.js";
 export async function addEmoji(req, res) {
   const studyId = create(req.params.studyId, Id);
   const { emoji } = create(req.body, AddEmoji);
-  const result = await emojiService.addEmoji(studyId, emoji);
+  const result = await emojiService.addEmoji(studyId, emoji, req.ip);
   res.status(201).json(result);
 }
