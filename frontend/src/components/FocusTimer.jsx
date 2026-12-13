@@ -88,7 +88,7 @@ function FocusTimer({ studyId, onComplete }) {
   const handleStop = async () => {
     setIsRequesting(true);
     try {
-      const { points, totalPoints } = await completeFocus(sessionId);
+      const { points, totalPoints } = await completeFocus(studyId, sessionId);
       resetTimer();
       onComplete(totalPoints);
       showToast("success", `${points}포인트를 획득했습니다!`);

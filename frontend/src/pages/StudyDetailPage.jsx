@@ -15,7 +15,7 @@ import { deleteStudy } from "../api/studies";
 import { updateEmojiCounts } from "../utils/emoji";
 import { getErrorMessage } from "../utils/error";
 import { removeRecentStudy, saveRecentStudy } from "../utils/recentStudies";
-import { removeVerifiedStudy } from "../utils/studyAccess";
+import { removeStudyToken } from "../utils/studyAccess";
 import "./StudyDetailPage.css";
 
 // 비밀번호를 확인한 뒤 들어가는 페이지 버튼 (주소 · 버튼 글자)
@@ -86,13 +86,13 @@ function StudyDetailPage() {
   };
 
   // 비밀번호가 맞으면 (틀리면 모달이 경고 토스트)
-  // - 삭제 : 최근 조회 · 비밀번호 확인 목록에서도 빼고 스터디 목록으로 (뒤로 가기로 돌아오지 않도록 replace)
+  // - 삭제 : 최근 조회 · 입장 표에서도 빼고 스터디 목록으로 (뒤로 가기로 돌아오지 않도록 replace)
   // - 수정 : 수정 요청에 쓸 비밀번호를 공통 틀에 맡기고 수정 페이지로 · 습관 · 집중 : 그 페이지로
   const handlePasswordSubmit = async (password) => {
     if (passwordAction === "delete") {
       await deleteStudy(study.id, password);
       removeRecentStudy(study.id);
-      removeVerifiedStudy(study.id);
+      removeStudyToken(study.id);
       navigate("/", { replace: true });
       return;
     }

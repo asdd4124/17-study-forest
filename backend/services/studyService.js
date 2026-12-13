@@ -1,9 +1,11 @@
 import bcrypt from "bcrypt";
+import ForbiddenError from "../exceptions/ForbiddenError.js";
 import NotFoundError from "../exceptions/NotFoundError.js";
 import TooManyRequestsError from "../exceptions/TooManyRequestsError.js";
 import UnauthorizedError from "../exceptions/UnauthorizedError.js";
 import * as studyRepository from "../repositories/studyRepository.js";
 import { clearPasswordAttempts, takePasswordAttempt } from "../utils/passwordAttempts.js";
+import { createStudyToken } from "../utils/studyToken.js";
 
 // 스터디 비즈니스 로직 (페이지 계산, 비밀번호 해시·확인, 없는 스터디 확인)
 
@@ -11,6 +13,7 @@ import { clearPasswordAttempts, takePasswordAttempt } from "../utils/passwordAtt
 export const STUDY_NOT_FOUND_MESSAGE = "스터디를 찾을 수 없습니다.";
 const WRONG_PASSWORD_MESSAGE = "비밀번호가 일치하지 않습니다.";
 const TOO_MANY_ATTEMPTS_MESSAGE = "비밀번호를 여러 번 틀렸습니다. 15분 뒤에 다시 시도해 주세요.";
+const OTHER_STUDY_MESSAGE = "이 스터디에 대한 권한이 없습니다.";
 const SALT_ROUNDS = 10;
 
 export async function getStudyList({ page, pageSize, orderBy, keyword }) {
@@ -40,6 +43,13 @@ export async function checkStudyExists(id) {
   await getStudy(id);
 }
 
+// 입장 표의 스터디와 요청한 스터디가 같은지 (다른 스터디의 표로 습관 · 집중을 바꾸려 하면 403)
+export function checkStudyAccess(studyId, accessStudyId) {
+  if (studyId !== accessStudyId) {
+    throw new ForbiddenError(OTHER_STUDY_MESSAGE);
+  }
+}
+
 // 비밀번호 확인 (없는 스터디 404, 틀리면 401, 15분에 10번을 넘으면 429)
 export async function verifyPassword(id, password) {
   const study = await studyRepository.findPasswordById(id);
@@ -54,6 +64,12 @@ export async function verifyPassword(id, password) {
     throw new UnauthorizedError(WRONG_PASSWORD_MESSAGE);
   }
   clearPasswordAttempts(id);
+}
+
+// 입장 확인 (오늘의 습관 · 집중 들어가기 전) : 비밀번호가 맞으면 입장 표 발급 → { token, expiresAt }
+export async function enterStudy(id, password) {
+  await verifyPassword(id, password);
+  return createStudyToken(id);
 }
 
 export async function createStudy({ password, ...data }) {

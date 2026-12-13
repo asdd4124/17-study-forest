@@ -38,7 +38,7 @@ function TodayHabits({ studyId }) {
     const nextChecked = !habit.isChecked;
     setHabitChecked(habit.id, nextChecked);
     try {
-      await (nextChecked ? checkHabit(habit.id) : uncheckHabit(habit.id));
+      await (nextChecked ? checkHabit(studyId, habit.id) : uncheckHabit(studyId, habit.id));
     } catch (err) {
       setHabitChecked(habit.id, !nextChecked);
       showToast("error", getErrorMessage(err, "습관을 체크하지 못했어요."));

@@ -8,7 +8,7 @@ import {
   toDbDate,
   toKstStartOfDay,
 } from "../utils/date.js";
-import { checkStudyExists } from "./studyService.js";
+import { checkStudyAccess, checkStudyExists } from "./studyService.js";
 
 // 습관 비즈니스 로직 (한국 날짜 계산, 주간 기록표 만들기)
 // - "오늘"은 항상 서버가 한국 날짜로 계산 (브라우저 시간·시간대를 믿지 않음)
@@ -54,8 +54,10 @@ export async function getHabitRecords(studyId, weekStartQuery) {
 
 // 습관 목록 저장 후 오늘의 습관 다시 반환
 // - 이미 삭제됐거나 다른 스터디의 습관 id를 보내면 404 (수정 내용이 조용히 사라지지 않도록)
-export async function saveHabits(studyId, habits) {
+// - accessStudyId : 입장 표의 스터디 (다른 스터디면 403)
+export async function saveHabits(studyId, habits, accessStudyId) {
   const { habits: currentHabits } = await getTodayHabits(studyId);
+  checkStudyAccess(studyId, accessStudyId);
   const currentIds = new Set(currentHabits.map((habit) => habit.id));
   const hasUnknownId = habits.some((habit) => habit.id && !currentIds.has(habit.id));
   if (hasUnknownId) {
@@ -67,11 +69,13 @@ export async function saveHabits(studyId, habits) {
 }
 
 // 오늘 체크 / 체크 해제 → { id, isChecked }
-export async function setTodayCheck(habitId, isChecked) {
+// - accessStudyId : 입장 표의 스터디 (습관이 다른 스터디 것이면 403)
+export async function setTodayCheck(habitId, isChecked, accessStudyId) {
   const habit = await habitRepository.findActiveById(habitId);
   if (!habit) {
     throw new NotFoundError(HABIT_NOT_FOUND_MESSAGE);
   }
+  checkStudyAccess(habit.studyId, accessStudyId);
 
   const today = toDbDate(getKstToday());
   await (isChecked

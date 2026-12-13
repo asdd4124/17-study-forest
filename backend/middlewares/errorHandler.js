@@ -53,7 +53,7 @@ function errorHandler(error, req, res, next) {
     return res.status(400).json({ message: "처리할 수 없는 값이 있습니다." });
   }
 
-  // 400 · 401 · 404 · 409 · 429: 서비스에서 직접 던진 에러
+  // 400 · 401 · 403 · 404 · 409 · 429: 서비스 · 입장 표 확인에서 직접 던진 에러
   if (error instanceof HttpError) {
     return res.status(error.status).json({ message: error.message });
   }

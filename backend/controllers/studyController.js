@@ -44,9 +44,10 @@ export async function deleteStudy(req, res) {
 }
 
 // 6. 비밀번호 확인 (POST /studies/{studyId}/verify, 오늘의 습관·집중 입장 전)
+// - 맞으면 입장 표 { token, expiresAt } (습관 · 집중 API를 부를 때 Authorization 헤더로)
 export async function verifyPassword(req, res) {
   const studyId = create(req.params.studyId, Id);
   const { password } = create(req.body, PasswordBody);
-  await studyService.verifyPassword(studyId, password);
-  res.sendStatus(204);
+  const access = await studyService.enterStudy(studyId, password);
+  res.json(access);
 }

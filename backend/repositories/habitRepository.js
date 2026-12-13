@@ -40,9 +40,12 @@ export function findForWeek(studyId, { weekStartAt, weekEndAt, firstDate, lastDa
   });
 }
 
-// 삭제하지 않은 습관 하나 (체크·체크 해제 전 확인)
+// 삭제하지 않은 습관 하나 (체크·체크 해제 전 확인 : 있는지 + 어느 스터디의 습관인지)
 export function findActiveById(id) {
-  return prisma.habit.findFirst({ where: { id, deletedAt: null }, select: HABIT_SELECT });
+  return prisma.habit.findFirst({
+    where: { id, deletedAt: null },
+    select: { ...HABIT_SELECT, studyId: true },
+  });
 }
 
 // 습관 목록 한 번에 저장 (트랜잭션 : 중간에 하나라도 실패하면 전부 취소)
