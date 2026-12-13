@@ -1,6 +1,12 @@
 /* 소개 페이지 첫 화면 : 가운데 글 → 아래에 스터디 화면 한 장 (모든 화면 크기 같은 순서) */
+/* 첫 화면 : 스터디 화면 뒤로 옅은 초록 빛 (Figma 초록 바탕색 · 가운데 아래에서 퍼짐) */
 .intro-hero {
   padding: 4.5rem 0 var(--space-60);
+  background: radial-gradient(
+    ellipse 60rem 34rem at 50% 72%,
+    color-mix(in srgb, var(--green-bg) 85%, transparent),
+    transparent 70%
+  );
 }
 .intro-hero-inner {
   display: flex;
@@ -73,7 +79,10 @@
   padding: var(--space-40);
   border-radius: var(--radius-section);
   background: var(--white);
-  box-shadow: 0 0 0 1px var(--hairline-soft);
+  /* 내용 면 그림자 + 아래로 옅은 초록 그림자 (실제 화면 한 장이 떠 있는 느낌) */
+  box-shadow:
+    var(--shadow-panel),
+    0 2.5rem 4.5rem -2.75rem rgba(72, 115, 58, 0.32);
 }
 .intro-window-head {
   display: flex;

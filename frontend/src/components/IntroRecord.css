@@ -25,7 +25,7 @@
   padding: var(--space-30) var(--space-30) var(--space-16);
   border-radius: var(--radius-section);
   background: var(--white);
-  box-shadow: 0 0 0 1px var(--hairline-soft);
+  box-shadow: var(--shadow-panel);
 }
 .intro-record-panel-title {
   margin-bottom: var(--space-24);
