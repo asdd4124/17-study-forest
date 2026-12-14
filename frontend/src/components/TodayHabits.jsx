@@ -106,7 +106,26 @@ function TodayHabits({ studyId }) {
                 onClick={() => handleToggle(habit)}
                 aria-pressed={habit.isChecked}
               >
-                {habit.name}
+                {/* 한 습관은 색과 함께 체크 표시 (색만으로 구분하지 않게) */}
+                {habit.isChecked && (
+                  <svg
+                    className="today-habit-check"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.5 8.5l3 3 6-7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+                <span>{habit.name}</span>
               </button>
             </li>
           ))}
