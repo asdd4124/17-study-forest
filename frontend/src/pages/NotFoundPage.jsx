@@ -5,7 +5,7 @@ import "./NotFoundPage.css";
 // - Figma에 없는 화면이라 만들기 페이지와 같은 흰 섹션(696)에 글꼴 · 색 토큰으로
 function NotFoundPage() {
   return (
-    <main className="page page-form">
+    <main id="main" className="page page-form">
       <section className="panel not-found" aria-labelledby="not-found-title">
         <p className="not-found-code">404</p>
         <h1 className="not-found-title" id="not-found-title">

@@ -46,7 +46,7 @@ function StudyEditPage() {
   };
 
   return (
-    <main className="page page-form">
+    <main id="main" className="page page-form">
       {password ? (
         <StudyForm
           title="스터디 수정하기"

@@ -17,7 +17,7 @@ function IntroPage() {
   return (
     <>
       <title>공부의 숲 · 소개</title>
-      <main className="intro">
+      <main id="main" className="intro">
         <IntroHero isReduced={isReduced} />
         <IntroMarquee />
         <IntroSteps />

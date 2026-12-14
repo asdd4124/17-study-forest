@@ -12,7 +12,7 @@ function HabitsPage() {
   const now = useNow();
 
   return (
-    <main className="page page-wide page-study">
+    <main id="main" className="page page-wide page-study">
       <article className="panel panel-tool">
         <div className="panel-tool-top">
           <StudyHeader study={study}>

@@ -13,7 +13,7 @@ function StudyStatus({ error, onRetry }) {
   return isNotFoundError(error) ? (
     <NotFoundPage />
   ) : (
-    <main className="page">
+    <main id="main" className="page">
       <p className="status-text">
         {error ? (
           <LoadErrorText message="스터디를 불러오지 못했어요." onRetry={onRetry}>
