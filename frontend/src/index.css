@@ -117,25 +117,38 @@ main {
   inset: min(0px, calc((100% - var(--hit-min)) / 2));
 }
 
-/* 본문으로 건너뛰기 (Layout) : 평소에는 화면 위로 숨기고, 키보드 포커스가 오면 왼쪽 위에 (헤더 위) */
+/* 본문으로 건너뛰기 (Layout) : 평소에는 화면 읽기에만 (.visually-hidden과 같은 숨김)
+   - 키보드로 처음 Tab을 누르면 헤더 위에 띠로 나타나 헤더를 44px 아래로 밂 (로고 · 본문을 덮지 않게, GOV.UK 방식)
+   - 다음 Tab으로 포커스가 떠나면 띠가 사라지고 헤더는 제자리로 */
 .skip-link {
-  position: fixed;
-  top: var(--space-8);
-  left: var(--space-8);
-  z-index: 100;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--hit-min);
-  padding: 0 var(--space-16);
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  box-shadow: var(--glass-shadow);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   font: var(--text-medium-16);
   color: var(--green-deep);
-  translate: 0 -200%;
 }
 .skip-link:focus-visible {
-  translate: none;
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: var(--hit-min);
+  margin: 0;
+  padding: 0 var(--page-gutter);
+  overflow: visible;
+  clip-path: none;
+  background: var(--green-bg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  outline-offset: -4px;
 }
 
 /* 화면에는 숨기고 스크린 리더로만 읽기 */
