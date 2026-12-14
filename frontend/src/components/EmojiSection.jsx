@@ -21,7 +21,7 @@ const EmojiPicker = lazy(() =>
   import("emoji-picker-react").catch(() => ({ default: EmojiPickerError })),
 );
 
-// 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+ N.." 칩으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
+// 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+N" 칩으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
 // - emojis : 많이 받은 순으로 정렬된 전체 이모지 [{ emoji, count }]
 // - onAdd : 고른 이모지 보내기
 function EmojiSection({ emojis, onAdd }) {
@@ -61,8 +61,7 @@ function EmojiSection({ emojis, onAdd }) {
             onClick={toggleMore}
             aria-expanded={isMoreOpen}
           >
-            <img src="/images/icons/ic_plus_16_white.svg" alt="" width="16" height="16" />
-            <span aria-hidden="true">{restEmojis.length}..</span>
+            <span aria-hidden="true">+{restEmojis.length}</span>
             <span className="visually-hidden">응원 이모지 {restEmojis.length}개 더 보기</span>
           </button>
           {isMoreOpen && <EmojiCounts emojis={restEmojis} className="emoji-section-popover" />}
