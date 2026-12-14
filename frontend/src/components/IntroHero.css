@@ -27,7 +27,7 @@
 .intro-hero-title {
   margin-top: var(--space-16);
   font: var(--intro-text-hero);
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-title);
   color: var(--black);
   word-break: keep-all;
 }
