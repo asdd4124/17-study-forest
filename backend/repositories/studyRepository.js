@@ -3,7 +3,8 @@ import { containsKeyword } from "../utils/prismaQuery.js";
 
 // 스터디 DB 조회·저장 (Prisma 호출은 repository 파일에서만)
 
-// 정렬 기준 (같은 값이면 id로 순서 고정 → "더보기"를 눌러도 중복·누락 없음)
+// 정렬 기준 (같은 값이면 id로 순서 고정 → 보는 사이 데이터가 그대로면 "더보기"에 중복·누락 없음)
+// - 보는 사이 새 스터디가 생기면 겹침(화면에서 id로 걸러 냄), 포인트 순은 순서가 바뀌면 빠지는 스터디가 생길 수 있음 (OFFSET 방식의 한계)
 const ORDER_BY = {
   recent: [{ createdAt: "desc" }, { id: "desc" }],
   oldest: [{ createdAt: "asc" }, { id: "asc" }],

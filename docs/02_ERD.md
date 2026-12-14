@@ -57,7 +57,7 @@ erDiagram
     int target_minutes "CHECK 1~180"
     int points "CHECK >= 0"
     timestamptz started_at "API 서버 시간"
-    timestamptz ended_at "NULL = 진행 중"
+    timestamptz ended_at "NULL = 진행 중 (스터디마다 1개 : 부분 UNIQUE)"
     timestamptz created_at
   }
 ```
