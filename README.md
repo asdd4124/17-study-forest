@@ -3,7 +3,7 @@
 코드잇 풀스택 17기 초급 프로젝트 (개인 프로젝트)
 
 - 배포 사이트 : https://study-forest-ejin.netlify.app
-- 발표 자료 · 시연 영상 : [구글 드라이브 4팀 폴더](https://drive.google.com/drive/folders/1NUkgnfUudDpOaN5zJO3yFSxoi26GiX0w)
+- 발표 자료 · 시연 영상 : [구글 드라이브 4팀 폴더](https://drive.google.com/drive/folders/1NUkgnfUudDpOaN5zJO3yFSxoi26GiX0w) (`4팀_공부의숲_발표자료.pdf` · `4팀_공부의숲_시연영상.mp4`)
 - 협업 문서 : [노션 4팀 페이지](https://app.notion.com/p/codeit/4-a376fd228e8d8204a30581fb2c1f3b6c) · [개발 문서](./docs) · [이슈](https://github.com/asdd4124/17-study-forest/issues?q=is%3Aissue) · [PR](https://github.com/asdd4124/17-study-forest/pulls?q=is%3Apr)
   - 개발 문서 번호 04(디자인 시스템)는 비어 있습니다 : 디자인은 피그마 시안을 따르고, 색 · 글꼴 · 간격은 `frontend/src/styles/tokens.css`에 정리했습니다.
 
