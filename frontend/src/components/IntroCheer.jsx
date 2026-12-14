@@ -32,7 +32,7 @@ function IntroCheer() {
             목록에서는 스터디 이름으로 검색하고 최근 순 · 포인트 순으로 정렬해 찾아요. 최근에 본
             스터디는 따로 모아 보여 줘요.
           </p>
-          <Button to="/" variant="link" hasArrow>
+          <Button to="/studies" variant="link" hasArrow>
             스터디 둘러보기
           </Button>
         </IntroReveal>

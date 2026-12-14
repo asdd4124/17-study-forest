@@ -17,7 +17,7 @@ function StudyStatus({ error, onRetry }) {
       <p className="status-text">
         {error ? (
           <LoadErrorText message="스터디를 불러오지 못했어요." onRetry={onRetry}>
-            <Button to="/" variant="secondary" size="md">
+            <Button to="/studies" variant="secondary" size="md">
               목록으로
             </Button>
           </LoadErrorText>

@@ -13,7 +13,7 @@ function HomeIntro() {
         <Button to="/studies/new" size="md">
           스터디 만들기
         </Button>
-        <Button to="/intro" variant="secondary" size="md" hasArrow>
+        <Button to="/" variant="secondary" size="md" hasArrow>
           소개 보기
         </Button>
       </div>
