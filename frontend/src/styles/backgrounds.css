@@ -1,28 +1,34 @@
 /* 스터디 배경 (API background 값 → 색 · 무늬)
-   - --nickname-color : 배경 위 닉네임 글자색 (StudyTitle)
+   - --nickname-color : 배경 위 닉네임 글자색 (StudyTitle · 카드 색 위 4.5 : 1 이상)
+   - --card-tint : 카드 위 칩 그림자 색 (StudyCard · Figma 글자색 그대로)
    - 무늬 4개 : 첫 줄 색 4개 위에 흰 무늬 (도트 · 모눈 · 물결 · 곡선), 그림 파일 없이 CSS로 그리기
      (도트 · 모눈은 그라데이션, 물결 · 곡선은 짧은 SVG 글)
    - --emoji-chip-background : 무늬 카드의 이모지 칩 (반투명 칩 아래로 흰 무늬가 비쳐 글자가 흐려지지 않게
      같은 색 카드의 칩 색으로 채우기) */
 .background-green {
-  --nickname-color: var(--green-text);
+  --nickname-color: var(--green-name);
+  --card-tint: var(--green-text);
   background: var(--green-bg);
 }
 .background-yellow {
-  --nickname-color: var(--yellow-text);
+  --nickname-color: var(--yellow-name);
+  --card-tint: var(--yellow-text);
   background: var(--yellow-bg);
 }
 .background-blue {
-  --nickname-color: var(--blue-text);
+  --nickname-color: var(--blue-name);
+  --card-tint: var(--blue-text);
   background: var(--blue-bg);
 }
 .background-pink {
-  --nickname-color: var(--pink-text);
+  --nickname-color: var(--pink-name);
+  --card-tint: var(--pink-text);
   background: var(--pink-bg);
 }
 /* 도트 : 20px 칸마다 점 두 개 (엇갈리게) */
 .background-desk {
-  --nickname-color: var(--green-text);
+  --nickname-color: var(--green-name);
+  --card-tint: var(--green-text);
   --emoji-chip-background: linear-gradient(var(--chip-light), var(--chip-light)), var(--green-bg);
   background:
     radial-gradient(circle, var(--white) 1.5px, transparent 2px) 0 0 / 1.25rem 1.25rem,
@@ -31,7 +37,8 @@
 }
 /* 모눈 : 24px 칸, 1px 선 */
 .background-laptop {
-  --nickname-color: var(--yellow-text);
+  --nickname-color: var(--yellow-name);
+  --card-tint: var(--yellow-text);
   --emoji-chip-background: linear-gradient(var(--chip-light), var(--chip-light)), var(--yellow-bg);
   background:
     linear-gradient(var(--white) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
@@ -40,7 +47,8 @@
 }
 /* 물결 : 가로 48px마다 한 번 오르내리는 선 */
 .background-tile {
-  --nickname-color: var(--blue-text);
+  --nickname-color: var(--blue-name);
+  --card-tint: var(--blue-text);
   --emoji-chip-background: linear-gradient(var(--chip-light), var(--chip-light)), var(--blue-bg);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 12c8-6 16-6 24 0s16 6 24 0' fill='none' stroke='%23fff' stroke-width='1.25'/%3E%3C/svg%3E")
@@ -49,7 +57,8 @@
 }
 /* 곡선 : 오른쪽 아래에서 퍼지는 타원 9개 (나이테처럼, 카드 오른쪽 아래에 한 번) */
 .background-plant {
-  --nickname-color: var(--pink-text);
+  --nickname-color: var(--pink-name);
+  --card-tint: var(--pink-text);
   --emoji-chip-background: linear-gradient(var(--chip-light), var(--chip-light)), var(--pink-bg);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cellipse cx='300' cy='200' rx='19' ry='16'/%3E%3Cellipse cx='300' cy='200' rx='42' ry='36'/%3E%3Cellipse cx='300' cy='200' rx='66' ry='56'/%3E%3Cellipse cx='300' cy='200' rx='90' ry='76'/%3E%3Cellipse cx='300' cy='200' rx='113' ry='96'/%3E%3Cellipse cx='300' cy='200' rx='137' ry='116'/%3E%3Cellipse cx='300' cy='200' rx='160' ry='136'/%3E%3Cellipse cx='300' cy='200' rx='184' ry='156'/%3E%3Cellipse cx='300' cy='200' rx='208' ry='176'/%3E%3C/g%3E%3C/svg%3E")

@@ -45,6 +45,11 @@
   --blue-text: #418099; /* blue_text_418099 */
   --pink-bg: #fde0e9; /* pink_FDE0E9 · 분홍 카드 · 경고 알림 · 휴지통 버튼 */
   --pink-text: #bc3c6a; /* pink_text_BC3C6A */
+  /* 카드 닉네임 글자 : 빛깔은 위 글자색 그대로 두고 명도만 낮춰 카드 색 위 4.5 : 1 이상 (Figma 글자색은 2.6 ~ 4.3 : 1) */
+  --green-name: #4c713d; /* 초록 카드 위 4.7 : 1 (green-text 3.7 : 1) */
+  --yellow-name: #8c6714; /* 노랑 카드 위 4.6 : 1 (yellow-text 2.6 : 1) */
+  --blue-name: #3a7187; /* 파랑 카드 위 4.6 : 1 (blue-text 3.8 : 1) */
+  --pink-name: #b33965; /* 분홍 카드 위 4.6 : 1 (pink-text 4.3 : 1) */
 
   /* 색: 반투명 */
   --dim: rgb(24 40 30 / 0.5); /* 모달 뒤 화면 (검정 대신 짙은 먹색) */
