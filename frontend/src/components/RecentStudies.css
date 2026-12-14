@@ -14,7 +14,7 @@
 .recent-studies-list > li {
   min-width: 0;
 }
-/* 본 스터디가 없으면 섹션 가운데에 안내 문구 */
+/* 불러오는 중 · 실패 안내는 섹션 가운데에 (카드가 들어올 높이 그대로 : 카드가 와도 아래 목록이 밀리지 않게) */
 .recent-studies-empty {
   position: absolute;
   inset: 0;
@@ -22,6 +22,14 @@
   justify-content: center;
   align-items: center;
   padding: 0;
+}
+/* 본 스터디가 없으면 칸 높이를 풀고 안내 문구는 제목 아래 흐름대로 (PC 칸 382 → 251, 첫 화면에 목록이 더 보이게) */
+.recent-studies:has(.status-empty) {
+  min-height: 0;
+}
+.recent-studies-empty.status-empty {
+  position: static;
+  padding: var(--space-16) 0 var(--space-8);
 }
 
 /* 태블릿·모바일: 카드 폭은 그대로 두고 가로로 스크롤 (섹션 오른쪽 끝까지) */
