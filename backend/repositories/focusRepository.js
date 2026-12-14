@@ -13,7 +13,7 @@ const FOCUS_SELECT = {
 
 // 집중 시작 (시작 시각은 Prisma @default(now())가 API 서버 시간으로 입력 → 완료 확인과 같은 시계)
 // - 진행 중 집중은 스터디마다 하나 : 같은 스터디의 진행 중 집중은 0점으로 끝내고 새로 만듦
-//   (12/13 : 같은 스터디에 집중을 몇 개든 동시에 시작 · 완료할 수 있었음 → 1분 집중 5개 = 15P)
+//   (여러 개를 동시에 시작 · 완료할 수 있으면 1분 집중 5개 = 15P처럼 포인트를 부풀릴 수 있음)
 // - 스터디 줄 잠금 : 동시에 시작해도 한 번에 하나씩 → 진행 중은 항상 하나 (DB에도 부분 UNIQUE 인덱스 : sql/03)
 export function start(studyId, targetMinutes) {
   return prisma.$transaction(async (tx) => {

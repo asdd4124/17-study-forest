@@ -22,7 +22,7 @@ export const BACKGROUNDS = ["green", "yellow", "blue", "pink", "desk", "laptop",
 export const STUDY_ORDER_BY = ["recent", "oldest", "pointsDesc", "pointsAsc"];
 
 const MAX_PAGE_SIZE = 30; // 한 번에 너무 많이 조회하지 않도록 제한
-// page 상한 : 너무 큰 값은 DB에서 OFFSET((page - 1) × pageSize)이 32비트로 감겨 1페이지가 다시 나옴 (12/11 리뷰)
+// page 상한 : 너무 큰 값은 DB에서 OFFSET((page - 1) × pageSize)이 32비트로 감겨 1페이지가 다시 나옴
 // → 30 × 10000 = 30만 건까지면 충분하고 감기지 않음
 const MAX_PAGE = 10000;
 
