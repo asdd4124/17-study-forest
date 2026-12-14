@@ -1,4 +1,4 @@
-/* 불러오지 못했을 때 : 느낌표 동그라미(옅은 빨강) → 16 → 문구 → 16 → "다시 불러오기" 맑은 유리 버튼 */
+/* 불러오지 못했을 때 : 느낌표 동그라미(옅은 빨강) → 16 → 문구 → 16 → "다시 불러오기" 맑은 유리 버튼 (+ 다른 길) */
 .load-error-text {
   display: inline-flex;
   flex-direction: column;
@@ -15,4 +15,11 @@
   background: color-mix(in srgb, var(--error) 9%, var(--white));
   font: 800 1.375rem / 1 var(--font-sans);
   color: var(--error);
+}
+/* 버튼 줄 : [다시 불러오기] 8 [목록으로] (좁으면 아래로) */
+.load-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
 }

@@ -67,6 +67,11 @@
   .study-detail-divider {
     font: var(--text-medium-12);
   }
+  /* 누르는 자리 44 (글자 14)를 위 18 · 아래 12로 : 바로 아래 이모지 칩의 누르는 자리와 겹치지 않게 (위는 빈 여백) */
+  .study-detail-actions .hit-area::before {
+    top: calc(100% - var(--hit-min) + 0.75rem);
+    bottom: -0.75rem;
+  }
   .study-detail .study-header-actions {
     flex-direction: row-reverse;
     justify-content: flex-end;

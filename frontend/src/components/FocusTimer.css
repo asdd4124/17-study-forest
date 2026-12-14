@@ -34,7 +34,16 @@
   color: var(--black);
 }
 
-/* 큰 숫자 (처음 : 검정 · 작동 중 : 빨강 · 초과 : 회색) */
+/* 처음 상태 안내 (목표 시간 칩 자리 · 제목 아래 24) : 「숫자를 눌러 시간을 바꿀 수 있어요」 */
+.focus-timer-hint {
+  grid-row: 2;
+  align-self: start;
+  margin-top: var(--space-24);
+  font: var(--text-regular-14);
+  color: var(--text-muted);
+}
+
+/* 큰 숫자 (처음 · 작동 중 : 검정 · 끝나기 10초 전부터 : 빨강 · 초과 : 회색) */
 .focus-timer-time {
   grid-row: 3;
   align-self: center;
@@ -47,14 +56,14 @@
 .focus-timer .focus-timer-time {
   font-variant-numeric: tabular-nums;
 }
-.focus-timer-time-running {
+.focus-timer-time-ending {
   color: var(--red);
 }
 .focus-timer-time-over {
   color: var(--gray);
 }
 
-/* 처음 상태의 분 입력 : 숫자와 같은 모양, 마우스를 올리면 옅은 밑줄 */
+/* 처음 상태의 분 입력 : 숫자와 같은 모양 + 고칠 수 있다는 점선 밑줄 (마우스를 올리면 진하게) */
 .focus-timer-minutes {
   min-width: 1ch;
   padding: 0;
@@ -64,10 +73,13 @@
   font: inherit;
   color: inherit;
   text-align: right;
+  text-decoration: underline dashed var(--gray-line);
+  text-decoration-thickness: 0.03em;
+  text-underline-offset: 0.12em;
   cursor: text;
 }
 .focus-timer-minutes:hover {
-  text-decoration: underline var(--gray-line);
+  text-decoration-color: var(--gray);
 }
 
 /* 버튼 줄 : [일시정지 64] 24 [Start! · Stop! 333 × 60] 24 [다시 시작 64] */
@@ -161,7 +173,8 @@
     min-height: 22.375rem;
     padding: calc(var(--space-24) - 1px) calc(var(--space-16) - 1px);
   }
-  .focus-timer-target {
+  .focus-timer-target,
+  .focus-timer-hint {
     margin-top: var(--space-16);
   }
   .focus-timer-time {

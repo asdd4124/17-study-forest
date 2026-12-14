@@ -17,7 +17,7 @@ function IntroPage() {
   return (
     <>
       <title>공부의 숲 · 소개</title>
-      <main className="intro">
+      <main id="main" className="intro">
         <IntroHero isReduced={isReduced} />
         <IntroMarquee />
         <IntroSteps />
@@ -30,9 +30,15 @@ function IntroPage() {
         <img src="/images/logo/img_logo.svg" alt="" width="121" height="40" />
         <p className="intro-footer-lead">작은 습관이 모여 숲이 됩니다</p>
         <nav className="intro-footer-links" aria-label="바로 가기">
-          <Link to="/">스터디 둘러보기</Link>
-          <Link to="/studies/new">스터디 만들기</Link>
-          <a href="https://github.com/asdd4124/17-study-forest">GitHub</a>
+          <Link to="/" className="hit-area">
+            스터디 둘러보기
+          </Link>
+          <Link to="/studies/new" className="hit-area">
+            스터디 만들기
+          </Link>
+          <a href="https://github.com/asdd4124/17-study-forest" className="hit-area">
+            GitHub
+          </a>
         </nav>
         <p>코드잇 풀스택 17기 4팀 개인 프로젝트 · © 2026 공부의 숲</p>
       </footer>

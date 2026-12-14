@@ -2,6 +2,7 @@
    버튼 하나의 체계 (토큰은 tokens.css 「버튼 하나의 체계」)
    - primary   주 버튼 : 초록 유리 (차분한 숲 초록 + 위쪽 옅은 광택 + 빛 가장자리 + 초록 그림자) · 흰 글자
    - secondary 보조 버튼 : 맑은 유리 (옅은 초록빛 흰색 82% + 빛 가장자리 + 옅은 색 그림자, 선 없음) · 숲 먹색 글자
+   - danger    위험 버튼 : 빨간 바탕 · 흰 글자 (되돌릴 수 없는 삭제 확인에만)
    - text      글자 버튼 : 회색 글자 (마우스를 올리면 밑줄)
    - link      초록 글자 버튼 : 진한 초록 글자
    - 크기 : lg 큰 버튼 (높이 58 · EF_제주돌담) · md 이동 버튼 (높이 48 · 모바일 40)
@@ -51,6 +52,12 @@
 .button-primary img {
   filter: var(--button-primary-icon);
 }
+/* 위험 버튼 : 빨간 바탕 (스터디 삭제 확인) */
+.button-danger {
+  background: var(--button-sheen), var(--button-danger);
+  color: var(--white);
+  box-shadow: var(--button-edge-danger), var(--button-shadow-danger);
+}
 /* 보조 버튼 : 맑은 유리 */
 .button-secondary {
   background: var(--button-clear);
@@ -77,6 +84,9 @@
   background: var(--button-sheen), var(--button-green-hover);
   box-shadow: var(--button-edge-green), var(--button-shadow-green-hover);
 }
+.button-danger:not(:disabled, [aria-disabled="true"]):hover {
+  background: var(--button-sheen), var(--button-danger-hover);
+}
 .button-secondary:not(:disabled, [aria-disabled="true"]):hover {
   background: var(--button-clear-hover);
   color: var(--black);
@@ -94,12 +104,19 @@
   background: var(--button-green-press);
   box-shadow: var(--button-edge-green), var(--button-shadow-green-press);
 }
+.button-danger:not(:disabled, [aria-disabled="true"]):active {
+  background: var(--button-danger-press);
+  box-shadow: var(--button-edge-danger);
+}
 .button-secondary:not(:disabled, [aria-disabled="true"]):active {
   background: var(--button-clear-press);
   box-shadow: var(--button-edge-clear);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.button-primary, .button-secondary):not(:disabled, [aria-disabled="true"]):active {
+  :is(.button-primary, .button-danger, .button-secondary):not(
+      :disabled,
+      [aria-disabled="true"]
+    ):active {
     transform: translateY(1px);
   }
 }
@@ -144,6 +161,10 @@
 .button-primary[aria-busy="true"]:disabled {
   background: var(--button-green);
   box-shadow: var(--button-edge-green), var(--button-shadow-green);
+}
+.button-danger[aria-busy="true"]:disabled {
+  background: var(--button-danger);
+  box-shadow: var(--button-edge-danger), var(--button-shadow-danger);
 }
 :is(.button-secondary, .button-text, .button-link)[aria-busy="true"]::after {
   border-color: var(--text-muted) var(--text-muted) transparent transparent;

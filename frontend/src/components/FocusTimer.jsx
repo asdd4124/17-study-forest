@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useBlocker } from "react-router";
 import useFocusTimer from "../hooks/useFocusTimer";
 import useToast from "../hooks/useToast";
 import Button from "./Button";
+import ConfirmModal from "./ConfirmModal";
 import Toast from "./Toast";
 import { completeFocus, startFocus } from "../api/focus";
 import {
   DEFAULT_FOCUS_MINUTES,
+  FOCUS_ENDING_MS,
   FOCUS_MINUTES_MAX,
   FOCUS_MINUTES_MIN,
   FOCUS_STATUS,
@@ -35,9 +38,33 @@ function FocusTimer({ studyId, onComplete }) {
   const isIdle = status === FOCUS_STATUS.IDLE;
   const isRunning = status === FOCUS_STATUS.RUNNING;
   const isPaused = status === FOCUS_STATUS.PAUSED;
+  // 끝나기 직전(10초 이하)만 빨강 : 작동 내내 빨강이면 오류처럼 보임
+  const isEnding = !isIdle && !isOver && remainingMs <= FOCUS_ENDING_MS;
   // 가운데 버튼 (Start! · 시간이 지나면 Stop!) : 진행 중이거나 요청 중이면 누를 수 없음
   // - disabled 대신 aria-disabled : 키보드 포커스가 버튼에 그대로 남도록
   const isMainDisabled = isRequesting || (!isOver && isRunning);
+
+  // 집중을 시작한 뒤(진행 · 일시정지 · 시간 지남) 페이지를 떠나면 이번 집중은 포인트 없이 끝남
+  // - 앱 안 이동(칩 · 헤더 · 뒤로 가기) : 「정말 나가시겠습니까?」로 한 번 묻기 (Figma popup two-button)
+  // - 탭 닫기 · 새로고침 : 브라우저 기본 경고 (beforeunload)
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      !isIdle && currentLocation.pathname !== nextLocation.pathname,
+  );
+
+  useEffect(() => {
+    if (isIdle) return;
+
+    const handleBeforeUnload = (e) => {
+      e.preventDefault();
+      e.returnValue = ""; // 예전 브라우저는 이 값이 있어야 경고를 띄움
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [isIdle]);
 
   // 숫자만 3자리까지
   const handleMinutesChange = (e) => {
@@ -125,6 +152,12 @@ function FocusTimer({ studyId, onComplete }) {
         오늘의 집중
       </h2>
 
+      {/* 처음 상태 : 목표 시간 칩 자리에 시간을 바꿀 수 있다는 안내 */}
+      {isIdle && (
+        <p className="focus-timer-hint" id="focus-timer-hint">
+          숫자를 눌러 시간을 바꿀 수 있어요 ({FOCUS_MINUTES_MIN}~{FOCUS_MINUTES_MAX}분)
+        </p>
+      )}
       {!isIdle && (
         <p className="focus-timer-target">
           <img src="/images/icons/ic_timer.svg" alt="" width="19" height="19" />
@@ -143,6 +176,7 @@ function FocusTimer({ studyId, onComplete }) {
             enterKeyHint="done"
             autoComplete="off"
             aria-label="집중 시간(분)"
+            aria-describedby="focus-timer-hint"
             value={minutesDraft}
             onChange={handleMinutesChange}
             onFocus={(e) => e.target.select()}
@@ -156,7 +190,8 @@ function FocusTimer({ studyId, onComplete }) {
         <p
           className={joinClassNames(
             "focus-timer-time",
-            isOver ? "focus-timer-time-over" : "focus-timer-time-running",
+            isOver && "focus-timer-time-over",
+            isEnding && "focus-timer-time-ending",
           )}
           role="timer"
         >
@@ -201,6 +236,14 @@ function FocusTimer({ studyId, onComplete }) {
         )}
       </div>
 
+      {blocker.state === "blocked" && (
+        <ConfirmModal
+          message="정말 나가시겠습니까?"
+          description="지금 나가면 이번 집중은 포인트 없이 끝나요."
+          onCancel={blocker.reset}
+          onConfirm={blocker.proceed}
+        />
+      )}
       {toast && <Toast key={toast.id} type={toast.type} message={toast.message} />}
     </section>
   );

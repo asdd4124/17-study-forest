@@ -117,6 +117,27 @@ main {
   inset: min(0px, calc((100% - var(--hit-min)) / 2));
 }
 
+/* 본문으로 건너뛰기 (Layout) : 평소에는 화면 위로 숨기고, 키보드 포커스가 오면 왼쪽 위에 (헤더 위) */
+.skip-link {
+  position: fixed;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-min);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: var(--glass-shadow);
+  font: var(--text-medium-16);
+  color: var(--green-deep);
+  translate: 0 -200%;
+}
+.skip-link:focus-visible {
+  translate: none;
+}
+
 /* 화면에는 숨기고 스크린 리더로만 읽기 */
 .visually-hidden {
   position: absolute;

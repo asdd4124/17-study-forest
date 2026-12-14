@@ -24,7 +24,7 @@ class ErrorBoundary extends Component {
       return this.props.children;
     }
     return (
-      <main className="page page-form">
+      <main id="main" className="page page-form">
         <section className="panel not-found" aria-labelledby="error-title">
           <h1 className="not-found-title" id="error-title">
             화면을 불러오지 못했어요

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { PASSWORD_MIN_LENGTH } from "../constants/study";
 
-// 빈 칸 에러 문구 (Figma 「*스터디 이름을 입력해주세요」와 같은 꼴로 칸마다)
+// 빈 칸 에러 문구 (Figma 「*스터디 이름을 입력해주세요」와 같은 꼴로 칸마다 · 띄어쓰기는 앱 전체와 같이 「입력해 주세요」)
 const REQUIRED_MESSAGES = {
-  nickname: "*닉네임을 입력해주세요",
-  name: "*스터디 이름을 입력해주세요",
-  intro: "*소개 멘트를 작성해주세요",
-  password: "*비밀번호를 입력해주세요",
-  passwordConfirm: "*비밀번호를 다시 한 번 입력해주세요",
+  nickname: "*닉네임을 입력해 주세요",
+  name: "*스터디 이름을 입력해 주세요",
+  intro: "*소개 멘트를 작성해 주세요",
+  password: "*비밀번호를 입력해 주세요",
+  passwordConfirm: "*비밀번호를 다시 한 번 입력해 주세요",
 };
 
 // 닉네임 · 이름 · 소개 : 공백만 입력해도 빈 칸
@@ -19,7 +19,7 @@ function getRequiredError(values, name) {
 function getPasswordError(password) {
   if (!password) return REQUIRED_MESSAGES.password;
   if (password.length < PASSWORD_MIN_LENGTH)
-    return `*비밀번호는 ${PASSWORD_MIN_LENGTH}자 이상 입력해주세요`;
+    return `*비밀번호는 ${PASSWORD_MIN_LENGTH}자 이상 입력해 주세요`;
   return "";
 }
 

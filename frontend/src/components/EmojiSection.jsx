@@ -15,13 +15,13 @@ function EmojiPickerError() {
   );
 }
 
-// 이모지 선택 창은 크기가 커서 "추가"를 처음 누를 때 불러오기
+// 이모지 선택 창(한국어)은 크기가 커서 "추가"를 처음 누를 때 불러오기
 // - 파일을 받지 못하면(네트워크 끊김 · 새 배포로 파일 이름이 바뀜) 앱 전체가 흰 화면이 되지 않게 선택 창 자리에 안내
 const EmojiPicker = lazy(() =>
-  import("emoji-picker-react").catch(() => ({ default: EmojiPickerError })),
+  import("./EmojiPickerKo").catch(() => ({ default: EmojiPickerError })),
 );
 
-// 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+ N.." 칩으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
+// 응원 이모지 (많이 받은 상위 3개 + 나머지는 "+N" 칩으로 펼쳐 보기 · 추가 버튼으로 이모지 선택 창)
 // - emojis : 많이 받은 순으로 정렬된 전체 이모지 [{ emoji, count }]
 // - onAdd : 고른 이모지 보내기
 function EmojiSection({ emojis, onAdd }) {
@@ -61,8 +61,7 @@ function EmojiSection({ emojis, onAdd }) {
             onClick={toggleMore}
             aria-expanded={isMoreOpen}
           >
-            <img src="/images/icons/ic_plus_16_white.svg" alt="" width="16" height="16" />
-            <span aria-hidden="true">{restEmojis.length}..</span>
+            <span aria-hidden="true">+{restEmojis.length}</span>
             <span className="visually-hidden">응원 이모지 {restEmojis.length}개 더 보기</span>
           </button>
           {isMoreOpen && <EmojiCounts emojis={restEmojis} className="emoji-section-popover" />}

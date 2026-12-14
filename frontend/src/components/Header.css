@@ -38,24 +38,11 @@
   width: 11.35rem;
   height: 3.75rem;
 }
-/* 스터디 만들기 252 × 58 */
-.header-button {
-  width: 15.75rem;
-}
-
-/* 헤더 오른쪽 버튼 묶음 */
+/* 헤더 오른쪽 버튼 묶음 (스터디 만들기는 글자 길이대로 163 × 58 · 소개 첫 화면의 버튼과 같은 크기) */
 .header-actions {
   display: flex;
   align-items: center;
   gap: var(--space-24);
-}
-
-/* 태블릿: 버튼 160 × 58 */
-@media (max-width: 1199px) {
-  .header-button {
-    width: 10rem;
-    border-radius: var(--radius-pill);
-  }
 }
 
 /* 모바일: 로고 106 × 35 · 버튼 106 × 38 (글자 11.925px) · 글자 링크 14px */

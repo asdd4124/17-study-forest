@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import useFetch from "../hooks/useFetch";
 import LoadErrorText from "./LoadErrorText";
 import LoadingText from "./LoadingText";
@@ -8,10 +9,35 @@ import "./HabitRecordTable.css";
 
 // 습관 기록표 (이번 주 월~일, 습관마다 한 날은 색 스티커 · 안 한 날은 빈 스티커)
 // - 표가 없을 때(불러오는 중 · 에러 · 습관 없음)는 안내 문구를 상자 가운데에
+// 가로로 가려진 쪽 (start : 왼쪽 · end : 오른쪽) → 그쪽 가장자리를 흐리게 해서 밀어 볼 수 있다는 단서
+// - 가려진 쪽이 그대로면 이전 값 그대로 (스크롤할 때마다 다시 그리지 않게)
+function getHiddenEdges(prev, el) {
+  const start = el.scrollLeft > 1;
+  const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+  return prev.start === start && prev.end === end ? prev : { start, end };
+}
+
 function HabitRecordTable({ studyId }) {
   const { data: records, isLoading, error, reload } = useFetch(getHabitRecords, studyId);
 
   const hasHabits = records?.habits.length > 0;
+  const scrollRef = useRef(null);
+  const [hiddenEdges, setHiddenEdges] = useState({ start: false, end: false });
+
+  // 처음 그릴 때 · 화면 폭이 바뀔 때 다시 재기
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const observer = new ResizeObserver(() => {
+      setHiddenEdges((prev) => getHiddenEdges(prev, el));
+    });
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [hasHabits]);
   const isEmpty = records?.habits.length === 0;
 
   return (
@@ -37,14 +63,23 @@ function HabitRecordTable({ studyId }) {
         <p className="habit-record-notice">
           아직 습관이 없어요
           <br />
-          오늘의 습관에서 습관을 생성해보세요
+          오늘의 습관에서 습관을 생성해 보세요
         </p>
       )}
 
       {/* 좁은 화면에서 가로로 스크롤 : 키보드(방향키)로도 움직이게 포커스를 받고, 표 설명으로 이름 붙임 */}
       {hasHabits && (
         <div
-          className="habit-record-scroll"
+          ref={scrollRef}
+          className={joinClassNames(
+            "habit-record-scroll",
+            hiddenEdges.start && "habit-record-scroll-start",
+            hiddenEdges.end && "habit-record-scroll-end",
+          )}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            setHiddenEdges((prev) => getHiddenEdges(prev, el));
+          }}
           tabIndex={0}
           role="region"
           aria-labelledby="habit-record-caption"

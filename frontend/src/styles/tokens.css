@@ -45,6 +45,11 @@
   --blue-text: #418099; /* blue_text_418099 */
   --pink-bg: #fde0e9; /* pink_FDE0E9 · 분홍 카드 · 경고 알림 · 휴지통 버튼 */
   --pink-text: #bc3c6a; /* pink_text_BC3C6A */
+  /* 카드 닉네임 글자 : 빛깔은 위 글자색 그대로 두고 명도만 낮춰 카드 색 위 4.5 : 1 이상 (Figma 글자색은 2.6 ~ 4.3 : 1) */
+  --green-name: #4c713d; /* 초록 카드 위 4.7 : 1 (green-text 3.7 : 1) */
+  --yellow-name: #8c6714; /* 노랑 카드 위 4.6 : 1 (yellow-text 2.6 : 1) */
+  --blue-name: #3a7187; /* 파랑 카드 위 4.6 : 1 (blue-text 3.8 : 1) */
+  --pink-name: #b33965; /* 분홍 카드 위 4.6 : 1 (pink-text 4.3 : 1) */
 
   /* 색: 반투명 */
   --dim: rgb(24 40 30 / 0.5); /* 모달 뒤 화면 (검정 대신 짙은 먹색) */
@@ -53,7 +58,7 @@
   --chip-light: rgb(
     252 254 250 / 0.62
   ); /* 이모지 칩 (스터디 카드) : 카드 색이 비치는 서리 → 카드마다 색 있는 유리 */
-  --chip-more: #f1f6ee; /* "+ 5.." 이모지 더보기 칩 (이모지 칩보다 한 단계 옅게) */
+  --chip-more: #f1f6ee; /* "+N" 이모지 더보기 칩 (이모지 칩보다 한 단계 옅게) */
   --glass: rgb(252 254 250 / 0.62); /* 포인트 배지 · 시간 칩 (서리 유리) */
   --hairline: rgb(38 66 47 / 0.1); /* 습관 박스 · 기록표 1px 테두리 (검정 대신 먹색) */
 
@@ -257,6 +262,15 @@
   --button-shadow-clear: 0 6px 16px -8px rgb(var(--shade-rgb) / 0.26);
   --button-text-shadow-deep: none; /* 큰 버튼 글자 : 새긴 그림자 없이 (또렷하게) */
   --button-text-shadow-deep-sm: none;
+  /* 위험 버튼 : 되돌릴 수 없는 요청 확인 (스터디 삭제) · Figma error 빨강 · 흰 글자 6.1 : 1 */
+  --button-danger: var(--error);
+  --button-danger-hover: color-mix(in srgb, var(--error) 90%, var(--black));
+  --button-danger-press: color-mix(in srgb, var(--error) 80%, var(--black));
+  --button-edge-danger:
+    inset 0 1.5px 3px -1px rgb(255 236 236 / 0.35), inset 0 -1px 2.5px -1px rgb(255 236 236 / 0.15);
+  --button-shadow-danger:
+    0 1px 2px rgb(var(--shade-rgb) / 0.18),
+    0 8px 20px -10px color-mix(in srgb, var(--error) 55%, transparent);
   --hit-min: 2.75rem; /* 44px · 누르는 자리 최소 크기 */
 }
 

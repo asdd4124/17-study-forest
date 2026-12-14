@@ -30,7 +30,7 @@ function StudyAccessGate({ submitLabel, children }) {
       {isAsking && passwordModal}
     </>
   ) : (
-    <main className="page">
+    <main id="main" className="page">
       <h1 className="visually-hidden">비밀번호 확인</h1>
       {passwordModal}
     </main>

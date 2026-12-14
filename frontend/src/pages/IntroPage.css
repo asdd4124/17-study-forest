@@ -89,6 +89,7 @@
   justify-content: center;
   gap: var(--space-8) var(--space-20);
 }
+/* 글자 링크 (높이 17 · 누르는 자리는 .hit-area로 44) */
 .intro-footer-links a {
   font: var(--text-medium-14);
   color: var(--green-deep);

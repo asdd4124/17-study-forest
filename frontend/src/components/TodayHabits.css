@@ -53,6 +53,10 @@
   max-width: 25rem;
 }
 .today-habit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-6);
   width: 100%;
   min-height: 3.375rem;
   padding: var(--space-8) var(--space-24);
@@ -66,6 +70,9 @@
   transition:
     filter var(--duration-fast),
     box-shadow var(--duration-fast) var(--ease-out);
+}
+.today-habit-check {
+  flex-shrink: 0;
 }
 .today-habit:hover {
   filter: brightness(0.97);
