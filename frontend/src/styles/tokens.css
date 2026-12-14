@@ -164,6 +164,7 @@
     0 1px 2px rgb(38 66 47 / 0.08), 0 0.5rem 1.25rem -0.875rem rgb(38 66 47 / 0.22); /* 카드 놓인 모습 */
   --shadow-press: 0 1px 1px rgb(38 66 47 / 0.12); /* 카드를 누르는 동안 */
   --field-ring: 0 0 0 0.25rem rgb(77 119 91 / 0.16); /* 입력 · 검색 · 정렬 포커스 둘레 빛 (주 버튼 초록 16%) */
+  --field-ring-error: 0 0 0 0.25rem color-mix(in srgb, var(--error) 14%, transparent); /* 에러 칸 포커스 둘레 빛 (에러 빨강 14%) */
   --field-hover-border: color-mix(
     in srgb,
     var(--gray-line),

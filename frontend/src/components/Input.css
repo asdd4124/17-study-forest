@@ -93,6 +93,12 @@ textarea.input-field:focus-visible {
 .input-invalid .input-box-multiline {
   border-color: var(--error);
 }
+/* 에러 칸에 커서가 있으면 포커스 고리 · 둘레 빛도 빨강 (빨간 테두리에 초록 고리가 섞이지 않게) */
+.input-invalid .input-field:focus-visible,
+.input-invalid .input-box-multiline:has(:focus-visible) {
+  outline-color: var(--error);
+  box-shadow: var(--field-ring-error);
+}
 .input-error {
   margin-top: var(--space-8);
   font: var(--text-regular-14);
