@@ -2,7 +2,6 @@ import {
   assign,
   defaulted,
   enums,
-  nonempty,
   object,
   omit,
   partial,
@@ -11,7 +10,7 @@ import {
   trimmed,
   type,
 } from "superstruct";
-import { IntegerString } from "./common.js";
+import { IntegerString, PasswordBody, PasswordString } from "./common.js";
 
 // 스터디 요청 값 검사 (길이는 DDL, 프론트 유효성 검사와 같은 기준)
 
@@ -36,17 +35,14 @@ export const StudyListQuery = type({
 });
 
 // 스터디 생성 (앞뒤 공백은 지우고 검사 → 공백만 있는 값은 400)
-// - 비밀번호는 공백도 그대로 (사용자가 입력한 그대로 해시)
+// - 비밀번호는 공백도 그대로 (사용자가 입력한 그대로 해시), 4~30자 + 72바이트까지
 export const CreateStudy = object({
   nickname: size(trimmed(string()), 1, 10),
   name: size(trimmed(string()), 1, 30),
   intro: size(trimmed(string()), 1, 200),
   background: enums(BACKGROUNDS),
-  password: size(string(), 4, 30),
+  password: size(PasswordString, 4, 30),
 });
 
 // 스터디 수정 (비밀번호 확인 + 보낸 필드만 같은 규칙으로)
-export const PatchStudy = assign(
-  object({ password: nonempty(string()) }),
-  partial(omit(CreateStudy, ["password"])),
-);
+export const PatchStudy = assign(PasswordBody, partial(omit(CreateStudy, ["password"])));
