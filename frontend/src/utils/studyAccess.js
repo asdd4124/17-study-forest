@@ -2,7 +2,7 @@ import { readJson, writeJson } from "./storage";
 
 // 스터디 입장 표 (비밀번호를 확인하면 서버가 주는 표, sessionStorage : 탭을 닫으면 사라짐)
 // - 비밀번호 자체는 저장하지 않고 표만 저장 → 습관 · 집중 API를 부를 때 헤더로 보냄 (api/instance.js)
-// - { [스터디 id]: { token, expiresAt } } · 만료 시각(2시간)이 지난 표는 없는 것으로
+// - { [스터디 id]: { token, expiresAt } } · 만료 시각(4시간)이 지난 표는 없는 것으로
 const STUDY_TOKENS_KEY = "studyTokens";
 
 function readTokens() {

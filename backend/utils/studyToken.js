@@ -9,7 +9,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 //     켜질 때마다 키가 바뀌면 그전 표가 모두 무효 → 쓰던 중에 비밀번호를 다시 물음 → 다시 켜져도 같은 키
 //   - DB 주소는 서버만 아는 값 · 이름표와 함께 HMAC으로 감싸서 DB 주소 자체는 키로 드러나지 않음
 //   - DB 주소도 없으면(시험 등) 켤 때마다 새로 만든 임시 키
-export const STUDY_TOKEN_TTL_MS = 2 * 60 * 60 * 1000; // 2시간
+// 4시간 : 집중은 최대 180분 → 2시간이면 긴 집중을 끝낼 때 비밀번호를 다시 물음
+export const STUDY_TOKEN_TTL_MS = 4 * 60 * 60 * 1000; // 4시간
 const FALLBACK_KEY_LABEL = "study-forest/study-token/v1";
 
 const secret = process.env.STUDY_TOKEN_SECRET || createFallbackSecret(process.env.DATABASE_URL);

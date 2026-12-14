@@ -3,7 +3,7 @@ import { setPasswordPrompt } from "../api/instance";
 import { verifyPassword } from "../api/studies";
 import { getStudyToken, saveStudyToken } from "../utils/studyAccess";
 
-// 비밀번호를 확인한 스터디인지 (입장 표가 있으면 같은 탭에서 2시간 동안 다시 묻지 않음)
+// 비밀번호를 확인한 스터디인지 (입장 표가 있으면 같은 탭에서 4시간 동안 다시 묻지 않음)
 // - isAsking : 쓰는 중에 표가 만료돼 API가 401 → 비밀번호 창을 다시 띄우는 중 (api/instance.js가 요청)
 function useStudyAccess(studyId) {
   const [isVerified, setIsVerified] = useState(() => Boolean(getStudyToken(studyId)));

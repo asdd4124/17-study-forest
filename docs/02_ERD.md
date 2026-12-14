@@ -57,7 +57,7 @@ erDiagram
     int target_minutes "CHECK 1~180"
     int points "CHECK >= 0"
     timestamptz started_at "API 서버 시간"
-    timestamptz ended_at "NULL = 진행 중"
+    timestamptz ended_at "NULL = 진행 중 (스터디마다 1개 : 부분 UNIQUE)"
     timestamptz created_at
   }
 ```
@@ -161,6 +161,17 @@ erDiagram
 | `studies.points` 합계 컬럼 + `CHECK (points >= 0)` | 포인트 순 정렬을 인덱스로 처리 | 매번 focus_sessions 합계 → 정렬이 느려짐 |
 | 비밀번호 bcrypt 해시 + Prisma 전역 `omit` | 실수로 응답에 해시가 섞이지 않도록 (확인할 때만 따로 조회) | |
 | 모든 FK `ON DELETE CASCADE` | 스터디 삭제 한 번으로 하위 데이터가 함께 정리 | RESTRICT + 서비스에서 순서대로 삭제 → 코드가 길고 빠뜨리기 쉬움 |
+
+## 멘토님 일반 규칙과 다르게 한 곳
+
+멘토링에서 들은 일반 규칙과 다르게 설계한 곳이 4곳 있습니다. 이 서비스의 요구사항에서는 아래 이유로 지금 구조가 맞다고 보고 DB는 그대로 두었습니다.
+
+| 일반 규칙 | 이 프로젝트 | 이유 | 바꿔야 할 때 |
+| --- | --- | --- | --- |
+| 모든 표에 `updated_at` | `habit_checks` · `focus_sessions`에는 없음 | 체크 기록은 추가 · 삭제만 하고 고치지 않음 · 집중 기록은 완료할 때 한 번만 바뀌고 그 시각이 `ended_at` | 기록을 고치는 기능이 생기면 `updated_at` 추가 |
+| 삭제는 소프트 삭제 | 습관만 소프트 삭제 (`deleted_at`), 스터디는 실제 삭제 + CASCADE | 지난 기록표에 남아야 하는 것은 습관뿐 · 스터디는 요구사항대로 삭제하면 하위 기록까지 함께 지움 | 삭제한 스터디를 되살리는 기능이 생기면 `studies.deleted_at` |
+| 누른 기록을 남기기 | 응원 이모지는 개수(`count`)만, 누른 기록 표 없음 | 로그인이 없어 누가 눌렀는지 알 수 없고 화면은 개수만 보여 줌 → 이모지마다 한 줄 upsert로 동시에 눌러도 정확히 + 1 | 통계 · 누른 사람 표시가 필요하면 누른 기록 표 추가 |
+| 시간은 `TIMESTAMPTZ` | 습관 체크 날짜만 `DATE` (한국 날짜) | 기록표는 날짜 단위 · 하루 한 번을 `UNIQUE (habit_id, check_date)`로 DB가 보장 · 서버(UTC)가 한국 날짜를 계산해서 저장 | 체크한 시각이 필요하면 이미 있는 `created_at` 사용 |
 
 ## 예시 데이터 (DML)
 
