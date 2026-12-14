@@ -112,6 +112,6 @@ CREATE TABLE focus_sessions (
 
 CREATE INDEX focus_sessions_study_id_idx ON focus_sessions (study_id);
 
--- 진행 중(ended_at IS NULL) 집중은 스터디마다 하나 (부분 UNIQUE 인덱스, 12/13 · 이미 만든 DB는 sql/03)
+-- 진행 중(ended_at IS NULL) 집중은 스터디마다 하나 (부분 UNIQUE 인덱스 · 이미 만든 DB는 sql/03)
 -- - 서버는 새 집중을 시작할 때 진행 중이던 집중을 0점으로 끝내므로, 이 인덱스는 동시 요청에 대한 안전장치
 CREATE UNIQUE INDEX focus_sessions_study_id_active_key ON focus_sessions (study_id) WHERE ended_at IS NULL;
