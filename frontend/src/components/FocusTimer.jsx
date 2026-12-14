@@ -8,6 +8,7 @@ import Toast from "./Toast";
 import { completeFocus, startFocus } from "../api/focus";
 import {
   DEFAULT_FOCUS_MINUTES,
+  FOCUS_ENDING_MS,
   FOCUS_MINUTES_MAX,
   FOCUS_MINUTES_MIN,
   FOCUS_STATUS,
@@ -37,6 +38,8 @@ function FocusTimer({ studyId, onComplete }) {
   const isIdle = status === FOCUS_STATUS.IDLE;
   const isRunning = status === FOCUS_STATUS.RUNNING;
   const isPaused = status === FOCUS_STATUS.PAUSED;
+  // 끝나기 직전(10초 이하)만 빨강 : 작동 내내 빨강이면 오류처럼 보임
+  const isEnding = !isIdle && !isOver && remainingMs <= FOCUS_ENDING_MS;
   // 가운데 버튼 (Start! · 시간이 지나면 Stop!) : 진행 중이거나 요청 중이면 누를 수 없음
   // - disabled 대신 aria-disabled : 키보드 포커스가 버튼에 그대로 남도록
   const isMainDisabled = isRequesting || (!isOver && isRunning);
@@ -149,6 +152,12 @@ function FocusTimer({ studyId, onComplete }) {
         오늘의 집중
       </h2>
 
+      {/* 처음 상태 : 목표 시간 칩 자리에 시간을 바꿀 수 있다는 안내 */}
+      {isIdle && (
+        <p className="focus-timer-hint" id="focus-timer-hint">
+          숫자를 눌러 시간을 바꿀 수 있어요 ({FOCUS_MINUTES_MIN}~{FOCUS_MINUTES_MAX}분)
+        </p>
+      )}
       {!isIdle && (
         <p className="focus-timer-target">
           <img src="/images/icons/ic_timer.svg" alt="" width="19" height="19" />
@@ -167,6 +176,7 @@ function FocusTimer({ studyId, onComplete }) {
             enterKeyHint="done"
             autoComplete="off"
             aria-label="집중 시간(분)"
+            aria-describedby="focus-timer-hint"
             value={minutesDraft}
             onChange={handleMinutesChange}
             onFocus={(e) => e.target.select()}
@@ -180,7 +190,8 @@ function FocusTimer({ studyId, onComplete }) {
         <p
           className={joinClassNames(
             "focus-timer-time",
-            isOver ? "focus-timer-time-over" : "focus-timer-time-running",
+            isOver && "focus-timer-time-over",
+            isEnding && "focus-timer-time-ending",
           )}
           role="timer"
         >
