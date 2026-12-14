@@ -80,7 +80,7 @@ function StudyForm({ title, submitLabel, initialValues, hasPassword = false, onS
           onBlur={handleBlur}
           error={getError("name")}
           maxLength={NAME_MAX_LENGTH}
-          placeholder="스터디 이름을 입력해주세요"
+          placeholder="스터디 이름을 입력해 주세요"
         />
         <Input
           id="intro"

@@ -6,7 +6,7 @@ import "./BackgroundPicker.css";
 function BackgroundPicker({ value, onChange }) {
   return (
     <fieldset className="background-picker">
-      <legend className="background-picker-legend">배경을 선택해주세요</legend>
+      <legend className="background-picker-legend">배경을 선택해 주세요</legend>
       <div className="background-picker-options">
         {BACKGROUNDS.map((background) => (
           <label

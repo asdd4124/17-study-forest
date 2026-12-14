@@ -41,7 +41,7 @@ function PasswordModal({ study, submitLabel, warning, onSubmit, onClose }) {
       showToast(
         "error",
         isWrongPasswordError(err)
-          ? "비밀번호가 일치하지 않습니다. 다시 입력해주세요."
+          ? "비밀번호가 일치하지 않습니다. 다시 입력해 주세요."
           : getErrorMessage(err, "요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요."),
       );
     } finally {
