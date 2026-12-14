@@ -15,7 +15,7 @@ function Header() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const headerLink = HEADER_LINKS[pathname] ?? DEFAULT_HEADER_LINK;
-  // 목록 · 소개 페이지에 "스터디 만들기" 버튼 (목록은 Figma 홈 헤더 그대로)
+  // 목록 · 소개 페이지에 "스터디 만들기" 버튼 (높이 · 모양은 Figma 홈 헤더, 너비는 글자 길이대로)
   const hasCreateButton = isHome || pathname === "/intro";
   const isReduced = useReducedMotion();
 
