@@ -262,6 +262,15 @@
   --button-shadow-clear: 0 6px 16px -8px rgb(var(--shade-rgb) / 0.26);
   --button-text-shadow-deep: none; /* 큰 버튼 글자 : 새긴 그림자 없이 (또렷하게) */
   --button-text-shadow-deep-sm: none;
+  /* 위험 버튼 : 되돌릴 수 없는 요청 확인 (스터디 삭제) · Figma error 빨강 · 흰 글자 6.1 : 1 */
+  --button-danger: var(--error);
+  --button-danger-hover: color-mix(in srgb, var(--error) 90%, var(--black));
+  --button-danger-press: color-mix(in srgb, var(--error) 80%, var(--black));
+  --button-edge-danger:
+    inset 0 1.5px 3px -1px rgb(255 236 236 / 0.35), inset 0 -1px 2.5px -1px rgb(255 236 236 / 0.15);
+  --button-shadow-danger:
+    0 1px 2px rgb(var(--shade-rgb) / 0.18),
+    0 8px 20px -10px color-mix(in srgb, var(--error) 55%, transparent);
   --hit-min: 2.75rem; /* 44px · 누르는 자리 최소 크기 */
 }
 

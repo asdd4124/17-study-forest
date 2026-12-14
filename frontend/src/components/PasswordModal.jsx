@@ -10,8 +10,9 @@ import "./PasswordModal.css";
 
 // 비밀번호 확인 모달 ("권한이 필요해요!", 틀리면 경고 토스트)
 // - submitLabel : 확인 버튼 글자 ("오늘의 습관으로 가기" 등)
+// - warning : 되돌릴 수 없는 요청(스터디 삭제)일 때 { title, message } → 묻는 제목 · 함께 사라지는 것 안내 · 빨간 확인 버튼
 // - onSubmit : 입력한 비밀번호로 확인 · 삭제 등을 요청 (틀리면 401 에러를 던짐)
-function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
+function PasswordModal({ study, submitLabel, warning, onSubmit, onClose }) {
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast, showToast } = useToast();
@@ -52,13 +53,25 @@ function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
     <Modal labelId="password-modal-title" onClose={onClose} className="password-modal">
       {/* "나가기"는 PC · 태블릿에서 제목 오른쪽, 모바일에서 맨 아래 (순서는 확인 버튼 다음) */}
       <form className="password-modal-form" onSubmit={handleSubmit} noValidate>
-        <StudyTitle
-          study={study}
-          as="h2"
-          className="password-modal-title"
-          id="password-modal-title"
-        />
-        <p className="password-modal-desc">권한이 필요해요!</p>
+        {warning ? (
+          <>
+            <h2 className="password-modal-title" id="password-modal-title">
+              {warning.title}
+            </h2>
+            <StudyTitle study={study} as="p" className="password-modal-study" />
+            <p className="password-modal-warning">{warning.message}</p>
+          </>
+        ) : (
+          <>
+            <StudyTitle
+              study={study}
+              as="h2"
+              className="password-modal-title"
+              id="password-modal-title"
+            />
+            <p className="password-modal-desc">권한이 필요해요!</p>
+          </>
+        )}
 
         <PasswordInput
           ref={inputRef}
@@ -71,7 +84,12 @@ function PasswordModal({ study, submitLabel, onSubmit, onClose }) {
           placeholder="비밀번호를 입력해 주세요"
         />
 
-        <Button type="submit" className="password-modal-submit" isLoading={isSubmitting}>
+        <Button
+          type="submit"
+          variant={warning ? "danger" : "primary"}
+          className="password-modal-submit"
+          isLoading={isSubmitting}
+        >
           {submitLabel}
         </Button>
         <Button variant="link" className="password-modal-close" onClick={onClose}>

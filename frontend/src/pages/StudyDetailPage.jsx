@@ -33,6 +33,13 @@ const PASSWORD_SUBMIT_LABELS = {
   delete: "스터디 삭제하기",
 };
 
+// 스터디 삭제 확인 (DB에서 스터디를 지우면 습관 · 습관 기록 · 응원 이모지 · 집중 기록이 함께 지워짐, 포인트는 스터디에 있음)
+const DELETE_WARNING = {
+  title: "스터디를 삭제할까요?",
+  message:
+    "습관과 습관 기록, 응원 이모지, 집중 기록, 포인트가 모두 함께 사라지고 되돌릴 수 없어요.",
+};
+
 // 스터디 상세 페이지 (/studies/:studyId)
 function StudyDetailPage() {
   const { study, setStudy, setEditAccess } = useOutletContext();
@@ -156,6 +163,7 @@ function StudyDetailPage() {
         <PasswordModal
           study={study}
           submitLabel={PASSWORD_SUBMIT_LABELS[passwordAction]}
+          warning={passwordAction === "delete" ? DELETE_WARNING : null}
           onSubmit={handlePasswordSubmit}
           onClose={handlePasswordClose}
         />
