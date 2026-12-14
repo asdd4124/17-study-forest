@@ -19,6 +19,22 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
+/* 옆으로 더 있으면 그쪽 가장자리 32px를 흐리게 (밀어서 볼 수 있다는 단서 · 끝까지 밀면 사라짐) */
+.habit-record-scroll-end {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+.habit-record-scroll-start {
+  mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
+}
+.habit-record-scroll-start.habit-record-scroll-end {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 2rem,
+    #000 calc(100% - 2rem),
+    transparent
+  );
+}
 /* 키보드 포커스 테두리 : 상자(overflow: hidden)에 잘리지 않게 안쪽에 */
 .habit-record-scroll:focus-visible {
   outline-offset: calc(var(--focus-ring-offset) * -1);
