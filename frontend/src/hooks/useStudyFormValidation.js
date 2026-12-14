@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PASSWORD_MIN_LENGTH } from "../constants/study";
+import { PASSWORD_MAX_BYTES, PASSWORD_MIN_LENGTH } from "../constants/study";
 
 // 빈 칸 에러 문구 (Figma 「*스터디 이름을 입력해주세요」와 같은 꼴로 칸마다 · 띄어쓰기는 앱 전체와 같이 「입력해 주세요」)
 const REQUIRED_MESSAGES = {
@@ -15,11 +15,14 @@ function getRequiredError(values, name) {
   return values[name].trim() ? "" : REQUIRED_MESSAGES[name];
 }
 
-// 비밀번호: 빈 값 · 최소 길이 (조건이 2개라 함수로 분리)
+// 비밀번호: 빈 값 · 최소 길이 · 최대 바이트 (조건이 여러 개라 함수로 분리)
+// - 최대 바이트 : 서버와 같은 UTF-8 72바이트 (30자 안이어도 한글이 24자를 넘으면 서버가 400 → 제출하기 전에 이 칸 아래에)
 function getPasswordError(password) {
   if (!password) return REQUIRED_MESSAGES.password;
   if (password.length < PASSWORD_MIN_LENGTH)
     return `*비밀번호는 ${PASSWORD_MIN_LENGTH}자 이상 입력해 주세요`;
+  if (new TextEncoder().encode(password).length > PASSWORD_MAX_BYTES)
+    return `*비밀번호가 너무 길어요. 한글은 ${PASSWORD_MAX_BYTES / 3}자까지 입력할 수 있어요`;
   return "";
 }
 
