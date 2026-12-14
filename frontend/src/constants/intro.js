@@ -21,27 +21,6 @@ function toHabits(rows) {
   }));
 }
 
-// 첫 화면 스터디 화면 (응원 이모지 · 스터디 이름 · 포인트)
-export const INTRO_HERO_STUDY = {
-  nickname: "연우",
-  name: "개발공장",
-  points: 310,
-  emojis: [
-    { emoji: "🔥", count: 26 },
-    { emoji: "👍🏻", count: 14 },
-    { emoji: "🤍", count: 9 },
-  ],
-};
-
-// 첫 화면 기록표 (습관 5개)
-export const INTRO_HERO_HABITS = toHabits([
-  ["미라클모닝 6시 기상", [1, 1, 1, 1, 1, 0, 1]],
-  ["아침 챙겨 먹기", [1, 0, 1, 1, 1, 1, 0]],
-  ["물 2L 마시기", [1, 1, 0, 1, 1, 1, 1]],
-  ["스트레칭", [0, 1, 1, 1, 0, 1, 1]],
-  ["영어 단어 30개", [1, 1, 1, 0, 1, 1, 0]],
-]);
-
 // 습관 띠에 흐르는 습관 이름 (스티커는 습관 순서대로)
 export const INTRO_MARQUEE_HABITS = [
   "미라클모닝 6시 기상",
