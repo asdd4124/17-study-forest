@@ -24,7 +24,7 @@ function FocusPage() {
               오늘의 습관
             </Button>
             <Button to={`/studies/${study.id}`} variant="secondary" size="md" hasArrow>
-              홈
+              스터디 홈
             </Button>
           </StudyHeader>
           <StudyInfo label="현재까지 획득한 포인트">
