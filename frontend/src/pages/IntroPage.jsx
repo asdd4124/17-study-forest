@@ -8,15 +8,14 @@ import IntroSteps from "../components/IntroSteps";
 import useReducedMotion from "../hooks/useReducedMotion";
 import "./IntroPage.css";
 
-// 소개 페이지 (/intro) : 처음 온 사람에게 무엇을 할 수 있는지 보여 주고 스터디 목록 · 만들기로 안내
+// 소개 페이지 (/) : 처음 온 사람에게 무엇을 할 수 있는지 보여 주고 스터디 목록 · 만들기로 안내
 // - 보여 주는 화면 부품은 실제 부품에 예시 데이터를 넣은 장식 (기능은 실제 페이지에서)
-// - 브라우저 탭 제목은 이 페이지에서만 "공부의 숲 · 소개"
+// - 브라우저 탭 제목은 첫 주소라 기본 제목 "공부의 숲" 그대로 (index.html)
 function IntroPage() {
   const isReduced = useReducedMotion();
 
   return (
     <>
-      <title>공부의 숲 · 소개</title>
       <main id="main" className="intro">
         <IntroHero isReduced={isReduced} />
         <IntroMarquee />
@@ -30,7 +29,7 @@ function IntroPage() {
         <img src="/images/logo/img_logo.svg" alt="" width="121" height="40" />
         <p className="intro-footer-lead">작은 습관이 모여 숲이 됩니다</p>
         <nav className="intro-footer-links" aria-label="바로 가기">
-          <Link to="/" className="hit-area">
+          <Link to="/studies" className="hit-area">
             스터디 둘러보기
           </Link>
           <Link to="/studies/new" className="hit-area">

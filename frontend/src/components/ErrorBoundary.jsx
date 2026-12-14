@@ -35,7 +35,7 @@ class ErrorBoundary extends Component {
               onRetry={() => window.location.reload()}
             />
           </p>
-          <Button to="/" className="not-found-button">
+          <Button to="/studies" className="not-found-button">
             스터디 목록으로 가기
           </Button>
         </section>

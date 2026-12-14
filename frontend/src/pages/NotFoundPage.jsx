@@ -12,7 +12,7 @@ function NotFoundPage() {
           페이지를 찾을 수 없어요
         </h1>
         <p className="not-found-text">주소가 잘못되었거나 삭제된 스터디예요.</p>
-        <Button to="/" className="not-found-button">
+        <Button to="/studies" className="not-found-button">
           스터디 목록으로 가기
         </Button>
       </section>

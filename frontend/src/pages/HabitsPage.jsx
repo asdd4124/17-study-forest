@@ -20,7 +20,7 @@ function HabitsPage() {
               오늘의 집중
             </Button>
             <Button to={`/studies/${study.id}`} variant="secondary" size="md" hasArrow>
-              홈
+              스터디 홈
             </Button>
           </StudyHeader>
           <CurrentTime now={now} />

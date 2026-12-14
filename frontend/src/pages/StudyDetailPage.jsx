@@ -100,7 +100,7 @@ function StudyDetailPage() {
       await deleteStudy(study.id, password);
       removeRecentStudy(study.id);
       removeStudyToken(study.id);
-      navigate("/", { replace: true });
+      navigate("/studies", { replace: true });
       return;
     }
 
