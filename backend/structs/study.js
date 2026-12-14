@@ -5,6 +5,7 @@ import {
   object,
   omit,
   partial,
+  refine,
   size,
   string,
   trimmed,
@@ -45,4 +46,9 @@ export const CreateStudy = object({
 });
 
 // 스터디 수정 (비밀번호 확인 + 보낸 필드만 같은 규칙으로)
-export const PatchStudy = assign(PasswordBody, partial(omit(CreateStudy, ["password"])));
+// - 바꿀 필드가 하나도 없으면(비밀번호만) 400 : 아무것도 바꾸지 않는 요청이 성공으로 끝나지 않게
+export const PatchStudy = refine(
+  assign(PasswordBody, partial(omit(CreateStudy, ["password"]))),
+  "StudyChanges",
+  (value) => Object.keys(value).some((key) => key !== "password"),
+);
