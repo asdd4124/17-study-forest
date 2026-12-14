@@ -1,5 +1,7 @@
 # 4팀 · 공부의 숲
 
+![공부의 숲 첫 화면 (소개)](./docs/images/00_intro.jpg)
+
 코드잇 풀스택 17기 초급 프로젝트 (개인 프로젝트)
 
 - 배포 사이트 : https://study-forest-ejin.onrender.com
