@@ -26,3 +26,5 @@ export const NAME_MAX_LENGTH = 30;
 export const INTRO_MAX_LENGTH = 200;
 export const PASSWORD_MIN_LENGTH = 4;
 export const PASSWORD_MAX_LENGTH = 30;
+// 비밀번호 최대 바이트 (서버와 같은 규칙 : bcrypt가 읽는 UTF-8 72바이트 · 한글 1자 = 3바이트 → 한글만이면 24자)
+export const PASSWORD_MAX_BYTES = 72;
