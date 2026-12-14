@@ -15,6 +15,7 @@ import "./IntroHero.css";
 const MINUTE_MS = 60 * 1000;
 
 // 소개 페이지 첫 화면 : 가운데 글 (머리말 · 제목 · 소개 · 버튼) + 아래에 스터디 화면 한 장
+// - 머리말은 무엇을 하는 서비스인지 기능 말로 (제목은 이름과 맞는 은유)
 // - 스터디 화면은 실제 상세 페이지 부품(응원 이모지 · 제목 · 포인트 · 습관 기록표)과 오늘의 집중 처음 모습
 // - 스터디 화면은 보기만 (inert : 누르거나 키보드로 갈 수 없음 · aria-hidden : 화면 읽기에서 빼기)
 // - 움직임은 처음 떠오르기와 화면에 보이면 기록표에 발자국이 한 번 찍히는 것만 (보이는 탭으로 열었을 때)
@@ -31,7 +32,7 @@ function IntroHero({ isReduced }) {
     >
       <div className="intro-inner intro-hero-inner">
         <div className="intro-hero-copy">
-          <p className="intro-eyebrow intro-rise">함께 쌓는 공부 습관</p>
+          <p className="intro-eyebrow intro-rise">스터디 습관 기록 · 집중 타이머</p>
           <h1
             className="intro-hero-title intro-rise"
             id="intro-hero-title"
