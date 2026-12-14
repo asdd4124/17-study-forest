@@ -79,6 +79,21 @@
   font: var(--text-regular-14);
   color: var(--black);
 }
+.intro-footer-lead {
+  font: var(--text-medium-16);
+  color: var(--text-muted);
+}
+.intro-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8) var(--space-20);
+}
+.intro-footer-links a {
+  font: var(--text-medium-14);
+  color: var(--green-deep);
+  text-underline-offset: 0.2em;
+}
 /* 태블릿 */
 @media (max-width: 1199px) {
   .intro {

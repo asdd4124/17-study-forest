@@ -1,11 +1,14 @@
 import { Outlet, useLocation } from "react-router";
+import useScrollToTop from "../hooks/useScrollToTop";
 import ErrorBoundary from "./ErrorBoundary";
 import Header from "./Header";
 
 // 모든 페이지 공통 틀 (헤더 + 페이지 내용)
 // - 페이지 내용에서 에러가 나면 헤더는 두고 안내 화면 (페이지를 옮기면 다시 그림)
+// - 페이지를 옮기면 새 페이지를 맨 위에서 시작 (뒤로 가기는 브라우저가 기억한 자리로)
 function Layout() {
   const location = useLocation();
+  useScrollToTop();
   return (
     <>
       <Header />

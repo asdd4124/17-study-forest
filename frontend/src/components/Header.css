@@ -43,6 +43,13 @@
   width: 15.75rem;
 }
 
+/* 헤더 오른쪽 버튼 묶음 */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+
 /* 태블릿: 버튼 160 × 58 */
 @media (max-width: 1199px) {
   .header-button {
@@ -51,7 +58,7 @@
   }
 }
 
-/* 모바일: 로고 106 × 35 · 버튼 106 × 38 (글자 11.925px) */
+/* 모바일: 로고 106 × 35 · 버튼 106 × 38 (글자 11.925px) · 글자 링크 14px */
 @media (max-width: 743px) {
   .header-logo img {
     width: 6.625rem;
@@ -64,5 +71,11 @@
     border-radius: var(--radius-pill);
     font: var(--text-display-12);
     text-shadow: var(--button-text-shadow-deep-sm);
+  }
+  .header-actions {
+    gap: var(--space-14);
+  }
+  .header-link {
+    font: var(--text-medium-14);
   }
 }
