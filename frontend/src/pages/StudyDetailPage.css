@@ -20,6 +20,11 @@
   font: var(--text-medium-16);
   color: var(--text-muted);
 }
+/* 글자 버튼의 캡슐 포커스 고리가 구분선(|)에 닿지 않게 이 줄만 옆 여백 6px */
+.study-detail-actions .button {
+  padding-inline: 0.375rem;
+  margin-inline: -0.375rem;
+}
 .study-detail-divider {
   color: var(--green-deep);
 }
@@ -67,10 +72,11 @@
   .study-detail-divider {
     font: var(--text-medium-12);
   }
-  /* 누르는 자리 44 (글자 14)를 위 18 · 아래 12로 : 바로 아래 이모지 칩의 누르는 자리와 겹치지 않게 (위는 빈 여백) */
+  /* 누르는 자리 44 (글자 14)를 위 18 · 아래 12로 : 바로 아래 이모지 칩의 누르는 자리와 겹치지 않게 (위는 빈 여백)
+     - 글자 버튼 안쪽 여백(위아래 4px)만큼 뺀 값 : 누르는 자리는 여백을 넣기 전과 같은 곳 */
   .study-detail-actions .hit-area::before {
-    top: calc(100% - var(--hit-min) + 0.75rem);
-    bottom: -0.75rem;
+    top: calc(100% - var(--hit-min) + 0.5rem);
+    bottom: -0.5rem;
   }
   .study-detail .study-header-actions {
     flex-direction: row-reverse;

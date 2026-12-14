@@ -64,16 +64,22 @@
   color: var(--black);
   box-shadow: var(--button-edge-clear), var(--button-shadow-clear);
 }
-/* 글자 버튼 (공유하기 · 수정하기 · 목록 수정 등) · 초록 글자 버튼 (나가기 · 다시 불러오기 등) */
+/* 글자 버튼 (공유하기 · 수정하기 · 목록 수정 등) · 초록 글자 버튼 (나가기 · 다시 불러오기 등)
+   - 포커스 고리는 캡슐 (헤더 '스터디 만들기' · 칩 · 큰 버튼과 같은 모양)
+   - 안쪽 여백만큼 바깥 여백을 빼서 글자 자리는 그대로 */
 .button-text,
 .button-link {
-  padding: 0;
-  border-radius: var(--space-4);
+  padding: 0.25rem 0.5rem;
+  margin: -0.25rem -0.5rem;
+  border-radius: var(--radius-pill);
   font: var(--text-medium-16);
   color: var(--text-muted);
 }
 .button-link {
   color: var(--green-deep);
+}
+:is(.button-text, .button-link):focus-visible {
+  outline-offset: 0;
 }
 .button-arrow {
   flex-shrink: 0;
