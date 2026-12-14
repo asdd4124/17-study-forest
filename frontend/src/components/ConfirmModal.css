@@ -1,0 +1,43 @@
+/* 확인 팝업 (Figma popup two-button : PC 648 × 255 · 모바일 344 × 223, 안쪽 40 24 / 16)
+   - 문구 500 18 가운데 (위 80) → 안내 → 버튼 [취소 288] 24 [확인 288] (아래 40)
+   - 모바일 : 문구 500 16 (위 73) → 버튼 [140] 16 [140] 가운데 (아래 24) */
+.confirm-modal {
+  text-align: center;
+}
+.confirm-modal-message {
+  margin-top: var(--space-40);
+  font: var(--text-medium-18);
+  color: var(--black);
+  word-break: keep-all;
+}
+.confirm-modal-desc {
+  margin-top: var(--space-8);
+  font: var(--text-regular-16);
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+.confirm-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-24);
+  margin-top: var(--space-40);
+}
+
+@media (max-width: 743px) {
+  .confirm-modal {
+    padding-bottom: var(--space-24);
+  }
+  .confirm-modal-message {
+    margin-top: 2.0625rem;
+    font: var(--text-medium-16);
+  }
+  .confirm-modal-desc {
+    font: var(--text-regular-14);
+  }
+  .confirm-modal-actions {
+    grid-template-columns: repeat(2, 8.75rem);
+    justify-content: center;
+    gap: var(--space-16);
+    margin-top: var(--space-30);
+  }
+}
