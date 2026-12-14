@@ -14,3 +14,18 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# 보안 헤더 (화면을 다른 사이트 안에 넣지 못하게 · 파일 종류 추측 금지 · 다른 사이트로 주소 전체를 보내지 않기)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# 빌드 파일(이름에 내용 해시가 붙음)은 1년 캐시 · index.html은 Netlify 기본(매번 확인) 그대로
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
