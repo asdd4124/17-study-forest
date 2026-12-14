@@ -38,9 +38,9 @@ function isPrismaBadRequest(error) {
 // 에러 종류 → 상태 코드 + JSON 응답 (인자 4개여야 에러 처리용으로 인식)
 function errorHandler(error, req, res, next) {
   // 400: 형식 검사 실패
-  // - 12/9 : 검사 도구의 영어 원문("At path: targetMinutes -- Expected an integer ...")이 화면 알림에 그대로 보였음
+  // - 검사 도구의 영어 원문("At path: targetMinutes -- Expected an integer ...")이 화면 알림에 그대로 보이지 않게
   //   → 화면에는 한국어 공통 문구
-  // - 12/11 : 원문에는 받은 값이 그대로 들어 있어(비밀번호 포함) 서버 로그에는 위치 · 규칙만 남김
+  // - 원문에는 받은 값이 그대로 들어 있어(비밀번호 포함) 서버 로그에는 위치 · 규칙만 남김
   if (error instanceof StructError) {
     const where = error.path.join(".") || "(전체)";
     console.warn(
@@ -67,7 +67,7 @@ function errorHandler(error, req, res, next) {
   // 4xx: Express가 요청을 읽지 못함 (express.json·라우터가 정한 상태 코드 그대로)
   // - 깨진 JSON 400, 주소의 잘못된 %(예: /studies/%) 400, 너무 큰 body 413, 지원하지 않는 charset 415
   // - 영어 원문("Unexpected end of JSON input" 등)은 서버 로그로
-  // - 12/11 : 깨진 JSON의 원문에는 받은 본문 일부가 들어 있어(비밀번호 포함) 에러 종류만 남김
+  // - 깨진 JSON의 원문에는 받은 본문 일부가 들어 있어(비밀번호 포함) 에러 종류만 남김
   if (error.status >= 400 && error.status < 500) {
     const detail = error.type === "entity.parse.failed" ? error.type : error.message;
     console.warn(`[${error.status}] ${req.method} ${req.originalUrl} : ${detail}`);
