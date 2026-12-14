@@ -16,6 +16,7 @@ function StudyBrowse() {
   // 카드 나타나기는 목록을 처음 그릴 때 보이는 탭이면만 (숨은 탭에서는 애니메이션이 멈춰 카드가 투명하게 남음 · 동작 줄이기면 바로)
   const [isEntering] = useState(canAnimate);
   const [keyword, setKeyword] = useState("");
+  const [searchKey, setSearchKey] = useState(0); // 검색어 지우기 → 검색 칸을 새로 그려 비우기
   const [orderBy, setOrderBy] = useState(ORDER_BY.RECENT);
   const [page, setPage] = useState(1);
 
@@ -29,6 +30,12 @@ function StudyBrowse() {
   const handleSearch = (nextKeyword) => {
     setKeyword(nextKeyword);
     setPage(1);
+  };
+
+  // 검색 결과가 없을 때 "검색어 지우기" → 검색 칸을 비우고 전체 목록으로
+  const handleClearSearch = () => {
+    setSearchKey((prev) => prev + 1);
+    handleSearch("");
   };
 
   const handleOrderChange = (nextOrderBy) => {
@@ -54,7 +61,7 @@ function StudyBrowse() {
           스터디 둘러보기
         </h2>
         <div className="study-browse-tools">
-          <SearchForm onSearch={handleSearch} />
+          <SearchForm key={searchKey} onSearch={handleSearch} />
           <SortDropdown value={orderBy} onChange={handleOrderChange} />
         </div>
       </div>
@@ -86,6 +93,16 @@ function StudyBrowse() {
           {error && <LoadErrorText message="스터디 목록을 불러오지 못했어요." onRetry={reload} />}
           {isEmpty &&
             (keyword ? `"${keyword}"에 대한 검색 결과가 없어요` : "아직 둘러 볼 스터디가 없어요")}
+          {isEmpty && keyword && (
+            <Button
+              variant="secondary"
+              size="md"
+              className="study-browse-clear"
+              onClick={handleClearSearch}
+            >
+              검색어 지우기
+            </Button>
+          )}
         </p>
       )}
 

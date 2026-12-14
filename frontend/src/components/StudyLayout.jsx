@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Outlet, useParams } from "react-router";
 import useFetch from "../hooks/useFetch";
+import Button from "./Button";
 import LoadErrorText from "./LoadErrorText";
 import LoadingText from "./LoadingText";
 import NotFoundPage from "../pages/NotFoundPage";
 import { getStudy } from "../api/studies";
 import { isNotFoundError } from "../utils/error";
 
-// 스터디를 불러오는 중 · 불러오지 못했을 때 화면 (없는 스터디는 404 페이지)
+// 스터디를 불러오는 중 · 불러오지 못했을 때 화면 (없는 스터디는 404 페이지 · 못 불러오면 다시 불러오기 / 목록으로)
 function StudyStatus({ error, onRetry }) {
   return isNotFoundError(error) ? (
     <NotFoundPage />
@@ -15,7 +16,11 @@ function StudyStatus({ error, onRetry }) {
     <main className="page">
       <p className="status-text">
         {error ? (
-          <LoadErrorText message="스터디를 불러오지 못했어요." onRetry={onRetry} />
+          <LoadErrorText message="스터디를 불러오지 못했어요." onRetry={onRetry}>
+            <Button to="/" variant="secondary" size="md">
+              목록으로
+            </Button>
+          </LoadErrorText>
         ) : (
           <LoadingText />
         )}
