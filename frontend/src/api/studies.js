@@ -44,5 +44,5 @@ export async function deleteStudy(studyId, password) {
 // 6. 비밀번호 확인 (POST /studies/{studyId}/verify, 맞으면 입장 표 · 틀리면 401)
 export async function verifyPassword(studyId, password) {
   const response = await instance.post(`/studies/${studyId}/verify`, { password });
-  return response.data; // 습관 · 집중 API에 쓰는 입장 표 { token, expiresAt } (2시간)
+  return response.data; // 습관 · 집중 API에 쓰는 입장 표 { token, expiresAt } (4시간)
 }
