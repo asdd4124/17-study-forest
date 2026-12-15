@@ -144,7 +144,7 @@
 | `background` | `green` `yellow` `blue` `pink` `desk` `laptop` `tile` `plant` 중 하나 |
 | `password` | 4~30자 · 72바이트까지 (공백도 입력한 그대로, bcrypt 해시로 저장) |
 
-- 비밀번호 확인은 화면에서만 비교하고 보내지 않습니다 (`passwordConfirm` 같은 키를 보내면 400).
+- 비밀번호 확인은 화면에서만 비교하고 보내지 않습니다 (`passwordConfirm` 같은 키를 보내면 400)
 
 응답 `201` : 만든 스터디 (비밀번호 제외, `emojis` 없음) → 화면은 `id`로 `/studies/{id}` 이동
 
